@@ -129,6 +129,11 @@ type ClientOptions struct {
 	// sets it from hadoop.security.kms.client.timeout, and with an invalid
 	// value every KMS call fails, as in the Java client.
 	KMSTimeout time.Duration
+	// Bounds the time one call may spend waiting to retry a RetriableException
+	// from the namenode. Zero keeps the client's retry counts; a negative value
+	// disables the retries, so a call returns the refusal at once (EBUSY for a
+	// subtree lock).
+	NamenodeRetryBudget time.Duration
 
 	// skipSaslForPrivilegedDatanodePorts implements a strange edge case present
 	// in the official java client. If data.transfer.protection is set but not
@@ -299,6 +304,7 @@ func newClientInt(options ClientOptions, nnAddresses []string, leaderAddress str
 		DialTimeout:                  options.NamenodeDialTimeout,
 		TCPUserTimeout:               options.NamenodeTCPUserTimeout,
 		MaxResponseLength:            options.NamenodeMaxResponseLength,
+		RetryBudget:                  options.NamenodeRetryBudget,
 	}
 
 	namenodeConn, err := rpc.NewNamenodeConnection(nnConnectionOptions)
