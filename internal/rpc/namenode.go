@@ -354,6 +354,13 @@ func jitter(d time.Duration) time.Duration {
 	return d*3/4 + time.Duration(rand.Int63n(int64(d/2)+1))
 }
 
+// overRetryBudget reports whether a retry wait of wait, for a call that began
+// at start, is refused by the retry budget: a negative budget refuses every
+// wait and a positive one refuses a wait that would end past it.
+func (c *NamenodeConnection) overRetryBudget(start time.Time, wait time.Duration) bool {
+	return c.retryBudget < 0 || (c.retryBudget > 0 && time.Since(start)+wait > c.retryBudget)
+}
+
 // Execute performs an rpc call. It does this by sending req over the wire and
 // unmarshaling the result into resp.
 //
@@ -429,7 +436,11 @@ func (c *NamenodeConnection) Execute(method string, req proto.Message, resp prot
 						if backoff > subtreeLockedMaxBackoff {
 							backoff = subtreeLockedMaxBackoff
 						}
-						if !c.waitToRetry(jitter(backoff)) {
+						wait := jitter(backoff)
+						if c.overRetryBudget(start, wait) {
+							return err
+						}
+						if !c.waitToRetry(wait) {
 							return err
 						}
 						backoff *= 2
@@ -452,7 +463,7 @@ func (c *NamenodeConnection) Execute(method string, req proto.Message, resp prot
 						backoff = maxBackoff
 					}
 					wait := jitter(backoff)
-					if c.retryBudget < 0 || (c.retryBudget > 0 && time.Since(start)+wait > c.retryBudget) {
+					if c.overRetryBudget(start, wait) {
 						return err
 					}
 					if !c.waitToRetry(wait) {

@@ -166,7 +166,7 @@ func TestExecuteGivesUpOnASubtreeLockAfterItsRetries(t *testing.T) {
 
 func TestExecuteWithANegativeRetryBudgetReturnsTheRefusalAtOnce(t *testing.T) {
 	shortRetries(t, 10, 30)
-	for _, answer := range []*NamenodeError{subtreeLocked(), notStarted()} {
+	for _, answer := range []*NamenodeError{subtreeLocked(), notStarted(), subtreeLockedByThisCall()} {
 		transport := &answeringTransport{answers: repeat(answer, 100)}
 		c := connectedWith(t, transport)
 		c.retryBudget = -1
@@ -314,4 +314,18 @@ func TestExecuteKeepsTheBudgetForAnotherCallsLock(t *testing.T) {
 
 	require.Error(t, execute(c))
 	assert.Len(t, transport.requestIDs, 8, "the first attempt, five own-lock waits and two lock waits")
+}
+
+func TestExecuteBoundsTheWaitOnALockHeldByThisCallWithTheRetryBudget(t *testing.T) {
+	shortRetries(t, 10, 30)
+	retriableInitialBackoff, subtreeLockedMaxBackoff = 40*time.Millisecond, time.Second
+	transport := &answeringTransport{answers: repeat(subtreeLockedByThisCall(), 100)}
+	c := connectedWith(t, transport)
+	c.retryBudget = 100 * time.Millisecond
+
+	start := time.Now()
+	require.Error(t, execute(c))
+
+	assert.Len(t, transport.requestIDs, 2, "the first attempt plus the one retry the budget holds")
+	assert.Less(t, time.Since(start), 100*time.Millisecond, "no wait ends past the budget")
 }
