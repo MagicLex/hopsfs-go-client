@@ -34,6 +34,8 @@ type FileReader struct {
 
 	// encryption
 	enc *transparentEncryptionInfo
+
+	oneCallErr error
 }
 
 // A transparentEncryptionInfo is a key and iv to encrypt or decrypt file data
@@ -51,6 +53,62 @@ func (c *Client) Open(name string) (*FileReader, error) {
 		return nil, &os.PathError{"open", name, interpretException(err)}
 	}
 
+	return c.newFileReader(name, info, nil)
+}
+
+// maxDBFileSize is the largest file HopsFS stores in its database, the default
+// of dfs.db.file.max.size.
+const maxDBFileSize = 64 * 1024
+
+// OpenWithSize is Open for a caller that knows the size the file last had. A
+// file of that size that HopsFS stores in its database is opened and read with
+// one namenode call. The size is a hint: a wrong one costs a call and never
+// changes what is read.
+func (c *Client) OpenWithSize(name string, size int64) (*FileReader, error) {
+	// An empty file has no data to ask for.
+	if size < 1 || size > maxDBFileSize {
+		return c.Open(name)
+	}
+
+	info, blocks, err := c.getLocatedFileInfo(name)
+	if err != nil {
+		if !answeredOtherwise(err) {
+			return nil, &os.PathError{"open", name, interpretException(err)}
+		}
+		f, openErr := c.Open(name)
+		if openErr == nil {
+			f.oneCallErr = interpretException(err)
+		}
+		return f, openErr
+	}
+
+	if blocks == nil && info.status.GetLocations().GetUnderConstruction() {
+		// The two calls compute the size of a file being written differently.
+		return c.Open(name)
+	}
+	return c.newFileReader(name, info, blocks)
+}
+
+// answeredOtherwise reports whether err is an answer of the namenode after
+// which getFileInfo may still open the file: not a missing file, and not a
+// call whose retries are spent.
+func answeredOtherwise(err error) bool {
+	remoteErr, ok := err.(Error)
+	if !ok || remoteErr.Exception() == retriableException {
+		return false
+	}
+	return !os.IsNotExist(interpretException(err))
+}
+
+// OneCallError is the namenode's refusal of the single call OpenWithSize tried
+// first, when the file was then opened as Open does, else nil.
+func (f *FileReader) OneCallError() error {
+	return f.oneCallErr
+}
+
+// newFileReader makes the reader of an opened file. blocks is nil unless the
+// open brought the file's data; the first read asks for them then.
+func (c *Client) newFileReader(name string, info os.FileInfo, blocks []*hdfs.LocatedBlockProto) (*FileReader, error) {
 	status, ok := info.Sys().(*FileStatus)
 	if !ok {
 		return nil, &os.PathError{"open", name, errors.New("internal error: fail to access file status")}
@@ -58,6 +116,7 @@ func (c *Client) Open(name string) (*FileReader, error) {
 
 	var enc *transparentEncryptionInfo
 	if status.FileEncryptionInfo != nil {
+		var err error
 		enc, err = c.kmsGetKey(status.FileEncryptionInfo)
 		if err != nil {
 			return nil, &os.PathError{"open", name, err}
@@ -68,6 +127,7 @@ func (c *Client) Open(name string) (*FileReader, error) {
 		client: c,
 		name:   name,
 		info:   info,
+		blocks: blocks,
 		closed: false,
 		enc:    enc,
 	}, nil
