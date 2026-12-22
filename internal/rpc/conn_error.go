@@ -28,7 +28,8 @@ func (e *ConnectionError) Unwrap() error {
 
 // readOnlyMethods are the calls that change nothing on the namenode, so one
 // that was sent and got no answer can be sent again. renewLease only extends
-// leases the client already holds.
+// leases the client already holds, and getLocatedFileInfo at most moves the
+// access time, as getBlockLocations does.
 var readOnlyMethods = map[string]bool{
 	"getActiveNamenodesForClient": true,
 	"getBlockLocations":           true,
@@ -37,6 +38,7 @@ var readOnlyMethods = map[string]bool{
 	"getFileInfo":                 true,
 	"getFsStats":                  true,
 	"getListing":                  true,
+	"getLocatedFileInfo":          true,
 	"getNNEpochMS":                true,
 	"getServerDefaults":           true,
 	"getXAttrs":                   true,

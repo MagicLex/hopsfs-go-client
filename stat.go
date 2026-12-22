@@ -44,6 +44,30 @@ func (c *Client) getFileInfo(name string) (os.FileInfo, error) {
 	return newFileInfo(resp.GetFs(), name), nil
 }
 
+// getLocatedFileInfo opens a file for reading: it returns the file's status and,
+// when HopsFS stores the file in its database, the block that carries its data.
+func (c *Client) getLocatedFileInfo(name string) (*FileInfo, []*hdfs.LocatedBlockProto, error) {
+	req := &hdfs.GetLocatedFileInfoRequestProto{Src: proto.String(name), NeedBlockToken: proto.Bool(true)}
+	resp := &hdfs.GetLocatedFileInfoResponseProto{}
+
+	err := c.namenode.Execute("getLocatedFileInfo", req, resp)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	if resp.GetFs() == nil {
+		return nil, nil, os.ErrNotExist
+	}
+
+	info := newFileInfo(resp.GetFs(), name)
+	blocks := resp.GetFs().GetLocations().GetBlocks()
+	if len(blocks) != 1 || len(blocks[0].GetData()) == 0 ||
+		uint64(len(blocks[0].GetData())) != resp.GetFs().GetLength() {
+		return info, nil, nil
+	}
+	return info, blocks, nil
+}
+
 func newFileInfo(status *hdfs.HdfsFileStatusProto, name string) *FileInfo {
 	fi := &FileInfo{status: status}
 
