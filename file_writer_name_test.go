@@ -50,6 +50,11 @@ func TestAWriterKeepsItsFileWhenTheNameIsAnothers(t *testing.T) {
 				assert.NoError(t, b.Close())
 				assert.True(t, bytes.Equal(first, content(t, c, rotated)), "log.1 holds the first log")
 				assert.True(t, bytes.Equal(second, content(t, c, log)), "log holds the second one")
+				for w, name := range map[*FileWriter]string{a: rotated, b: log} {
+					info, err := c.Stat(name)
+					require.NoError(t, err)
+					assert.Equal(t, info.(*FileInfo).FileId(), w.FileId(), name)
+				}
 			})
 		}
 	}
