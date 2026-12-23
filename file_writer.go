@@ -573,6 +573,8 @@ func (f *FileWriter) closeInt() error {
 		Src:        proto.String(f.name),
 		ClientName: proto.String(f.client.namenode.ClientName),
 		Last:       lastBlock,
+		// The name can be another file's by now: the namenode finds the file by its id.
+		FileId: f.fileId,
 	}
 
 	// Only send data when there is some.
@@ -651,6 +653,7 @@ func (f *FileWriter) addBlockWithRetry(previous *hdfs.ExtendedBlockProto) (*hdfs
 		Src:        proto.String(f.name),
 		ClientName: proto.String(f.client.namenode.ClientName),
 		Previous:   previous,
+		FileId:     f.fileId,
 	}
 
 	addBlockResp := &hdfs.AddBlockResponseProto{}
