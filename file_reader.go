@@ -683,3 +683,21 @@ func (f *FileReader) Available() int32 {
 		return math.MaxInt32
 	}
 }
+
+// UnderConstruction reports whether the namenode holds the file open for a
+// writer. The namenode closes the file of a writer that is gone after the
+// lease's hard limit, one hour. The caller needs read access to the file.
+func (c *Client) UnderConstruction(name string) (bool, error) {
+	req := &hdfs.GetBlockLocationsRequestProto{
+		Src:    proto.String(name),
+		Offset: proto.Uint64(0),
+		Length: proto.Uint64(1),
+	}
+	resp := &hdfs.GetBlockLocationsResponseProto{}
+
+	err := c.namenode.Execute("getBlockLocations", req, resp)
+	if err != nil {
+		return false, &os.PathError{"under construction", name, interpretException(err)}
+	}
+	return resp.GetLocations().GetUnderConstruction(), nil
+}
