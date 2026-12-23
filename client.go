@@ -15,6 +15,7 @@ import (
 	"strconv"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"time"
 
 	"github.com/colinmarc/hdfs/v2/hadoopconf"
@@ -48,6 +49,10 @@ type Client struct {
 	encryptionKey     *hdfs.DataEncryptionKeyProto
 
 	http *http.Client
+
+	// noLocatedInfo is set once the namenode refused getLocatedFileInfo as one without HABLE-463
+	// does: it logs a stack trace for each such call.
+	noLocatedInfo atomic.Bool
 }
 
 // ClientOptions represents the configurable options for a client.

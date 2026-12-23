@@ -8,6 +8,8 @@ import (
 	"io"
 	"math"
 	"os"
+	"strings"
+	"syscall"
 	"time"
 
 	hdfs "github.com/colinmarc/hdfs/v2/internal/protocol/hadoop_hdfs"
@@ -36,6 +38,9 @@ type FileReader struct {
 	enc *transparentEncryptionInfo
 
 	oneCallErr error
+
+	located bool  // the open brought the blocks, so the reader never asks for them by name
+	refused error // why the open brought none
 }
 
 // A transparentEncryptionInfo is a key and iv to encrypt or decrypt file data
@@ -56,38 +61,136 @@ func (c *Client) Open(name string) (*FileReader, error) {
 	return c.newFileReader(name, info, nil)
 }
 
-// maxDBFileSize is the largest file HopsFS stores in its database, the default
-// of dfs.db.file.max.size.
-const maxDBFileSize = 64 * 1024
+// openTries bounds how often an open starts again because the file's name went to another file.
+const openTries = 3
 
-// OpenWithSize is Open for a caller that knows the size the file last had. A
-// file of that size that HopsFS stores in its database is opened and read with
-// one namenode call. The size is a hint: a wrong one costs a call and never
-// changes what is read.
-func (c *Client) OpenWithSize(name string, size int64) (*FileReader, error) {
-	// An empty file has no data to ask for.
-	if size < 1 || size > maxDBFileSize {
-		return c.Open(name)
+// OpenLocated is Open for a reader that has to keep the file it opened: it brings the places of the
+// blocks too, of the same file as the status, so the reader never asks for them by a name that may
+// be another file's by then. A file that HopsFS stores in its database takes one namenode call.
+// When only the access to the blocks is refused, the open passes and the read gets the refusal.
+func (c *Client) OpenLocated(name string) (*FileReader, error) {
+	var oneCallErr error
+	if !c.noLocatedInfo.Load() {
+		info, blocks, err := c.getLocatedFileInfo(name)
+		if err != nil && !answeredOtherwise(err) {
+			return nil, &os.PathError{"open", name, interpretException(err)}
+		} else if err != nil {
+			oneCallErr = interpretException(err)
+			if strings.Contains(err.Error(), noStorageInTransaction) {
+				c.noLocatedInfo.Store(true)
+			}
+		} else if info.IsDir() || info.Size() == 0 || hasData(info, blocks) {
+			return c.newLocatedReader(name, info, blocks, nil)
+		} else if !info.status.GetLocations().GetUnderConstruction() {
+			// The datanodes in that answer are not all that can serve the block: getBlockLocations
+			// adds those for the object store. The same block ids mean the same file.
+			places, err := c.getBlockLocations(name, info.Size())
+			if err == nil && sameBlocks(blocks, places) {
+				return c.newLocatedReader(name, info, places, nil)
+			}
+		}
 	}
 
-	info, blocks, err := c.getLocatedFileInfo(name)
-	if err != nil {
-		if !answeredOtherwise(err) {
+	f, err := c.openChecked(name)
+	if err == nil {
+		f.oneCallErr = oneCallErr
+	}
+	return f, err
+}
+
+// openChecked asks for the status before and after the blocks: the same file id in both means the
+// blocks are of that file. The first status counts, since a file that grows meanwhile has blocks
+// for its length, and maybe not yet for the second one's.
+func (c *Client) openChecked(name string) (*FileReader, error) {
+	for i := 0; i < openTries; i++ {
+		info, err := c.getFileInfo(name)
+		if err != nil {
 			return nil, &os.PathError{"open", name, interpretException(err)}
 		}
-		f, openErr := c.Open(name)
-		if openErr == nil {
-			f.oneCallErr = interpretException(err)
+		if info.IsDir() || info.Size() == 0 {
+			return c.newLocatedReader(name, info, nil, nil)
 		}
-		return f, openErr
-	}
 
-	if blocks == nil && info.status.GetLocations().GetUnderConstruction() {
-		// The two calls compute the size of a file being written differently.
-		return c.Open(name)
+		blocks, err := c.getBlockLocations(name, info.Size())
+		if err != nil {
+			err = interpretException(err)
+			if os.IsNotExist(err) {
+				continue
+			} else if os.IsPermission(err) {
+				return c.newLocatedReader(name, info, nil, err)
+			}
+			return nil, &os.PathError{"open", name, err}
+		}
+
+		after, err := c.getFileInfo(name)
+		if err != nil {
+			err = interpretException(err)
+			if os.IsNotExist(err) {
+				continue
+			}
+			return nil, &os.PathError{"open", name, err}
+		}
+		if info.(*FileInfo).FileId() == after.(*FileInfo).FileId() {
+			return c.newLocatedReader(name, info, blocks, nil)
+		}
 	}
-	return c.newFileReader(name, info, blocks)
+	return nil, &os.PathError{"open", name, syscall.EIO}
 }
+
+func (c *Client) newLocatedReader(name string, info os.FileInfo, blocks []*hdfs.LocatedBlockProto, refused error) (*FileReader, error) {
+	f, err := c.newFileReader(name, info, blocks)
+	if err == nil {
+		f.located, f.refused = true, refused
+	}
+	return f, err
+}
+
+// Relocate asks for the places of the blocks again, by the name the file has now. It takes them
+// only when that name is still this reader's file.
+func (f *FileReader) Relocate(name string) error {
+	if f.closed {
+		return io.ErrClosedPipe
+	}
+	now, err := f.client.OpenLocated(name)
+	if err != nil {
+		return err
+	}
+	if now.refused != nil {
+		return now.refused
+	}
+	if now.info.(*FileInfo).FileId() != f.info.(*FileInfo).FileId() {
+		return &os.PathError{"open", name, os.ErrNotExist}
+	}
+	if f.blockReader != nil {
+		f.blockReader.Close()
+		f.blockReader = nil
+	}
+	if f.enc != nil {
+		f.enc.stream = nil
+	}
+	f.name, f.blocks, f.located, f.refused = name, now.blocks, true, nil
+	return nil
+}
+
+func hasData(info *FileInfo, blocks []*hdfs.LocatedBlockProto) bool {
+	return len(blocks) == 1 && len(blocks[0].GetData()) > 0 && int64(len(blocks[0].GetData())) == info.Size()
+}
+
+func sameBlocks(a, b []*hdfs.LocatedBlockProto) bool {
+	if len(a) != len(b) {
+		return false
+	}
+	for i := range a {
+		if a[i].GetB().GetBlockId() != b[i].GetB().GetBlockId() {
+			return false
+		}
+	}
+	return true
+}
+
+// noStorageInTransaction is how a namenode without HABLE-463 refuses getLocatedFileInfo for a file
+// that has blocks on datanodes.
+const noStorageInTransaction = "Trying to access storage while it is disable"
 
 // answeredOtherwise reports whether err is an answer of the namenode after
 // which getFileInfo may still open the file: not a missing file, and not a
@@ -100,8 +203,8 @@ func answeredOtherwise(err error) bool {
 	return !os.IsNotExist(interpretException(err))
 }
 
-// OneCallError is the namenode's refusal of the single call OpenWithSize tried
-// first, when the file was then opened as Open does, else nil.
+// OneCallError is the namenode's refusal of the single call OpenLocated tried
+// first, when the file was then opened with more calls, else nil.
 func (f *FileReader) OneCallError() error {
 	return f.oneCallErr
 }
@@ -505,20 +608,34 @@ func (f *FileReader) Close() error {
 }
 
 func (f *FileReader) getBlocks() error {
-	req := &hdfs.GetBlockLocationsRequestProto{
-		Src:    proto.String(f.name),
-		Offset: proto.Uint64(0),
-		Length: proto.Uint64(uint64(f.info.Size())),
+	if f.refused != nil {
+		return &os.PathError{"open", f.name, f.refused}
+	} else if f.located {
+		return &os.PathError{"open", f.name, syscall.EIO}
 	}
-	resp := &hdfs.GetBlockLocationsResponseProto{}
 
-	err := f.client.namenode.Execute("getBlockLocations", req, resp)
+	blocks, err := f.client.getBlockLocations(f.name, f.info.Size())
 	if err != nil {
 		return &os.PathError{"open", f.name, interpretException(err)}
 	}
 
-	f.blocks = resp.GetLocations().GetBlocks()
+	f.blocks = blocks
 	return nil
+}
+
+func (c *Client) getBlockLocations(name string, size int64) ([]*hdfs.LocatedBlockProto, error) {
+	req := &hdfs.GetBlockLocationsRequestProto{
+		Src:    proto.String(name),
+		Offset: proto.Uint64(0),
+		Length: proto.Uint64(uint64(size)),
+	}
+	resp := &hdfs.GetBlockLocationsResponseProto{}
+
+	err := c.namenode.Execute("getBlockLocations", req, resp)
+	if err != nil {
+		return nil, err
+	}
+	return resp.GetLocations().GetBlocks(), nil
 }
 
 func (f *FileReader) getNewBlockReader() error {
