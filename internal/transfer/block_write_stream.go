@@ -20,7 +20,7 @@ import (
 const (
 	outboundPacketSize = 65536
 	outboundChunkSize  = 512
-	maxPacketsInQueue  = 5
+	maxPacketsInQueue  = 80 // the Java client's dfs.client.write.max-packets-in-flight
 	heartbeatSeqno     = -1
 	heartbeatInterval  = 30 * time.Second
 )
