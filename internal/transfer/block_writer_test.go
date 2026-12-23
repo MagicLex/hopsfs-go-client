@@ -41,7 +41,7 @@ func TestPacketSizeAlignment(t *testing.T) {
 }
 
 // A datanode far away acks a packet a round trip after it was sent. The writer
-// goes on sending meanwhile: 5 MB on the way, as the Java client does.
+// goes on sending meanwhile, up to 20 packets.
 func TestWriteGoesOnBeforeTheFirstAck(t *testing.T) {
 	client, datanode := net.Pipe()
 	defer datanode.Close()
@@ -51,7 +51,7 @@ func TestWriteGoesOnBeforeTheFirstAck(t *testing.T) {
 	s := newBlockWriteStream(client, 0)
 	written := make(chan error, 1)
 	go func() {
-		_, err := s.Write(make([]byte, 80*outboundPacketSize))
+		_, err := s.Write(make([]byte, 20*outboundPacketSize))
 		written <- err
 	}()
 
@@ -59,7 +59,7 @@ func TestWriteGoesOnBeforeTheFirstAck(t *testing.T) {
 	case err := <-written:
 		require.NoError(t, err)
 	case <-time.After(5 * time.Second):
-		t.Fatal("the writer waits for an ack with less than 80 packets on the way")
+		t.Fatal("the writer waits for an ack with less than 20 packets on the way")
 	}
 }
 
