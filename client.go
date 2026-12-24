@@ -53,6 +53,8 @@ type Client struct {
 	// noLocatedInfo is set once the namenode refused getLocatedFileInfo as one without HABLE-463
 	// does: it logs a stack trace for each such call.
 	noLocatedInfo atomic.Bool
+
+	closed bool // guarded by options.StreamsAside
 }
 
 // ClientOptions represents the configurable options for a client.
@@ -139,6 +141,11 @@ type ClientOptions struct {
 	// disables the retries, so a call returns the refusal at once (EBUSY for a
 	// subtree lock).
 	NamenodeRetryBudget time.Duration
+	// Keeps the datanode connections of places that a reader comes back to, for
+	// programs that read one file at several places in turn. Clients that are
+	// given the same one share its bound. Nil keeps none: a Seek away from the
+	// place of the last read closes the connection.
+	StreamsAside *StreamsAside
 
 	// skipSaslForPrivilegedDatanodePorts implements a strange edge case present
 	// in the official java client. If data.transfer.protection is set but not
@@ -560,6 +567,7 @@ func (c *Client) executeWithLeaderFallback(method string, req proto.Message, res
 
 // Close terminates all underlying socket connections to remote server.
 func (c *Client) Close() error {
+	c.options.StreamsAside.closeClient(c)
 	if c.http != nil {
 		c.http.CloseIdleConnections()
 	}

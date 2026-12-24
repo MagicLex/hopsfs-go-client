@@ -393,6 +393,50 @@ func TestSkipFailureClosesConnection(t *testing.T) {
 	assert.True(t, dn.conns[0].closed.Load(), "the failed connection must be closed")
 }
 
+// brokenReply sends the first n bytes of the block, and ends the connection.
+func brokenReply(data []byte, n int) datanodeReply {
+	return func(conn net.Conn, req *hdfs.OpReadBlockProto) {
+		writeSuccess(conn, hdfs.ChecksumTypeProto_CHECKSUM_NULL, 0)
+		for off := 0; off < n; off += 1 << 16 {
+			writePacket(conn, uint64(off), data[off:off+1<<16], false)
+		}
+	}
+}
+
+func TestABreakWhileAsideIsForgiven(t *testing.T) {
+	data := make([]byte, 2*maxBuffered)
+	small := data[:1024]
+	for name, c := range map[string]struct {
+		data  []byte
+		reply datanodeReply
+		reads int // before the one that meets the fault
+		dials int
+	}{
+		"ended, within what the socket held": {data, brokenReply(data, 1<<16), 1 << 16, 2},
+		"ended, long after":                  {data, brokenReply(data, maxBuffered+1<<16), maxBuffered + 1<<16, 1},
+		"wrong checksum":                     {small, crcReply(small, 1), 512, 1},
+	} {
+		t.Run(name, func(t *testing.T) {
+			dn := &fakeDatanode{replies: []datanodeReply{c.reply, dataReply(c.data)}}
+			br := &BlockReader{ClientName: "cl", Block: readBlock("", uint64(len(c.data)), 50010), DialFunc: dn.dial}
+			defer br.Close()
+
+			_, err := io.ReadFull(br, make([]byte, 1))
+			require.NoError(t, err)
+			br.TakenUp()
+			_, err = io.ReadFull(br, make([]byte, c.reads-1))
+			require.NoError(t, err)
+			_, err = br.Read(make([]byte, 1))
+			if c.dials == 2 {
+				assert.NoError(t, err)
+			} else {
+				assert.Error(t, err, "the block has no other location")
+			}
+			assert.Len(t, dn.dials(), c.dials)
+		})
+	}
+}
+
 // A DataNode whose read ends before the block does fails the read, which
 // moves on to the next DataNode, for reads shorter and longer than a chunk.
 func TestReadEndsBeforeBlockEnd(t *testing.T) {
