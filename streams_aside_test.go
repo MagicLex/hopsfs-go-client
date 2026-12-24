@@ -262,6 +262,12 @@ func TestReadersAtOnceGetTheirOwnBytes(t *testing.T) {
 					if _, err := io.ReadFull(f, got); !assert.NoError(t, err) || !assert.True(t, bytes.Equal(content[from:from+len(got)], got), "the bytes at %d", from) {
 						return
 					}
+					aside.mu.Lock()
+					kept := len(aside.list)
+					aside.mu.Unlock()
+					if !assert.LessOrEqual(t, kept, 6) {
+						return
+					}
 					if at[place] = from - place<<20 + len(got); at[place] > 1<<20-3*piece {
 						at[place] = 0
 					}
@@ -270,5 +276,5 @@ func TestReadersAtOnceGetTheirOwnBytes(t *testing.T) {
 		}
 	}
 	readers.Wait()
-	assert.LessOrEqual(t, len(aside.list), 6)
+	assert.Empty(t, aside.list, "every reader is closed")
 }

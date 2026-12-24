@@ -8,8 +8,8 @@ import (
 	"io"
 	"io/ioutil"
 	"net"
+	"os"
 	"strings"
-	"syscall"
 	"time"
 
 	hdfs "github.com/colinmarc/hdfs/v2/internal/protocol/hadoop_hdfs"
@@ -244,14 +244,17 @@ func (br *BlockReader) dropConn(err error, ended bool) {
 		br.datanodes = newDatanodeFailover(br.datanodeAddresses())
 		return
 	}
+	br.forgiveTo = 0
 	br.datanodes.recordFailure(err)
 }
 
-// connectionEnded reports whether a read failed since the other side closed the
-// connection.
+// connectionEnded reports whether a read failed since the connection is gone:
+// the other side closed it, or the network gave it up. A read that ran into its
+// own deadline does not count.
 func connectionEnded(err error) bool {
+	var failed *net.OpError
 	return errors.Is(err, io.EOF) || errors.Is(err, io.ErrUnexpectedEOF) ||
-		errors.Is(err, syscall.ECONNRESET) || errors.Is(err, syscall.EPIPE)
+		(errors.As(err, &failed) && !errors.Is(err, os.ErrDeadlineExceeded))
 }
 
 // Unfinished reports whether the open stream has more of its block to give.
