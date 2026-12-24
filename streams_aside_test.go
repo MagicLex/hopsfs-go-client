@@ -85,6 +85,14 @@ func seeDatanodeConns(t *testing.T, c *Client) *datanodeConns {
 
 const piece = 64 * 1024
 
+// keepsAside returns a StreamsAside that closes no stream for its age, however
+// slow the test runs.
+func keepsAside(max int) *StreamsAside {
+	s := NewStreamsAside(max)
+	s.keep = time.Hour
+	return s
+}
+
 // openWide opens a file of n places, 1 MiB from one another, with a client of
 // its own that keeps streams in aside.
 func openWide(t *testing.T, places int, aside *StreamsAside) (*Client, *FileReader, []byte, *datanodeConns) {
@@ -128,7 +136,7 @@ func readAround(t *testing.T, f *FileReader, content []byte) {
 }
 
 func TestReadsAtSeveralPlacesKeepAStreamEach(t *testing.T) {
-	_, f, content, conns := openWide(t, 9, NewStreamsAside(8))
+	_, f, content, conns := openWide(t, 9, keepsAside(8))
 	readAround(t, f, content)
 	assert.Equal(t, 16, conns.dialed(), "each place is dialed at the first visit and at the second")
 }
@@ -141,7 +149,7 @@ func TestReadsAtSeveralPlacesDialWithoutStreamsAside(t *testing.T) {
 }
 
 func TestReadsAtPlacesFarApartKeepNoStream(t *testing.T) {
-	_, f, content, conns := openWide(t, 8, NewStreamsAside(8))
+	_, f, content, conns := openWide(t, 8, keepsAside(8))
 	for _, at := range rand.New(rand.NewSource(2)).Perm(8 * 4) {
 		readPiece(t, f, content, at*4*piece)
 		assert.EqualValues(t, 1, conns.open.Load(), "only the one in use")
@@ -160,7 +168,7 @@ func comeBack(t *testing.T, f *FileReader, content []byte, places int) {
 func TestAStreamThatEndsAsideIsDialedAnew(t *testing.T) {
 	for name, held := range map[string]int{"with nothing left to read": 0, "with bytes left in its socket": 3 * piece / 2} {
 		t.Run(name, func(t *testing.T) {
-			_, f, content, conns := openWide(t, 2, NewStreamsAside(8))
+			_, f, content, conns := openWide(t, 2, keepsAside(8))
 			comeBack(t, f, content, 2)
 			require.Equal(t, 4, conns.dialed())
 			conns.all[2].end(held) // the stream that lies aside
@@ -175,11 +183,10 @@ func TestAStreamThatEndsAsideIsDialedAnew(t *testing.T) {
 }
 
 func TestStreamsAsideAreFewAndEnd(t *testing.T) {
-	aside := NewStreamsAside(4)
+	aside := keepsAside(4)
 	_, f, content, conns := openWide(t, 6, aside)
 	comeBack(t, f, content, 6)
 	assert.EqualValues(t, 5, conns.open.Load(), "those aside, and the one in use")
-	assert.Eventually(t, func() bool { return conns.open.Load() == 1 }, 2*asideFor, 50*time.Millisecond, "after asideFor only the one in use is left")
 
 	comeBack(t, f, content, 3)
 	require.NoError(t, f.Relocate(f.name))
@@ -193,8 +200,20 @@ func TestStreamsAsideAreFewAndEnd(t *testing.T) {
 	assert.Empty(t, aside.left)
 }
 
+func TestAStreamStaysAsideForAWhile(t *testing.T) {
+	assert.Equal(t, 5*time.Second, NewStreamsAside(1).keep)
+	aside := keepsAside(4)
+	aside.keep = 2 * time.Second
+	_, f, content, conns := openWide(t, 3, aside)
+	comeBack(t, f, content, 3)
+	assert.Eventually(t, func() bool { return conns.open.Load() == 1 }, time.Minute, 50*time.Millisecond, "only the one in use is left")
+	aside.mu.Lock()
+	defer aside.mu.Unlock()
+	assert.Nil(t, aside.timer)
+}
+
 func TestClientsShareTheBoundOfTheirStreamsAside(t *testing.T) {
-	aside := NewStreamsAside(4)
+	aside := keepsAside(4)
 	_, f, content, conns := openWide(t, 4, aside)
 	_, otherF, otherContent, otherConns := openWide(t, 4, aside)
 	comeBack(t, f, content, 4)
@@ -203,7 +222,7 @@ func TestClientsShareTheBoundOfTheirStreamsAside(t *testing.T) {
 }
 
 func TestAClosedClientsStreamsEndAndNoOthers(t *testing.T) {
-	aside := NewStreamsAside(8)
+	aside := keepsAside(8)
 	c, f, content, conns := openWide(t, 3, aside)
 	_, otherF, otherContent, otherConns := openWide(t, 2, aside)
 	comeBack(t, f, content, 3)
@@ -218,10 +237,12 @@ func TestAClosedClientsStreamsEndAndNoOthers(t *testing.T) {
 }
 
 func TestReadersAtOnceGetTheirOwnBytes(t *testing.T) {
-	aside := NewStreamsAside(6)
+	aside := keepsAside(6)
 	var readers sync.WaitGroup
 	for i := 0; i < 2; i++ {
 		c, first, content, _ := openWide(t, 4, aside)
+		// A client's first read fetches the server's defaults, with no lock (HOPSFS-426).
+		readPiece(t, first, content, 0)
 		for j := 0; j < 4; j++ {
 			f, err := c.OpenLocated(first.name)
 			require.NoError(t, err)

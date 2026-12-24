@@ -29,6 +29,7 @@ const (
 // it, and its bound. Closing one of them closes its own streams.
 type StreamsAside struct {
 	max   int
+	keep  time.Duration // how long a stream stays aside
 	mu    sync.Mutex
 	list  []streamAside // the one put aside first comes first
 	timer *time.Timer
@@ -50,7 +51,7 @@ type streamAside struct {
 // NewStreamsAside returns a StreamsAside that holds at most max streams. When one
 // more comes, the one put aside first is closed.
 func NewStreamsAside(max int) *StreamsAside {
-	return &StreamsAside{max: max}
+	return &StreamsAside{max: max, keep: asideFor}
 }
 
 // put keeps the stream of a place the reader came back to. It closes any other,
@@ -80,7 +81,7 @@ func (s *StreamsAside) put(of *FileReader, stream *transfer.BlockReader, offset 
 	}
 	s.list = append(s.list, streamAside{of, stream, offset, time.Now()})
 	if s.timer == nil {
-		s.timer = time.AfterFunc(asideFor, s.expire)
+		s.timer = time.AfterFunc(s.keep, s.expire)
 	}
 }
 
@@ -164,7 +165,7 @@ func (s *StreamsAside) end(ends func(*FileReader) bool) {
 func (s *StreamsAside) expire() {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	for len(s.list) > 0 && time.Since(s.list[0].since) >= asideFor {
+	for len(s.list) > 0 && time.Since(s.list[0].since) >= s.keep {
 		s.remove(0).stream.Close()
 	}
 	s.setTimer()
@@ -177,7 +178,7 @@ func (s *StreamsAside) setTimer() {
 		s.timer = nil
 	}
 	if len(s.list) > 0 {
-		s.timer = time.AfterFunc(asideFor-time.Since(s.list[0].since), s.expire)
+		s.timer = time.AfterFunc(s.keep-time.Since(s.list[0].since), s.expire)
 	}
 }
 
