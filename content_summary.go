@@ -77,3 +77,45 @@ func (cs *ContentSummary) NameQuota() int {
 func (cs *ContentSummary) SpaceQuota() int64 {
 	return int64(cs.contentSummary.GetSpaceQuota())
 }
+
+// LastUpdatedContentSummary is the usage and quota of a directory, as the
+// namenode last recorded them.
+type LastUpdatedContentSummary struct {
+	summary *hdfs.LastUpdatedContentSummaryProto
+}
+
+// GetLastUpdatedContentSummary returns the usage and quota of the named path.
+// For a directory with a quota the namenode reads them from the quota's row,
+// which HopsFS updates some time after a change. For any other path it walks the
+// tree, as GetContentSummary does.
+func (c *Client) GetLastUpdatedContentSummary(name string) (*LastUpdatedContentSummary, error) {
+	req := &hdfs.GetLastUpdatedContentSummaryRequestProto{Path: proto.String(name)}
+	resp := &hdfs.GetLastUpdatedContentSummaryResponseProto{}
+
+	err := c.namenode.Execute("getLastUpdatedContentSummary", req, resp)
+	if err != nil {
+		return nil, &os.PathError{Op: "last updated content summary", Path: name, Err: interpretException(err)}
+	}
+
+	return &LastUpdatedContentSummary{resp.GetSummary()}, nil
+}
+
+// SpaceConsumed is the space used below the path, with replication counted.
+func (cs *LastUpdatedContentSummary) SpaceConsumed() int64 {
+	return int64(cs.summary.GetSpaceConsumed())
+}
+
+// SpaceQuota is the limit on SpaceConsumed, negative when there is none.
+func (cs *LastUpdatedContentSummary) SpaceQuota() int64 {
+	return int64(cs.summary.GetDsQuota())
+}
+
+// FileAndDirectoryCount is the number of names below the path, its own included.
+func (cs *LastUpdatedContentSummary) FileAndDirectoryCount() int64 {
+	return int64(cs.summary.GetFileandDirCount())
+}
+
+// NameQuota is the limit on FileAndDirectoryCount, negative when there is none.
+func (cs *LastUpdatedContentSummary) NameQuota() int64 {
+	return int64(cs.summary.GetNsQuota())
+}

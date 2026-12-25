@@ -663,11 +663,9 @@ type CreateRequestProto struct {
 	Unmasked              *FsPermissionProto           `protobuf:"bytes,9,opt,name=unmasked" json:"unmasked,omitempty"`
 	EcPolicyName          *string                      `protobuf:"bytes,10,opt,name=ecPolicyName" json:"ecPolicyName,omitempty"`
 	StoragePolicy         *string                      `protobuf:"bytes,11,opt,name=storagePolicy" json:"storagePolicy,omitempty"`
-	// hopsfs
-	// optional EncodingPolicyProto policy = 12;
-	Groupname     *string `protobuf:"bytes,13,opt,name=groupname" json:"groupname,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	Groupname             *string                      `protobuf:"bytes,13,opt,name=groupname" json:"groupname,omitempty"`
+	unknownFields         protoimpl.UnknownFields
+	sizeCache             protoimpl.SizeCache
 }
 
 func (x *CreateRequestProto) Reset() {
@@ -6743,6 +6741,170 @@ func (x *GetContentSummaryResponseProto) GetSummary() *ContentSummaryProto {
 	return nil
 }
 
+type GetLastUpdatedContentSummaryRequestProto struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Path          *string                `protobuf:"bytes,1,req,name=path" json:"path,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetLastUpdatedContentSummaryRequestProto) Reset() {
+	*x = GetLastUpdatedContentSummaryRequestProto{}
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[125]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetLastUpdatedContentSummaryRequestProto) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetLastUpdatedContentSummaryRequestProto) ProtoMessage() {}
+
+func (x *GetLastUpdatedContentSummaryRequestProto) ProtoReflect() protoreflect.Message {
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[125]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetLastUpdatedContentSummaryRequestProto.ProtoReflect.Descriptor instead.
+func (*GetLastUpdatedContentSummaryRequestProto) Descriptor() ([]byte, []int) {
+	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{125}
+}
+
+func (x *GetLastUpdatedContentSummaryRequestProto) GetPath() string {
+	if x != nil && x.Path != nil {
+		return *x.Path
+	}
+	return ""
+}
+
+type GetLastUpdatedContentSummaryResponseProto struct {
+	state         protoimpl.MessageState          `protogen:"open.v1"`
+	Summary       *LastUpdatedContentSummaryProto `protobuf:"bytes,1,req,name=summary" json:"summary,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetLastUpdatedContentSummaryResponseProto) Reset() {
+	*x = GetLastUpdatedContentSummaryResponseProto{}
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[126]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetLastUpdatedContentSummaryResponseProto) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetLastUpdatedContentSummaryResponseProto) ProtoMessage() {}
+
+func (x *GetLastUpdatedContentSummaryResponseProto) ProtoReflect() protoreflect.Message {
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[126]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetLastUpdatedContentSummaryResponseProto.ProtoReflect.Descriptor instead.
+func (*GetLastUpdatedContentSummaryResponseProto) Descriptor() ([]byte, []int) {
+	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{126}
+}
+
+func (x *GetLastUpdatedContentSummaryResponseProto) GetSummary() *LastUpdatedContentSummaryProto {
+	if x != nil {
+		return x.Summary
+	}
+	return nil
+}
+
+type LastUpdatedContentSummaryProto struct {
+	state           protoimpl.MessageState      `protogen:"open.v1"`
+	FileandDirCount *uint64                     `protobuf:"varint,1,req,name=fileandDirCount" json:"fileandDirCount,omitempty"`
+	NsQuota         *uint64                     `protobuf:"varint,2,req,name=nsQuota" json:"nsQuota,omitempty"`
+	SpaceConsumed   *uint64                     `protobuf:"varint,3,req,name=spaceConsumed" json:"spaceConsumed,omitempty"`
+	DsQuota         *uint64                     `protobuf:"varint,4,req,name=dsQuota" json:"dsQuota,omitempty"`
+	TypeQuotaInfos  *StorageTypeQuotaInfosProto `protobuf:"bytes,5,opt,name=typeQuotaInfos" json:"typeQuotaInfos,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *LastUpdatedContentSummaryProto) Reset() {
+	*x = LastUpdatedContentSummaryProto{}
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[127]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *LastUpdatedContentSummaryProto) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*LastUpdatedContentSummaryProto) ProtoMessage() {}
+
+func (x *LastUpdatedContentSummaryProto) ProtoReflect() protoreflect.Message {
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[127]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use LastUpdatedContentSummaryProto.ProtoReflect.Descriptor instead.
+func (*LastUpdatedContentSummaryProto) Descriptor() ([]byte, []int) {
+	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{127}
+}
+
+func (x *LastUpdatedContentSummaryProto) GetFileandDirCount() uint64 {
+	if x != nil && x.FileandDirCount != nil {
+		return *x.FileandDirCount
+	}
+	return 0
+}
+
+func (x *LastUpdatedContentSummaryProto) GetNsQuota() uint64 {
+	if x != nil && x.NsQuota != nil {
+		return *x.NsQuota
+	}
+	return 0
+}
+
+func (x *LastUpdatedContentSummaryProto) GetSpaceConsumed() uint64 {
+	if x != nil && x.SpaceConsumed != nil {
+		return *x.SpaceConsumed
+	}
+	return 0
+}
+
+func (x *LastUpdatedContentSummaryProto) GetDsQuota() uint64 {
+	if x != nil && x.DsQuota != nil {
+		return *x.DsQuota
+	}
+	return 0
+}
+
+func (x *LastUpdatedContentSummaryProto) GetTypeQuotaInfos() *StorageTypeQuotaInfosProto {
+	if x != nil {
+		return x.TypeQuotaInfos
+	}
+	return nil
+}
+
 type GetQuotaUsageRequestProto struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Path          *string                `protobuf:"bytes,1,req,name=path" json:"path,omitempty"`
@@ -6752,7 +6914,7 @@ type GetQuotaUsageRequestProto struct {
 
 func (x *GetQuotaUsageRequestProto) Reset() {
 	*x = GetQuotaUsageRequestProto{}
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[125]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[128]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6764,7 +6926,7 @@ func (x *GetQuotaUsageRequestProto) String() string {
 func (*GetQuotaUsageRequestProto) ProtoMessage() {}
 
 func (x *GetQuotaUsageRequestProto) ProtoReflect() protoreflect.Message {
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[125]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[128]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6777,7 +6939,7 @@ func (x *GetQuotaUsageRequestProto) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetQuotaUsageRequestProto.ProtoReflect.Descriptor instead.
 func (*GetQuotaUsageRequestProto) Descriptor() ([]byte, []int) {
-	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{125}
+	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{128}
 }
 
 func (x *GetQuotaUsageRequestProto) GetPath() string {
@@ -6796,7 +6958,7 @@ type GetQuotaUsageResponseProto struct {
 
 func (x *GetQuotaUsageResponseProto) Reset() {
 	*x = GetQuotaUsageResponseProto{}
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[126]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[129]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6808,7 +6970,7 @@ func (x *GetQuotaUsageResponseProto) String() string {
 func (*GetQuotaUsageResponseProto) ProtoMessage() {}
 
 func (x *GetQuotaUsageResponseProto) ProtoReflect() protoreflect.Message {
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[126]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[129]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6821,7 +6983,7 @@ func (x *GetQuotaUsageResponseProto) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetQuotaUsageResponseProto.ProtoReflect.Descriptor instead.
 func (*GetQuotaUsageResponseProto) Descriptor() ([]byte, []int) {
-	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{126}
+	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{129}
 }
 
 func (x *GetQuotaUsageResponseProto) GetUsage() *QuotaUsageProto {
@@ -6843,7 +7005,7 @@ type SetQuotaRequestProto struct {
 
 func (x *SetQuotaRequestProto) Reset() {
 	*x = SetQuotaRequestProto{}
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[127]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[130]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6855,7 +7017,7 @@ func (x *SetQuotaRequestProto) String() string {
 func (*SetQuotaRequestProto) ProtoMessage() {}
 
 func (x *SetQuotaRequestProto) ProtoReflect() protoreflect.Message {
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[127]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[130]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6868,7 +7030,7 @@ func (x *SetQuotaRequestProto) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetQuotaRequestProto.ProtoReflect.Descriptor instead.
 func (*SetQuotaRequestProto) Descriptor() ([]byte, []int) {
-	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{127}
+	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{130}
 }
 
 func (x *SetQuotaRequestProto) GetPath() string {
@@ -6907,7 +7069,7 @@ type SetQuotaResponseProto struct {
 
 func (x *SetQuotaResponseProto) Reset() {
 	*x = SetQuotaResponseProto{}
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[128]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[131]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6919,7 +7081,7 @@ func (x *SetQuotaResponseProto) String() string {
 func (*SetQuotaResponseProto) ProtoMessage() {}
 
 func (x *SetQuotaResponseProto) ProtoReflect() protoreflect.Message {
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[128]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[131]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6932,7 +7094,7 @@ func (x *SetQuotaResponseProto) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetQuotaResponseProto.ProtoReflect.Descriptor instead.
 func (*SetQuotaResponseProto) Descriptor() ([]byte, []int) {
-	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{128}
+	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{131}
 }
 
 type FsyncRequestProto struct {
@@ -6953,7 +7115,7 @@ const (
 
 func (x *FsyncRequestProto) Reset() {
 	*x = FsyncRequestProto{}
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[129]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[132]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6965,7 +7127,7 @@ func (x *FsyncRequestProto) String() string {
 func (*FsyncRequestProto) ProtoMessage() {}
 
 func (x *FsyncRequestProto) ProtoReflect() protoreflect.Message {
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[129]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[132]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6978,7 +7140,7 @@ func (x *FsyncRequestProto) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FsyncRequestProto.ProtoReflect.Descriptor instead.
 func (*FsyncRequestProto) Descriptor() ([]byte, []int) {
-	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{129}
+	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{132}
 }
 
 func (x *FsyncRequestProto) GetSrc() string {
@@ -7017,7 +7179,7 @@ type FsyncResponseProto struct {
 
 func (x *FsyncResponseProto) Reset() {
 	*x = FsyncResponseProto{}
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[130]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[133]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7029,7 +7191,7 @@ func (x *FsyncResponseProto) String() string {
 func (*FsyncResponseProto) ProtoMessage() {}
 
 func (x *FsyncResponseProto) ProtoReflect() protoreflect.Message {
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[130]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[133]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7042,7 +7204,7 @@ func (x *FsyncResponseProto) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FsyncResponseProto.ProtoReflect.Descriptor instead.
 func (*FsyncResponseProto) Descriptor() ([]byte, []int) {
-	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{130}
+	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{133}
 }
 
 type SetTimesRequestProto struct {
@@ -7056,7 +7218,7 @@ type SetTimesRequestProto struct {
 
 func (x *SetTimesRequestProto) Reset() {
 	*x = SetTimesRequestProto{}
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[131]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[134]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7068,7 +7230,7 @@ func (x *SetTimesRequestProto) String() string {
 func (*SetTimesRequestProto) ProtoMessage() {}
 
 func (x *SetTimesRequestProto) ProtoReflect() protoreflect.Message {
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[131]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[134]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7081,7 +7243,7 @@ func (x *SetTimesRequestProto) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetTimesRequestProto.ProtoReflect.Descriptor instead.
 func (*SetTimesRequestProto) Descriptor() ([]byte, []int) {
-	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{131}
+	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{134}
 }
 
 func (x *SetTimesRequestProto) GetSrc() string {
@@ -7113,7 +7275,7 @@ type SetTimesResponseProto struct {
 
 func (x *SetTimesResponseProto) Reset() {
 	*x = SetTimesResponseProto{}
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[132]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[135]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7125,7 +7287,7 @@ func (x *SetTimesResponseProto) String() string {
 func (*SetTimesResponseProto) ProtoMessage() {}
 
 func (x *SetTimesResponseProto) ProtoReflect() protoreflect.Message {
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[132]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[135]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7138,7 +7300,7 @@ func (x *SetTimesResponseProto) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetTimesResponseProto.ProtoReflect.Descriptor instead.
 func (*SetTimesResponseProto) Descriptor() ([]byte, []int) {
-	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{132}
+	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{135}
 }
 
 type CreateSymlinkRequestProto struct {
@@ -7153,7 +7315,7 @@ type CreateSymlinkRequestProto struct {
 
 func (x *CreateSymlinkRequestProto) Reset() {
 	*x = CreateSymlinkRequestProto{}
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[133]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[136]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7165,7 +7327,7 @@ func (x *CreateSymlinkRequestProto) String() string {
 func (*CreateSymlinkRequestProto) ProtoMessage() {}
 
 func (x *CreateSymlinkRequestProto) ProtoReflect() protoreflect.Message {
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[133]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[136]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7178,7 +7340,7 @@ func (x *CreateSymlinkRequestProto) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateSymlinkRequestProto.ProtoReflect.Descriptor instead.
 func (*CreateSymlinkRequestProto) Descriptor() ([]byte, []int) {
-	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{133}
+	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{136}
 }
 
 func (x *CreateSymlinkRequestProto) GetTarget() string {
@@ -7217,7 +7379,7 @@ type CreateSymlinkResponseProto struct {
 
 func (x *CreateSymlinkResponseProto) Reset() {
 	*x = CreateSymlinkResponseProto{}
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[134]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[137]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7229,7 +7391,7 @@ func (x *CreateSymlinkResponseProto) String() string {
 func (*CreateSymlinkResponseProto) ProtoMessage() {}
 
 func (x *CreateSymlinkResponseProto) ProtoReflect() protoreflect.Message {
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[134]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[137]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7242,7 +7404,7 @@ func (x *CreateSymlinkResponseProto) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateSymlinkResponseProto.ProtoReflect.Descriptor instead.
 func (*CreateSymlinkResponseProto) Descriptor() ([]byte, []int) {
-	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{134}
+	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{137}
 }
 
 type GetLinkTargetRequestProto struct {
@@ -7254,7 +7416,7 @@ type GetLinkTargetRequestProto struct {
 
 func (x *GetLinkTargetRequestProto) Reset() {
 	*x = GetLinkTargetRequestProto{}
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[135]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[138]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7266,7 +7428,7 @@ func (x *GetLinkTargetRequestProto) String() string {
 func (*GetLinkTargetRequestProto) ProtoMessage() {}
 
 func (x *GetLinkTargetRequestProto) ProtoReflect() protoreflect.Message {
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[135]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[138]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7279,7 +7441,7 @@ func (x *GetLinkTargetRequestProto) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetLinkTargetRequestProto.ProtoReflect.Descriptor instead.
 func (*GetLinkTargetRequestProto) Descriptor() ([]byte, []int) {
-	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{135}
+	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{138}
 }
 
 func (x *GetLinkTargetRequestProto) GetPath() string {
@@ -7298,7 +7460,7 @@ type GetLinkTargetResponseProto struct {
 
 func (x *GetLinkTargetResponseProto) Reset() {
 	*x = GetLinkTargetResponseProto{}
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[136]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[139]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7310,7 +7472,7 @@ func (x *GetLinkTargetResponseProto) String() string {
 func (*GetLinkTargetResponseProto) ProtoMessage() {}
 
 func (x *GetLinkTargetResponseProto) ProtoReflect() protoreflect.Message {
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[136]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[139]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7323,7 +7485,7 @@ func (x *GetLinkTargetResponseProto) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetLinkTargetResponseProto.ProtoReflect.Descriptor instead.
 func (*GetLinkTargetResponseProto) Descriptor() ([]byte, []int) {
-	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{136}
+	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{139}
 }
 
 func (x *GetLinkTargetResponseProto) GetTargetPath() string {
@@ -7343,7 +7505,7 @@ type UpdateBlockForPipelineRequestProto struct {
 
 func (x *UpdateBlockForPipelineRequestProto) Reset() {
 	*x = UpdateBlockForPipelineRequestProto{}
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[137]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[140]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7355,7 +7517,7 @@ func (x *UpdateBlockForPipelineRequestProto) String() string {
 func (*UpdateBlockForPipelineRequestProto) ProtoMessage() {}
 
 func (x *UpdateBlockForPipelineRequestProto) ProtoReflect() protoreflect.Message {
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[137]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[140]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7368,7 +7530,7 @@ func (x *UpdateBlockForPipelineRequestProto) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use UpdateBlockForPipelineRequestProto.ProtoReflect.Descriptor instead.
 func (*UpdateBlockForPipelineRequestProto) Descriptor() ([]byte, []int) {
-	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{137}
+	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{140}
 }
 
 func (x *UpdateBlockForPipelineRequestProto) GetBlock() *ExtendedBlockProto {
@@ -7394,7 +7556,7 @@ type UpdateBlockForPipelineResponseProto struct {
 
 func (x *UpdateBlockForPipelineResponseProto) Reset() {
 	*x = UpdateBlockForPipelineResponseProto{}
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[138]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[141]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7406,7 +7568,7 @@ func (x *UpdateBlockForPipelineResponseProto) String() string {
 func (*UpdateBlockForPipelineResponseProto) ProtoMessage() {}
 
 func (x *UpdateBlockForPipelineResponseProto) ProtoReflect() protoreflect.Message {
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[138]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[141]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7419,7 +7581,7 @@ func (x *UpdateBlockForPipelineResponseProto) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use UpdateBlockForPipelineResponseProto.ProtoReflect.Descriptor instead.
 func (*UpdateBlockForPipelineResponseProto) Descriptor() ([]byte, []int) {
-	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{138}
+	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{141}
 }
 
 func (x *UpdateBlockForPipelineResponseProto) GetBlock() *LocatedBlockProto {
@@ -7442,7 +7604,7 @@ type UpdatePipelineRequestProto struct {
 
 func (x *UpdatePipelineRequestProto) Reset() {
 	*x = UpdatePipelineRequestProto{}
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[139]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[142]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7454,7 +7616,7 @@ func (x *UpdatePipelineRequestProto) String() string {
 func (*UpdatePipelineRequestProto) ProtoMessage() {}
 
 func (x *UpdatePipelineRequestProto) ProtoReflect() protoreflect.Message {
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[139]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[142]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7467,7 +7629,7 @@ func (x *UpdatePipelineRequestProto) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdatePipelineRequestProto.ProtoReflect.Descriptor instead.
 func (*UpdatePipelineRequestProto) Descriptor() ([]byte, []int) {
-	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{139}
+	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{142}
 }
 
 func (x *UpdatePipelineRequestProto) GetClientName() string {
@@ -7513,7 +7675,7 @@ type UpdatePipelineResponseProto struct {
 
 func (x *UpdatePipelineResponseProto) Reset() {
 	*x = UpdatePipelineResponseProto{}
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[140]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[143]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7525,7 +7687,7 @@ func (x *UpdatePipelineResponseProto) String() string {
 func (*UpdatePipelineResponseProto) ProtoMessage() {}
 
 func (x *UpdatePipelineResponseProto) ProtoReflect() protoreflect.Message {
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[140]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[143]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7538,7 +7700,7 @@ func (x *UpdatePipelineResponseProto) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdatePipelineResponseProto.ProtoReflect.Descriptor instead.
 func (*UpdatePipelineResponseProto) Descriptor() ([]byte, []int) {
-	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{140}
+	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{143}
 }
 
 type SetBalancerBandwidthRequestProto struct {
@@ -7550,7 +7712,7 @@ type SetBalancerBandwidthRequestProto struct {
 
 func (x *SetBalancerBandwidthRequestProto) Reset() {
 	*x = SetBalancerBandwidthRequestProto{}
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[141]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[144]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7562,7 +7724,7 @@ func (x *SetBalancerBandwidthRequestProto) String() string {
 func (*SetBalancerBandwidthRequestProto) ProtoMessage() {}
 
 func (x *SetBalancerBandwidthRequestProto) ProtoReflect() protoreflect.Message {
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[141]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[144]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7575,7 +7737,7 @@ func (x *SetBalancerBandwidthRequestProto) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetBalancerBandwidthRequestProto.ProtoReflect.Descriptor instead.
 func (*SetBalancerBandwidthRequestProto) Descriptor() ([]byte, []int) {
-	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{141}
+	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{144}
 }
 
 func (x *SetBalancerBandwidthRequestProto) GetBandwidth() int64 {
@@ -7593,7 +7755,7 @@ type SetBalancerBandwidthResponseProto struct {
 
 func (x *SetBalancerBandwidthResponseProto) Reset() {
 	*x = SetBalancerBandwidthResponseProto{}
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[142]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[145]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7605,7 +7767,7 @@ func (x *SetBalancerBandwidthResponseProto) String() string {
 func (*SetBalancerBandwidthResponseProto) ProtoMessage() {}
 
 func (x *SetBalancerBandwidthResponseProto) ProtoReflect() protoreflect.Message {
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[142]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[145]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7618,7 +7780,7 @@ func (x *SetBalancerBandwidthResponseProto) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use SetBalancerBandwidthResponseProto.ProtoReflect.Descriptor instead.
 func (*SetBalancerBandwidthResponseProto) Descriptor() ([]byte, []int) {
-	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{142}
+	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{145}
 }
 
 type GetDataEncryptionKeyRequestProto struct {
@@ -7629,7 +7791,7 @@ type GetDataEncryptionKeyRequestProto struct {
 
 func (x *GetDataEncryptionKeyRequestProto) Reset() {
 	*x = GetDataEncryptionKeyRequestProto{}
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[143]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[146]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7641,7 +7803,7 @@ func (x *GetDataEncryptionKeyRequestProto) String() string {
 func (*GetDataEncryptionKeyRequestProto) ProtoMessage() {}
 
 func (x *GetDataEncryptionKeyRequestProto) ProtoReflect() protoreflect.Message {
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[143]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[146]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7654,7 +7816,7 @@ func (x *GetDataEncryptionKeyRequestProto) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetDataEncryptionKeyRequestProto.ProtoReflect.Descriptor instead.
 func (*GetDataEncryptionKeyRequestProto) Descriptor() ([]byte, []int) {
-	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{143}
+	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{146}
 }
 
 type GetDataEncryptionKeyResponseProto struct {
@@ -7666,7 +7828,7 @@ type GetDataEncryptionKeyResponseProto struct {
 
 func (x *GetDataEncryptionKeyResponseProto) Reset() {
 	*x = GetDataEncryptionKeyResponseProto{}
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[144]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[147]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7678,7 +7840,7 @@ func (x *GetDataEncryptionKeyResponseProto) String() string {
 func (*GetDataEncryptionKeyResponseProto) ProtoMessage() {}
 
 func (x *GetDataEncryptionKeyResponseProto) ProtoReflect() protoreflect.Message {
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[144]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[147]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7691,7 +7853,7 @@ func (x *GetDataEncryptionKeyResponseProto) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use GetDataEncryptionKeyResponseProto.ProtoReflect.Descriptor instead.
 func (*GetDataEncryptionKeyResponseProto) Descriptor() ([]byte, []int) {
-	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{144}
+	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{147}
 }
 
 func (x *GetDataEncryptionKeyResponseProto) GetDataEncryptionKey() *DataEncryptionKeyProto {
@@ -7718,7 +7880,7 @@ type ActiveNodeProto struct {
 
 func (x *ActiveNodeProto) Reset() {
 	*x = ActiveNodeProto{}
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[145]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[148]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7730,7 +7892,7 @@ func (x *ActiveNodeProto) String() string {
 func (*ActiveNodeProto) ProtoMessage() {}
 
 func (x *ActiveNodeProto) ProtoReflect() protoreflect.Message {
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[145]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[148]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7743,7 +7905,7 @@ func (x *ActiveNodeProto) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ActiveNodeProto.ProtoReflect.Descriptor instead.
 func (*ActiveNodeProto) Descriptor() ([]byte, []int) {
-	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{145}
+	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{148}
 }
 
 func (x *ActiveNodeProto) GetId() int64 {
@@ -7810,7 +7972,7 @@ type ActiveNamenodeListRequestProto struct {
 
 func (x *ActiveNamenodeListRequestProto) Reset() {
 	*x = ActiveNamenodeListRequestProto{}
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[146]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[149]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7822,7 +7984,7 @@ func (x *ActiveNamenodeListRequestProto) String() string {
 func (*ActiveNamenodeListRequestProto) ProtoMessage() {}
 
 func (x *ActiveNamenodeListRequestProto) ProtoReflect() protoreflect.Message {
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[146]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[149]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7835,7 +7997,7 @@ func (x *ActiveNamenodeListRequestProto) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ActiveNamenodeListRequestProto.ProtoReflect.Descriptor instead.
 func (*ActiveNamenodeListRequestProto) Descriptor() ([]byte, []int) {
-	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{146}
+	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{149}
 }
 
 type ActiveNamenodeListResponseProto struct {
@@ -7847,7 +8009,7 @@ type ActiveNamenodeListResponseProto struct {
 
 func (x *ActiveNamenodeListResponseProto) Reset() {
 	*x = ActiveNamenodeListResponseProto{}
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[147]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[150]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7859,7 +8021,7 @@ func (x *ActiveNamenodeListResponseProto) String() string {
 func (*ActiveNamenodeListResponseProto) ProtoMessage() {}
 
 func (x *ActiveNamenodeListResponseProto) ProtoReflect() protoreflect.Message {
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[147]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[150]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7872,7 +8034,7 @@ func (x *ActiveNamenodeListResponseProto) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ActiveNamenodeListResponseProto.ProtoReflect.Descriptor instead.
 func (*ActiveNamenodeListResponseProto) Descriptor() ([]byte, []int) {
-	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{147}
+	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{150}
 }
 
 func (x *ActiveNamenodeListResponseProto) GetNamenodes() []*ActiveNodeProto {
@@ -7890,7 +8052,7 @@ type GetEpochMSRequestProto struct {
 
 func (x *GetEpochMSRequestProto) Reset() {
 	*x = GetEpochMSRequestProto{}
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[148]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[151]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7902,7 +8064,7 @@ func (x *GetEpochMSRequestProto) String() string {
 func (*GetEpochMSRequestProto) ProtoMessage() {}
 
 func (x *GetEpochMSRequestProto) ProtoReflect() protoreflect.Message {
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[148]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[151]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7915,7 +8077,7 @@ func (x *GetEpochMSRequestProto) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetEpochMSRequestProto.ProtoReflect.Descriptor instead.
 func (*GetEpochMSRequestProto) Descriptor() ([]byte, []int) {
-	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{148}
+	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{151}
 }
 
 type GetEpochMSResponseProto struct {
@@ -7927,7 +8089,7 @@ type GetEpochMSResponseProto struct {
 
 func (x *GetEpochMSResponseProto) Reset() {
 	*x = GetEpochMSResponseProto{}
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[149]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[152]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7939,7 +8101,7 @@ func (x *GetEpochMSResponseProto) String() string {
 func (*GetEpochMSResponseProto) ProtoMessage() {}
 
 func (x *GetEpochMSResponseProto) ProtoReflect() protoreflect.Message {
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[149]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[152]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7952,7 +8114,7 @@ func (x *GetEpochMSResponseProto) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetEpochMSResponseProto.ProtoReflect.Descriptor instead.
 func (*GetEpochMSResponseProto) Descriptor() ([]byte, []int) {
-	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{149}
+	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{152}
 }
 
 func (x *GetEpochMSResponseProto) GetEpoch() int64 {
@@ -7972,7 +8134,7 @@ type CreateSnapshotRequestProto struct {
 
 func (x *CreateSnapshotRequestProto) Reset() {
 	*x = CreateSnapshotRequestProto{}
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[150]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[153]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7984,7 +8146,7 @@ func (x *CreateSnapshotRequestProto) String() string {
 func (*CreateSnapshotRequestProto) ProtoMessage() {}
 
 func (x *CreateSnapshotRequestProto) ProtoReflect() protoreflect.Message {
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[150]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[153]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7997,7 +8159,7 @@ func (x *CreateSnapshotRequestProto) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateSnapshotRequestProto.ProtoReflect.Descriptor instead.
 func (*CreateSnapshotRequestProto) Descriptor() ([]byte, []int) {
-	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{150}
+	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{153}
 }
 
 func (x *CreateSnapshotRequestProto) GetSnapshotRoot() string {
@@ -8023,7 +8185,7 @@ type CreateSnapshotResponseProto struct {
 
 func (x *CreateSnapshotResponseProto) Reset() {
 	*x = CreateSnapshotResponseProto{}
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[151]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[154]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8035,7 +8197,7 @@ func (x *CreateSnapshotResponseProto) String() string {
 func (*CreateSnapshotResponseProto) ProtoMessage() {}
 
 func (x *CreateSnapshotResponseProto) ProtoReflect() protoreflect.Message {
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[151]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[154]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8048,7 +8210,7 @@ func (x *CreateSnapshotResponseProto) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateSnapshotResponseProto.ProtoReflect.Descriptor instead.
 func (*CreateSnapshotResponseProto) Descriptor() ([]byte, []int) {
-	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{151}
+	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{154}
 }
 
 func (x *CreateSnapshotResponseProto) GetSnapshotPath() string {
@@ -8069,7 +8231,7 @@ type RenameSnapshotRequestProto struct {
 
 func (x *RenameSnapshotRequestProto) Reset() {
 	*x = RenameSnapshotRequestProto{}
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[152]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[155]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8081,7 +8243,7 @@ func (x *RenameSnapshotRequestProto) String() string {
 func (*RenameSnapshotRequestProto) ProtoMessage() {}
 
 func (x *RenameSnapshotRequestProto) ProtoReflect() protoreflect.Message {
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[152]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[155]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8094,7 +8256,7 @@ func (x *RenameSnapshotRequestProto) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RenameSnapshotRequestProto.ProtoReflect.Descriptor instead.
 func (*RenameSnapshotRequestProto) Descriptor() ([]byte, []int) {
-	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{152}
+	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{155}
 }
 
 func (x *RenameSnapshotRequestProto) GetSnapshotRoot() string {
@@ -8126,7 +8288,7 @@ type RenameSnapshotResponseProto struct {
 
 func (x *RenameSnapshotResponseProto) Reset() {
 	*x = RenameSnapshotResponseProto{}
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[153]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[156]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8138,7 +8300,7 @@ func (x *RenameSnapshotResponseProto) String() string {
 func (*RenameSnapshotResponseProto) ProtoMessage() {}
 
 func (x *RenameSnapshotResponseProto) ProtoReflect() protoreflect.Message {
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[153]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[156]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8151,7 +8313,7 @@ func (x *RenameSnapshotResponseProto) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RenameSnapshotResponseProto.ProtoReflect.Descriptor instead.
 func (*RenameSnapshotResponseProto) Descriptor() ([]byte, []int) {
-	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{153}
+	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{156}
 }
 
 type AllowSnapshotRequestProto struct {
@@ -8163,7 +8325,7 @@ type AllowSnapshotRequestProto struct {
 
 func (x *AllowSnapshotRequestProto) Reset() {
 	*x = AllowSnapshotRequestProto{}
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[154]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[157]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8175,7 +8337,7 @@ func (x *AllowSnapshotRequestProto) String() string {
 func (*AllowSnapshotRequestProto) ProtoMessage() {}
 
 func (x *AllowSnapshotRequestProto) ProtoReflect() protoreflect.Message {
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[154]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[157]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8188,7 +8350,7 @@ func (x *AllowSnapshotRequestProto) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AllowSnapshotRequestProto.ProtoReflect.Descriptor instead.
 func (*AllowSnapshotRequestProto) Descriptor() ([]byte, []int) {
-	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{154}
+	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{157}
 }
 
 func (x *AllowSnapshotRequestProto) GetSnapshotRoot() string {
@@ -8206,7 +8368,7 @@ type AllowSnapshotResponseProto struct {
 
 func (x *AllowSnapshotResponseProto) Reset() {
 	*x = AllowSnapshotResponseProto{}
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[155]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[158]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8218,7 +8380,7 @@ func (x *AllowSnapshotResponseProto) String() string {
 func (*AllowSnapshotResponseProto) ProtoMessage() {}
 
 func (x *AllowSnapshotResponseProto) ProtoReflect() protoreflect.Message {
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[155]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[158]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8231,7 +8393,7 @@ func (x *AllowSnapshotResponseProto) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AllowSnapshotResponseProto.ProtoReflect.Descriptor instead.
 func (*AllowSnapshotResponseProto) Descriptor() ([]byte, []int) {
-	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{155}
+	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{158}
 }
 
 type DisallowSnapshotRequestProto struct {
@@ -8243,7 +8405,7 @@ type DisallowSnapshotRequestProto struct {
 
 func (x *DisallowSnapshotRequestProto) Reset() {
 	*x = DisallowSnapshotRequestProto{}
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[156]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[159]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8255,7 +8417,7 @@ func (x *DisallowSnapshotRequestProto) String() string {
 func (*DisallowSnapshotRequestProto) ProtoMessage() {}
 
 func (x *DisallowSnapshotRequestProto) ProtoReflect() protoreflect.Message {
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[156]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[159]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8268,7 +8430,7 @@ func (x *DisallowSnapshotRequestProto) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DisallowSnapshotRequestProto.ProtoReflect.Descriptor instead.
 func (*DisallowSnapshotRequestProto) Descriptor() ([]byte, []int) {
-	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{156}
+	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{159}
 }
 
 func (x *DisallowSnapshotRequestProto) GetSnapshotRoot() string {
@@ -8286,7 +8448,7 @@ type DisallowSnapshotResponseProto struct {
 
 func (x *DisallowSnapshotResponseProto) Reset() {
 	*x = DisallowSnapshotResponseProto{}
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[157]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[160]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8298,7 +8460,7 @@ func (x *DisallowSnapshotResponseProto) String() string {
 func (*DisallowSnapshotResponseProto) ProtoMessage() {}
 
 func (x *DisallowSnapshotResponseProto) ProtoReflect() protoreflect.Message {
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[157]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[160]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8311,7 +8473,7 @@ func (x *DisallowSnapshotResponseProto) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DisallowSnapshotResponseProto.ProtoReflect.Descriptor instead.
 func (*DisallowSnapshotResponseProto) Descriptor() ([]byte, []int) {
-	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{157}
+	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{160}
 }
 
 type DeleteSnapshotRequestProto struct {
@@ -8324,7 +8486,7 @@ type DeleteSnapshotRequestProto struct {
 
 func (x *DeleteSnapshotRequestProto) Reset() {
 	*x = DeleteSnapshotRequestProto{}
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[158]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[161]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8336,7 +8498,7 @@ func (x *DeleteSnapshotRequestProto) String() string {
 func (*DeleteSnapshotRequestProto) ProtoMessage() {}
 
 func (x *DeleteSnapshotRequestProto) ProtoReflect() protoreflect.Message {
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[158]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[161]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8349,7 +8511,7 @@ func (x *DeleteSnapshotRequestProto) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteSnapshotRequestProto.ProtoReflect.Descriptor instead.
 func (*DeleteSnapshotRequestProto) Descriptor() ([]byte, []int) {
-	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{158}
+	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{161}
 }
 
 func (x *DeleteSnapshotRequestProto) GetSnapshotRoot() string {
@@ -8374,7 +8536,7 @@ type DeleteSnapshotResponseProto struct {
 
 func (x *DeleteSnapshotResponseProto) Reset() {
 	*x = DeleteSnapshotResponseProto{}
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[159]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[162]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8386,7 +8548,7 @@ func (x *DeleteSnapshotResponseProto) String() string {
 func (*DeleteSnapshotResponseProto) ProtoMessage() {}
 
 func (x *DeleteSnapshotResponseProto) ProtoReflect() protoreflect.Message {
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[159]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[162]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8399,7 +8561,7 @@ func (x *DeleteSnapshotResponseProto) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteSnapshotResponseProto.ProtoReflect.Descriptor instead.
 func (*DeleteSnapshotResponseProto) Descriptor() ([]byte, []int) {
-	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{159}
+	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{162}
 }
 
 type CheckAccessRequestProto struct {
@@ -8412,7 +8574,7 @@ type CheckAccessRequestProto struct {
 
 func (x *CheckAccessRequestProto) Reset() {
 	*x = CheckAccessRequestProto{}
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[160]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[163]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8424,7 +8586,7 @@ func (x *CheckAccessRequestProto) String() string {
 func (*CheckAccessRequestProto) ProtoMessage() {}
 
 func (x *CheckAccessRequestProto) ProtoReflect() protoreflect.Message {
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[160]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[163]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8437,7 +8599,7 @@ func (x *CheckAccessRequestProto) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CheckAccessRequestProto.ProtoReflect.Descriptor instead.
 func (*CheckAccessRequestProto) Descriptor() ([]byte, []int) {
-	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{160}
+	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{163}
 }
 
 func (x *CheckAccessRequestProto) GetPath() string {
@@ -8462,7 +8624,7 @@ type CheckAccessResponseProto struct {
 
 func (x *CheckAccessResponseProto) Reset() {
 	*x = CheckAccessResponseProto{}
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[161]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[164]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8474,7 +8636,7 @@ func (x *CheckAccessResponseProto) String() string {
 func (*CheckAccessResponseProto) ProtoMessage() {}
 
 func (x *CheckAccessResponseProto) ProtoReflect() protoreflect.Message {
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[161]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[164]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8487,7 +8649,7 @@ func (x *CheckAccessResponseProto) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CheckAccessResponseProto.ProtoReflect.Descriptor instead.
 func (*CheckAccessResponseProto) Descriptor() ([]byte, []int) {
-	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{161}
+	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{164}
 }
 
 type GetCurrentEditLogTxidRequestProto struct {
@@ -8498,7 +8660,7 @@ type GetCurrentEditLogTxidRequestProto struct {
 
 func (x *GetCurrentEditLogTxidRequestProto) Reset() {
 	*x = GetCurrentEditLogTxidRequestProto{}
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[162]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[165]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8510,7 +8672,7 @@ func (x *GetCurrentEditLogTxidRequestProto) String() string {
 func (*GetCurrentEditLogTxidRequestProto) ProtoMessage() {}
 
 func (x *GetCurrentEditLogTxidRequestProto) ProtoReflect() protoreflect.Message {
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[162]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[165]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8523,7 +8685,7 @@ func (x *GetCurrentEditLogTxidRequestProto) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use GetCurrentEditLogTxidRequestProto.ProtoReflect.Descriptor instead.
 func (*GetCurrentEditLogTxidRequestProto) Descriptor() ([]byte, []int) {
-	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{162}
+	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{165}
 }
 
 type GetCurrentEditLogTxidResponseProto struct {
@@ -8535,7 +8697,7 @@ type GetCurrentEditLogTxidResponseProto struct {
 
 func (x *GetCurrentEditLogTxidResponseProto) Reset() {
 	*x = GetCurrentEditLogTxidResponseProto{}
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[163]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[166]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8547,7 +8709,7 @@ func (x *GetCurrentEditLogTxidResponseProto) String() string {
 func (*GetCurrentEditLogTxidResponseProto) ProtoMessage() {}
 
 func (x *GetCurrentEditLogTxidResponseProto) ProtoReflect() protoreflect.Message {
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[163]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[166]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8560,7 +8722,7 @@ func (x *GetCurrentEditLogTxidResponseProto) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use GetCurrentEditLogTxidResponseProto.ProtoReflect.Descriptor instead.
 func (*GetCurrentEditLogTxidResponseProto) Descriptor() ([]byte, []int) {
-	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{163}
+	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{166}
 }
 
 func (x *GetCurrentEditLogTxidResponseProto) GetTxid() int64 {
@@ -8579,7 +8741,7 @@ type GetEditsFromTxidRequestProto struct {
 
 func (x *GetEditsFromTxidRequestProto) Reset() {
 	*x = GetEditsFromTxidRequestProto{}
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[164]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[167]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8591,7 +8753,7 @@ func (x *GetEditsFromTxidRequestProto) String() string {
 func (*GetEditsFromTxidRequestProto) ProtoMessage() {}
 
 func (x *GetEditsFromTxidRequestProto) ProtoReflect() protoreflect.Message {
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[164]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[167]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8604,7 +8766,7 @@ func (x *GetEditsFromTxidRequestProto) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetEditsFromTxidRequestProto.ProtoReflect.Descriptor instead.
 func (*GetEditsFromTxidRequestProto) Descriptor() ([]byte, []int) {
-	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{164}
+	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{167}
 }
 
 func (x *GetEditsFromTxidRequestProto) GetTxid() int64 {
@@ -8623,7 +8785,7 @@ type GetEditsFromTxidResponseProto struct {
 
 func (x *GetEditsFromTxidResponseProto) Reset() {
 	*x = GetEditsFromTxidResponseProto{}
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[165]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[168]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8635,7 +8797,7 @@ func (x *GetEditsFromTxidResponseProto) String() string {
 func (*GetEditsFromTxidResponseProto) ProtoMessage() {}
 
 func (x *GetEditsFromTxidResponseProto) ProtoReflect() protoreflect.Message {
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[165]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[168]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8648,7 +8810,7 @@ func (x *GetEditsFromTxidResponseProto) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetEditsFromTxidResponseProto.ProtoReflect.Descriptor instead.
 func (*GetEditsFromTxidResponseProto) Descriptor() ([]byte, []int) {
-	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{165}
+	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{168}
 }
 
 func (x *GetEditsFromTxidResponseProto) GetEventsList() *EventsListProto {
@@ -8669,7 +8831,7 @@ type ListOpenFilesRequestProto struct {
 
 func (x *ListOpenFilesRequestProto) Reset() {
 	*x = ListOpenFilesRequestProto{}
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[166]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[169]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8681,7 +8843,7 @@ func (x *ListOpenFilesRequestProto) String() string {
 func (*ListOpenFilesRequestProto) ProtoMessage() {}
 
 func (x *ListOpenFilesRequestProto) ProtoReflect() protoreflect.Message {
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[166]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[169]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8694,7 +8856,7 @@ func (x *ListOpenFilesRequestProto) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListOpenFilesRequestProto.ProtoReflect.Descriptor instead.
 func (*ListOpenFilesRequestProto) Descriptor() ([]byte, []int) {
-	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{166}
+	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{169}
 }
 
 func (x *ListOpenFilesRequestProto) GetId() int64 {
@@ -8730,7 +8892,7 @@ type OpenFilesBatchResponseProto struct {
 
 func (x *OpenFilesBatchResponseProto) Reset() {
 	*x = OpenFilesBatchResponseProto{}
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[167]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[170]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8742,7 +8904,7 @@ func (x *OpenFilesBatchResponseProto) String() string {
 func (*OpenFilesBatchResponseProto) ProtoMessage() {}
 
 func (x *OpenFilesBatchResponseProto) ProtoReflect() protoreflect.Message {
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[167]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[170]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8755,7 +8917,7 @@ func (x *OpenFilesBatchResponseProto) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OpenFilesBatchResponseProto.ProtoReflect.Descriptor instead.
 func (*OpenFilesBatchResponseProto) Descriptor() ([]byte, []int) {
-	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{167}
+	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{170}
 }
 
 func (x *OpenFilesBatchResponseProto) GetId() int64 {
@@ -8797,7 +8959,7 @@ type ListOpenFilesResponseProto struct {
 
 func (x *ListOpenFilesResponseProto) Reset() {
 	*x = ListOpenFilesResponseProto{}
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[168]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[171]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8809,7 +8971,7 @@ func (x *ListOpenFilesResponseProto) String() string {
 func (*ListOpenFilesResponseProto) ProtoMessage() {}
 
 func (x *ListOpenFilesResponseProto) ProtoReflect() protoreflect.Message {
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[168]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[171]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8822,7 +8984,7 @@ func (x *ListOpenFilesResponseProto) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListOpenFilesResponseProto.ProtoReflect.Descriptor instead.
 func (*ListOpenFilesResponseProto) Descriptor() ([]byte, []int) {
-	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{168}
+	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{171}
 }
 
 func (x *ListOpenFilesResponseProto) GetEntries() []*OpenFilesBatchResponseProto {
@@ -8854,7 +9016,7 @@ type MsyncRequestProto struct {
 
 func (x *MsyncRequestProto) Reset() {
 	*x = MsyncRequestProto{}
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[169]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[172]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8866,7 +9028,7 @@ func (x *MsyncRequestProto) String() string {
 func (*MsyncRequestProto) ProtoMessage() {}
 
 func (x *MsyncRequestProto) ProtoReflect() protoreflect.Message {
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[169]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[172]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8879,7 +9041,7 @@ func (x *MsyncRequestProto) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MsyncRequestProto.ProtoReflect.Descriptor instead.
 func (*MsyncRequestProto) Descriptor() ([]byte, []int) {
-	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{169}
+	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{172}
 }
 
 type MsyncResponseProto struct {
@@ -8890,7 +9052,7 @@ type MsyncResponseProto struct {
 
 func (x *MsyncResponseProto) Reset() {
 	*x = MsyncResponseProto{}
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[170]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[173]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8902,7 +9064,7 @@ func (x *MsyncResponseProto) String() string {
 func (*MsyncResponseProto) ProtoMessage() {}
 
 func (x *MsyncResponseProto) ProtoReflect() protoreflect.Message {
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[170]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[173]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8915,7 +9077,7 @@ func (x *MsyncResponseProto) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MsyncResponseProto.ProtoReflect.Descriptor instead.
 func (*MsyncResponseProto) Descriptor() ([]byte, []int) {
-	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{170}
+	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{173}
 }
 
 type SatisfyStoragePolicyRequestProto struct {
@@ -8927,7 +9089,7 @@ type SatisfyStoragePolicyRequestProto struct {
 
 func (x *SatisfyStoragePolicyRequestProto) Reset() {
 	*x = SatisfyStoragePolicyRequestProto{}
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[171]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[174]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8939,7 +9101,7 @@ func (x *SatisfyStoragePolicyRequestProto) String() string {
 func (*SatisfyStoragePolicyRequestProto) ProtoMessage() {}
 
 func (x *SatisfyStoragePolicyRequestProto) ProtoReflect() protoreflect.Message {
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[171]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[174]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8952,7 +9114,7 @@ func (x *SatisfyStoragePolicyRequestProto) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SatisfyStoragePolicyRequestProto.ProtoReflect.Descriptor instead.
 func (*SatisfyStoragePolicyRequestProto) Descriptor() ([]byte, []int) {
-	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{171}
+	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{174}
 }
 
 func (x *SatisfyStoragePolicyRequestProto) GetSrc() string {
@@ -8970,7 +9132,7 @@ type SatisfyStoragePolicyResponseProto struct {
 
 func (x *SatisfyStoragePolicyResponseProto) Reset() {
 	*x = SatisfyStoragePolicyResponseProto{}
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[172]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[175]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8982,7 +9144,7 @@ func (x *SatisfyStoragePolicyResponseProto) String() string {
 func (*SatisfyStoragePolicyResponseProto) ProtoMessage() {}
 
 func (x *SatisfyStoragePolicyResponseProto) ProtoReflect() protoreflect.Message {
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[172]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[175]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8995,7 +9157,7 @@ func (x *SatisfyStoragePolicyResponseProto) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use SatisfyStoragePolicyResponseProto.ProtoReflect.Descriptor instead.
 func (*SatisfyStoragePolicyResponseProto) Descriptor() ([]byte, []int) {
-	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{172}
+	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{175}
 }
 
 type HAServiceStateRequestProto struct {
@@ -9006,7 +9168,7 @@ type HAServiceStateRequestProto struct {
 
 func (x *HAServiceStateRequestProto) Reset() {
 	*x = HAServiceStateRequestProto{}
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[173]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[176]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9018,7 +9180,7 @@ func (x *HAServiceStateRequestProto) String() string {
 func (*HAServiceStateRequestProto) ProtoMessage() {}
 
 func (x *HAServiceStateRequestProto) ProtoReflect() protoreflect.Message {
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[173]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[176]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9031,7 +9193,7 @@ func (x *HAServiceStateRequestProto) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HAServiceStateRequestProto.ProtoReflect.Descriptor instead.
 func (*HAServiceStateRequestProto) Descriptor() ([]byte, []int) {
-	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{173}
+	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{176}
 }
 
 type HAServiceStateResponseProto struct {
@@ -9043,7 +9205,7 @@ type HAServiceStateResponseProto struct {
 
 func (x *HAServiceStateResponseProto) Reset() {
 	*x = HAServiceStateResponseProto{}
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[174]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[177]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9055,7 +9217,7 @@ func (x *HAServiceStateResponseProto) String() string {
 func (*HAServiceStateResponseProto) ProtoMessage() {}
 
 func (x *HAServiceStateResponseProto) ProtoReflect() protoreflect.Message {
-	mi := &file_ClientNamenodeProtocol_proto_msgTypes[174]
+	mi := &file_ClientNamenodeProtocol_proto_msgTypes[177]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9068,7 +9230,7 @@ func (x *HAServiceStateResponseProto) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HAServiceStateResponseProto.ProtoReflect.Descriptor instead.
 func (*HAServiceStateResponseProto) Descriptor() ([]byte, []int) {
-	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{174}
+	return file_ClientNamenodeProtocol_proto_rawDescGZIP(), []int{177}
 }
 
 func (x *HAServiceStateResponseProto) GetState() hadoop_common.HAServiceStateProto {
@@ -9092,7 +9254,7 @@ const file_ClientNamenodeProtocol_proto_rawDesc = "" +
 	"\tlocations\x18\x01 \x01(\v2\x1f.hadoop.hdfs.LocatedBlocksProtoR\tlocations\"\x1f\n" +
 	"\x1dGetServerDefaultsRequestProto\"l\n" +
 	"\x1eGetServerDefaultsResponseProto\x12J\n" +
-	"\x0eserverDefaults\x18\x01 \x02(\v2\".hadoop.hdfs.FsServerDefaultsProtoR\x0eserverDefaults\"\x85\x04\n" +
+	"\x0eserverDefaults\x18\x01 \x02(\v2\".hadoop.hdfs.FsServerDefaultsProtoR\x0eserverDefaults\"\x8b\x04\n" +
 	"\x12CreateRequestProto\x12\x10\n" +
 	"\x03src\x18\x01 \x02(\tR\x03src\x126\n" +
 	"\x06masked\x18\x02 \x02(\v2\x1e.hadoop.hdfs.FsPermissionProtoR\x06masked\x12\x1e\n" +
@@ -9110,7 +9272,7 @@ const file_ClientNamenodeProtocol_proto_rawDesc = "" +
 	"\fecPolicyName\x18\n" +
 	" \x01(\tR\fecPolicyName\x12$\n" +
 	"\rstoragePolicy\x18\v \x01(\tR\rstoragePolicy\x12\x1c\n" +
-	"\tgroupname\x18\r \x01(\tR\tgroupname\"G\n" +
+	"\tgroupname\x18\r \x01(\tR\tgroupnameJ\x04\b\f\x10\r\"G\n" +
 	"\x13CreateResponseProto\x120\n" +
 	"\x02fs\x18\x01 \x01(\v2 .hadoop.hdfs.HdfsFileStatusProtoR\x02fs\"Z\n" +
 	"\x12AppendRequestProto\x12\x10\n" +
@@ -9473,7 +9635,17 @@ const file_ClientNamenodeProtocol_proto_rawDesc = "" +
 	"\x1dGetContentSummaryRequestProto\x12\x12\n" +
 	"\x04path\x18\x01 \x02(\tR\x04path\"\\\n" +
 	"\x1eGetContentSummaryResponseProto\x12:\n" +
-	"\asummary\x18\x01 \x02(\v2 .hadoop.hdfs.ContentSummaryProtoR\asummary\"/\n" +
+	"\asummary\x18\x01 \x02(\v2 .hadoop.hdfs.ContentSummaryProtoR\asummary\">\n" +
+	"(GetLastUpdatedContentSummaryRequestProto\x12\x12\n" +
+	"\x04path\x18\x01 \x02(\tR\x04path\"r\n" +
+	")GetLastUpdatedContentSummaryResponseProto\x12E\n" +
+	"\asummary\x18\x01 \x02(\v2+.hadoop.hdfs.LastUpdatedContentSummaryProtoR\asummary\"\xf5\x01\n" +
+	"\x1eLastUpdatedContentSummaryProto\x12(\n" +
+	"\x0ffileandDirCount\x18\x01 \x02(\x04R\x0ffileandDirCount\x12\x18\n" +
+	"\ansQuota\x18\x02 \x02(\x04R\ansQuota\x12$\n" +
+	"\rspaceConsumed\x18\x03 \x02(\x04R\rspaceConsumed\x12\x18\n" +
+	"\adsQuota\x18\x04 \x02(\x04R\adsQuota\x12O\n" +
+	"\x0etypeQuotaInfos\x18\x05 \x01(\v2'.hadoop.hdfs.StorageTypeQuotaInfosProtoR\x0etypeQuotaInfos\"/\n" +
 	"\x19GetQuotaUsageRequestProto\x12\x12\n" +
 	"\x04path\x18\x01 \x02(\tR\x04path\"P\n" +
 	"\x1aGetQuotaUsageResponseProto\x122\n" +
@@ -9635,7 +9807,7 @@ const file_ClientNamenodeProtocol_proto_rawDesc = "" +
 	"\x05FORCE\x10\x01*C\n" +
 	"\x12OpenFilesTypeProto\x12\x12\n" +
 	"\x0eALL_OPEN_FILES\x10\x01\x12\x19\n" +
-	"\x15BLOCKING_DECOMMISSION\x10\x022\xd1Z\n" +
+	"\x15BLOCKING_DECOMMISSION\x10\x022\xe1[\n" +
 	"\x16ClientNamenodeProtocol\x12l\n" +
 	"\x11getBlockLocations\x12*.hadoop.hdfs.GetBlockLocationsRequestProto\x1a+.hadoop.hdfs.GetBlockLocationsResponseProto\x12l\n" +
 	"\x11getServerDefaults\x12*.hadoop.hdfs.GetServerDefaultsRequestProto\x1a+.hadoop.hdfs.GetServerDefaultsResponseProto\x12K\n" +
@@ -9693,7 +9865,8 @@ const file_ClientNamenodeProtocol_proto_rawDesc = "" +
 	"\x0fremoveCachePool\x12(.hadoop.hdfs.RemoveCachePoolRequestProto\x1a).hadoop.hdfs.RemoveCachePoolResponseProto\x12c\n" +
 	"\x0elistCachePools\x12'.hadoop.hdfs.ListCachePoolsRequestProto\x1a(.hadoop.hdfs.ListCachePoolsResponseProto\x12f\n" +
 	"\x0fgetFileLinkInfo\x12(.hadoop.hdfs.GetFileLinkInfoRequestProto\x1a).hadoop.hdfs.GetFileLinkInfoResponseProto\x12l\n" +
-	"\x11getContentSummary\x12*.hadoop.hdfs.GetContentSummaryRequestProto\x1a+.hadoop.hdfs.GetContentSummaryResponseProto\x12Q\n" +
+	"\x11getContentSummary\x12*.hadoop.hdfs.GetContentSummaryRequestProto\x1a+.hadoop.hdfs.GetContentSummaryResponseProto\x12\x8d\x01\n" +
+	"\x1cgetLastUpdatedContentSummary\x125.hadoop.hdfs.GetLastUpdatedContentSummaryRequestProto\x1a6.hadoop.hdfs.GetLastUpdatedContentSummaryResponseProto\x12Q\n" +
 	"\bsetQuota\x12!.hadoop.hdfs.SetQuotaRequestProto\x1a\".hadoop.hdfs.SetQuotaResponseProto\x12H\n" +
 	"\x05fsync\x12\x1e.hadoop.hdfs.FsyncRequestProto\x1a\x1f.hadoop.hdfs.FsyncResponseProto\x12Q\n" +
 	"\bsetTimes\x12!.hadoop.hdfs.SetTimesRequestProto\x1a\".hadoop.hdfs.SetTimesResponseProto\x12`\n" +
@@ -9766,7 +9939,7 @@ func file_ClientNamenodeProtocol_proto_rawDescGZIP() []byte {
 }
 
 var file_ClientNamenodeProtocol_proto_enumTypes = make([]protoimpl.EnumInfo, 7)
-var file_ClientNamenodeProtocol_proto_msgTypes = make([]protoimpl.MessageInfo, 175)
+var file_ClientNamenodeProtocol_proto_msgTypes = make([]protoimpl.MessageInfo, 178)
 var file_ClientNamenodeProtocol_proto_goTypes = []any{
 	(CreateFlagProto)(0),                                     // 0: hadoop.hdfs.CreateFlagProto
 	(AddBlockFlagProto)(0),                                   // 1: hadoop.hdfs.AddBlockFlagProto
@@ -9900,183 +10073,187 @@ var file_ClientNamenodeProtocol_proto_goTypes = []any{
 	(*GetFileLinkInfoResponseProto)(nil),                     // 129: hadoop.hdfs.GetFileLinkInfoResponseProto
 	(*GetContentSummaryRequestProto)(nil),                    // 130: hadoop.hdfs.GetContentSummaryRequestProto
 	(*GetContentSummaryResponseProto)(nil),                   // 131: hadoop.hdfs.GetContentSummaryResponseProto
-	(*GetQuotaUsageRequestProto)(nil),                        // 132: hadoop.hdfs.GetQuotaUsageRequestProto
-	(*GetQuotaUsageResponseProto)(nil),                       // 133: hadoop.hdfs.GetQuotaUsageResponseProto
-	(*SetQuotaRequestProto)(nil),                             // 134: hadoop.hdfs.SetQuotaRequestProto
-	(*SetQuotaResponseProto)(nil),                            // 135: hadoop.hdfs.SetQuotaResponseProto
-	(*FsyncRequestProto)(nil),                                // 136: hadoop.hdfs.FsyncRequestProto
-	(*FsyncResponseProto)(nil),                               // 137: hadoop.hdfs.FsyncResponseProto
-	(*SetTimesRequestProto)(nil),                             // 138: hadoop.hdfs.SetTimesRequestProto
-	(*SetTimesResponseProto)(nil),                            // 139: hadoop.hdfs.SetTimesResponseProto
-	(*CreateSymlinkRequestProto)(nil),                        // 140: hadoop.hdfs.CreateSymlinkRequestProto
-	(*CreateSymlinkResponseProto)(nil),                       // 141: hadoop.hdfs.CreateSymlinkResponseProto
-	(*GetLinkTargetRequestProto)(nil),                        // 142: hadoop.hdfs.GetLinkTargetRequestProto
-	(*GetLinkTargetResponseProto)(nil),                       // 143: hadoop.hdfs.GetLinkTargetResponseProto
-	(*UpdateBlockForPipelineRequestProto)(nil),               // 144: hadoop.hdfs.UpdateBlockForPipelineRequestProto
-	(*UpdateBlockForPipelineResponseProto)(nil),              // 145: hadoop.hdfs.UpdateBlockForPipelineResponseProto
-	(*UpdatePipelineRequestProto)(nil),                       // 146: hadoop.hdfs.UpdatePipelineRequestProto
-	(*UpdatePipelineResponseProto)(nil),                      // 147: hadoop.hdfs.UpdatePipelineResponseProto
-	(*SetBalancerBandwidthRequestProto)(nil),                 // 148: hadoop.hdfs.SetBalancerBandwidthRequestProto
-	(*SetBalancerBandwidthResponseProto)(nil),                // 149: hadoop.hdfs.SetBalancerBandwidthResponseProto
-	(*GetDataEncryptionKeyRequestProto)(nil),                 // 150: hadoop.hdfs.GetDataEncryptionKeyRequestProto
-	(*GetDataEncryptionKeyResponseProto)(nil),                // 151: hadoop.hdfs.GetDataEncryptionKeyResponseProto
-	(*ActiveNodeProto)(nil),                                  // 152: hadoop.hdfs.ActiveNodeProto
-	(*ActiveNamenodeListRequestProto)(nil),                   // 153: hadoop.hdfs.ActiveNamenodeListRequestProto
-	(*ActiveNamenodeListResponseProto)(nil),                  // 154: hadoop.hdfs.ActiveNamenodeListResponseProto
-	(*GetEpochMSRequestProto)(nil),                           // 155: hadoop.hdfs.GetEpochMSRequestProto
-	(*GetEpochMSResponseProto)(nil),                          // 156: hadoop.hdfs.GetEpochMSResponseProto
-	(*CreateSnapshotRequestProto)(nil),                       // 157: hadoop.hdfs.CreateSnapshotRequestProto
-	(*CreateSnapshotResponseProto)(nil),                      // 158: hadoop.hdfs.CreateSnapshotResponseProto
-	(*RenameSnapshotRequestProto)(nil),                       // 159: hadoop.hdfs.RenameSnapshotRequestProto
-	(*RenameSnapshotResponseProto)(nil),                      // 160: hadoop.hdfs.RenameSnapshotResponseProto
-	(*AllowSnapshotRequestProto)(nil),                        // 161: hadoop.hdfs.AllowSnapshotRequestProto
-	(*AllowSnapshotResponseProto)(nil),                       // 162: hadoop.hdfs.AllowSnapshotResponseProto
-	(*DisallowSnapshotRequestProto)(nil),                     // 163: hadoop.hdfs.DisallowSnapshotRequestProto
-	(*DisallowSnapshotResponseProto)(nil),                    // 164: hadoop.hdfs.DisallowSnapshotResponseProto
-	(*DeleteSnapshotRequestProto)(nil),                       // 165: hadoop.hdfs.DeleteSnapshotRequestProto
-	(*DeleteSnapshotResponseProto)(nil),                      // 166: hadoop.hdfs.DeleteSnapshotResponseProto
-	(*CheckAccessRequestProto)(nil),                          // 167: hadoop.hdfs.CheckAccessRequestProto
-	(*CheckAccessResponseProto)(nil),                         // 168: hadoop.hdfs.CheckAccessResponseProto
-	(*GetCurrentEditLogTxidRequestProto)(nil),                // 169: hadoop.hdfs.GetCurrentEditLogTxidRequestProto
-	(*GetCurrentEditLogTxidResponseProto)(nil),               // 170: hadoop.hdfs.GetCurrentEditLogTxidResponseProto
-	(*GetEditsFromTxidRequestProto)(nil),                     // 171: hadoop.hdfs.GetEditsFromTxidRequestProto
-	(*GetEditsFromTxidResponseProto)(nil),                    // 172: hadoop.hdfs.GetEditsFromTxidResponseProto
-	(*ListOpenFilesRequestProto)(nil),                        // 173: hadoop.hdfs.ListOpenFilesRequestProto
-	(*OpenFilesBatchResponseProto)(nil),                      // 174: hadoop.hdfs.OpenFilesBatchResponseProto
-	(*ListOpenFilesResponseProto)(nil),                       // 175: hadoop.hdfs.ListOpenFilesResponseProto
-	(*MsyncRequestProto)(nil),                                // 176: hadoop.hdfs.MsyncRequestProto
-	(*MsyncResponseProto)(nil),                               // 177: hadoop.hdfs.MsyncResponseProto
-	(*SatisfyStoragePolicyRequestProto)(nil),                 // 178: hadoop.hdfs.SatisfyStoragePolicyRequestProto
-	(*SatisfyStoragePolicyResponseProto)(nil),                // 179: hadoop.hdfs.SatisfyStoragePolicyResponseProto
-	(*HAServiceStateRequestProto)(nil),                       // 180: hadoop.hdfs.HAServiceStateRequestProto
-	(*HAServiceStateResponseProto)(nil),                      // 181: hadoop.hdfs.HAServiceStateResponseProto
-	(*LocatedBlocksProto)(nil),                               // 182: hadoop.hdfs.LocatedBlocksProto
-	(*FsServerDefaultsProto)(nil),                            // 183: hadoop.hdfs.FsServerDefaultsProto
-	(*FsPermissionProto)(nil),                                // 184: hadoop.hdfs.FsPermissionProto
-	(CryptoProtocolVersionProto)(0),                          // 185: hadoop.hdfs.CryptoProtocolVersionProto
-	(*HdfsFileStatusProto)(nil),                              // 186: hadoop.hdfs.HdfsFileStatusProto
-	(*LocatedBlockProto)(nil),                                // 187: hadoop.hdfs.LocatedBlockProto
-	(*BlockStoragePolicyProto)(nil),                          // 188: hadoop.hdfs.BlockStoragePolicyProto
-	(*ExtendedBlockProto)(nil),                               // 189: hadoop.hdfs.ExtendedBlockProto
-	(*DatanodeInfoProto)(nil),                                // 190: hadoop.hdfs.DatanodeInfoProto
-	(*DirectoryListingProto)(nil),                            // 191: hadoop.hdfs.DirectoryListingProto
-	(*BatchedDirectoryListingProto)(nil),                     // 192: hadoop.hdfs.BatchedDirectoryListingProto
-	(*SnapshottableDirectoryListingProto)(nil),               // 193: hadoop.hdfs.SnapshottableDirectoryListingProto
-	(*SnapshotDiffReportProto)(nil),                          // 194: hadoop.hdfs.SnapshotDiffReportProto
-	(*SnapshotDiffReportCursorProto)(nil),                    // 195: hadoop.hdfs.SnapshotDiffReportCursorProto
-	(*SnapshotDiffReportListingProto)(nil),                   // 196: hadoop.hdfs.SnapshotDiffReportListingProto
-	(*StorageReportProto)(nil),                               // 197: hadoop.hdfs.StorageReportProto
-	(*RollingUpgradeStatusProto)(nil),                        // 198: hadoop.hdfs.RollingUpgradeStatusProto
-	(*CorruptFileBlocksProto)(nil),                           // 199: hadoop.hdfs.CorruptFileBlocksProto
-	(*ContentSummaryProto)(nil),                              // 200: hadoop.hdfs.ContentSummaryProto
-	(*QuotaUsageProto)(nil),                                  // 201: hadoop.hdfs.QuotaUsageProto
-	(StorageTypeProto)(0),                                    // 202: hadoop.hdfs.StorageTypeProto
-	(*DatanodeIDProto)(nil),                                  // 203: hadoop.hdfs.DatanodeIDProto
-	(*DataEncryptionKeyProto)(nil),                           // 204: hadoop.hdfs.DataEncryptionKeyProto
-	(AclEntryProto_FsActionProto)(0),                         // 205: hadoop.hdfs.AclEntryProto.FsActionProto
-	(*EventsListProto)(nil),                                  // 206: hadoop.hdfs.EventsListProto
-	(hadoop_common.HAServiceStateProto)(0),                   // 207: hadoop.common.HAServiceStateProto
-	(*hadoop_common.GetDelegationTokenRequestProto)(nil),     // 208: hadoop.common.GetDelegationTokenRequestProto
-	(*hadoop_common.RenewDelegationTokenRequestProto)(nil),   // 209: hadoop.common.RenewDelegationTokenRequestProto
-	(*hadoop_common.CancelDelegationTokenRequestProto)(nil),  // 210: hadoop.common.CancelDelegationTokenRequestProto
-	(*ModifyAclEntriesRequestProto)(nil),                     // 211: hadoop.hdfs.ModifyAclEntriesRequestProto
-	(*RemoveAclEntriesRequestProto)(nil),                     // 212: hadoop.hdfs.RemoveAclEntriesRequestProto
-	(*RemoveDefaultAclRequestProto)(nil),                     // 213: hadoop.hdfs.RemoveDefaultAclRequestProto
-	(*RemoveAclRequestProto)(nil),                            // 214: hadoop.hdfs.RemoveAclRequestProto
-	(*SetAclRequestProto)(nil),                               // 215: hadoop.hdfs.SetAclRequestProto
-	(*GetAclStatusRequestProto)(nil),                         // 216: hadoop.hdfs.GetAclStatusRequestProto
-	(*SetXAttrRequestProto)(nil),                             // 217: hadoop.hdfs.SetXAttrRequestProto
-	(*GetXAttrsRequestProto)(nil),                            // 218: hadoop.hdfs.GetXAttrsRequestProto
-	(*ListXAttrsRequestProto)(nil),                           // 219: hadoop.hdfs.ListXAttrsRequestProto
-	(*RemoveXAttrRequestProto)(nil),                          // 220: hadoop.hdfs.RemoveXAttrRequestProto
-	(*CreateEncryptionZoneRequestProto)(nil),                 // 221: hadoop.hdfs.CreateEncryptionZoneRequestProto
-	(*ListEncryptionZonesRequestProto)(nil),                  // 222: hadoop.hdfs.ListEncryptionZonesRequestProto
-	(*ReencryptEncryptionZoneRequestProto)(nil),              // 223: hadoop.hdfs.ReencryptEncryptionZoneRequestProto
-	(*ListReencryptionStatusRequestProto)(nil),               // 224: hadoop.hdfs.ListReencryptionStatusRequestProto
-	(*GetEZForPathRequestProto)(nil),                         // 225: hadoop.hdfs.GetEZForPathRequestProto
-	(*SetErasureCodingPolicyRequestProto)(nil),               // 226: hadoop.hdfs.SetErasureCodingPolicyRequestProto
-	(*UnsetErasureCodingPolicyRequestProto)(nil),             // 227: hadoop.hdfs.UnsetErasureCodingPolicyRequestProto
-	(*GetECTopologyResultForPoliciesRequestProto)(nil),       // 228: hadoop.hdfs.GetECTopologyResultForPoliciesRequestProto
-	(*GetErasureCodingPoliciesRequestProto)(nil),             // 229: hadoop.hdfs.GetErasureCodingPoliciesRequestProto
-	(*AddErasureCodingPoliciesRequestProto)(nil),             // 230: hadoop.hdfs.AddErasureCodingPoliciesRequestProto
-	(*RemoveErasureCodingPolicyRequestProto)(nil),            // 231: hadoop.hdfs.RemoveErasureCodingPolicyRequestProto
-	(*EnableErasureCodingPolicyRequestProto)(nil),            // 232: hadoop.hdfs.EnableErasureCodingPolicyRequestProto
-	(*DisableErasureCodingPolicyRequestProto)(nil),           // 233: hadoop.hdfs.DisableErasureCodingPolicyRequestProto
-	(*GetErasureCodingPolicyRequestProto)(nil),               // 234: hadoop.hdfs.GetErasureCodingPolicyRequestProto
-	(*GetErasureCodingCodecsRequestProto)(nil),               // 235: hadoop.hdfs.GetErasureCodingCodecsRequestProto
-	(*hadoop_common.GetDelegationTokenResponseProto)(nil),    // 236: hadoop.common.GetDelegationTokenResponseProto
-	(*hadoop_common.RenewDelegationTokenResponseProto)(nil),  // 237: hadoop.common.RenewDelegationTokenResponseProto
-	(*hadoop_common.CancelDelegationTokenResponseProto)(nil), // 238: hadoop.common.CancelDelegationTokenResponseProto
-	(*ModifyAclEntriesResponseProto)(nil),                    // 239: hadoop.hdfs.ModifyAclEntriesResponseProto
-	(*RemoveAclEntriesResponseProto)(nil),                    // 240: hadoop.hdfs.RemoveAclEntriesResponseProto
-	(*RemoveDefaultAclResponseProto)(nil),                    // 241: hadoop.hdfs.RemoveDefaultAclResponseProto
-	(*RemoveAclResponseProto)(nil),                           // 242: hadoop.hdfs.RemoveAclResponseProto
-	(*SetAclResponseProto)(nil),                              // 243: hadoop.hdfs.SetAclResponseProto
-	(*GetAclStatusResponseProto)(nil),                        // 244: hadoop.hdfs.GetAclStatusResponseProto
-	(*SetXAttrResponseProto)(nil),                            // 245: hadoop.hdfs.SetXAttrResponseProto
-	(*GetXAttrsResponseProto)(nil),                           // 246: hadoop.hdfs.GetXAttrsResponseProto
-	(*ListXAttrsResponseProto)(nil),                          // 247: hadoop.hdfs.ListXAttrsResponseProto
-	(*RemoveXAttrResponseProto)(nil),                         // 248: hadoop.hdfs.RemoveXAttrResponseProto
-	(*CreateEncryptionZoneResponseProto)(nil),                // 249: hadoop.hdfs.CreateEncryptionZoneResponseProto
-	(*ListEncryptionZonesResponseProto)(nil),                 // 250: hadoop.hdfs.ListEncryptionZonesResponseProto
-	(*ReencryptEncryptionZoneResponseProto)(nil),             // 251: hadoop.hdfs.ReencryptEncryptionZoneResponseProto
-	(*ListReencryptionStatusResponseProto)(nil),              // 252: hadoop.hdfs.ListReencryptionStatusResponseProto
-	(*GetEZForPathResponseProto)(nil),                        // 253: hadoop.hdfs.GetEZForPathResponseProto
-	(*SetErasureCodingPolicyResponseProto)(nil),              // 254: hadoop.hdfs.SetErasureCodingPolicyResponseProto
-	(*UnsetErasureCodingPolicyResponseProto)(nil),            // 255: hadoop.hdfs.UnsetErasureCodingPolicyResponseProto
-	(*GetECTopologyResultForPoliciesResponseProto)(nil),      // 256: hadoop.hdfs.GetECTopologyResultForPoliciesResponseProto
-	(*GetErasureCodingPoliciesResponseProto)(nil),            // 257: hadoop.hdfs.GetErasureCodingPoliciesResponseProto
-	(*AddErasureCodingPoliciesResponseProto)(nil),            // 258: hadoop.hdfs.AddErasureCodingPoliciesResponseProto
-	(*RemoveErasureCodingPolicyResponseProto)(nil),           // 259: hadoop.hdfs.RemoveErasureCodingPolicyResponseProto
-	(*EnableErasureCodingPolicyResponseProto)(nil),           // 260: hadoop.hdfs.EnableErasureCodingPolicyResponseProto
-	(*DisableErasureCodingPolicyResponseProto)(nil),          // 261: hadoop.hdfs.DisableErasureCodingPolicyResponseProto
-	(*GetErasureCodingPolicyResponseProto)(nil),              // 262: hadoop.hdfs.GetErasureCodingPolicyResponseProto
-	(*GetErasureCodingCodecsResponseProto)(nil),              // 263: hadoop.hdfs.GetErasureCodingCodecsResponseProto
+	(*GetLastUpdatedContentSummaryRequestProto)(nil),         // 132: hadoop.hdfs.GetLastUpdatedContentSummaryRequestProto
+	(*GetLastUpdatedContentSummaryResponseProto)(nil),        // 133: hadoop.hdfs.GetLastUpdatedContentSummaryResponseProto
+	(*LastUpdatedContentSummaryProto)(nil),                   // 134: hadoop.hdfs.LastUpdatedContentSummaryProto
+	(*GetQuotaUsageRequestProto)(nil),                        // 135: hadoop.hdfs.GetQuotaUsageRequestProto
+	(*GetQuotaUsageResponseProto)(nil),                       // 136: hadoop.hdfs.GetQuotaUsageResponseProto
+	(*SetQuotaRequestProto)(nil),                             // 137: hadoop.hdfs.SetQuotaRequestProto
+	(*SetQuotaResponseProto)(nil),                            // 138: hadoop.hdfs.SetQuotaResponseProto
+	(*FsyncRequestProto)(nil),                                // 139: hadoop.hdfs.FsyncRequestProto
+	(*FsyncResponseProto)(nil),                               // 140: hadoop.hdfs.FsyncResponseProto
+	(*SetTimesRequestProto)(nil),                             // 141: hadoop.hdfs.SetTimesRequestProto
+	(*SetTimesResponseProto)(nil),                            // 142: hadoop.hdfs.SetTimesResponseProto
+	(*CreateSymlinkRequestProto)(nil),                        // 143: hadoop.hdfs.CreateSymlinkRequestProto
+	(*CreateSymlinkResponseProto)(nil),                       // 144: hadoop.hdfs.CreateSymlinkResponseProto
+	(*GetLinkTargetRequestProto)(nil),                        // 145: hadoop.hdfs.GetLinkTargetRequestProto
+	(*GetLinkTargetResponseProto)(nil),                       // 146: hadoop.hdfs.GetLinkTargetResponseProto
+	(*UpdateBlockForPipelineRequestProto)(nil),               // 147: hadoop.hdfs.UpdateBlockForPipelineRequestProto
+	(*UpdateBlockForPipelineResponseProto)(nil),              // 148: hadoop.hdfs.UpdateBlockForPipelineResponseProto
+	(*UpdatePipelineRequestProto)(nil),                       // 149: hadoop.hdfs.UpdatePipelineRequestProto
+	(*UpdatePipelineResponseProto)(nil),                      // 150: hadoop.hdfs.UpdatePipelineResponseProto
+	(*SetBalancerBandwidthRequestProto)(nil),                 // 151: hadoop.hdfs.SetBalancerBandwidthRequestProto
+	(*SetBalancerBandwidthResponseProto)(nil),                // 152: hadoop.hdfs.SetBalancerBandwidthResponseProto
+	(*GetDataEncryptionKeyRequestProto)(nil),                 // 153: hadoop.hdfs.GetDataEncryptionKeyRequestProto
+	(*GetDataEncryptionKeyResponseProto)(nil),                // 154: hadoop.hdfs.GetDataEncryptionKeyResponseProto
+	(*ActiveNodeProto)(nil),                                  // 155: hadoop.hdfs.ActiveNodeProto
+	(*ActiveNamenodeListRequestProto)(nil),                   // 156: hadoop.hdfs.ActiveNamenodeListRequestProto
+	(*ActiveNamenodeListResponseProto)(nil),                  // 157: hadoop.hdfs.ActiveNamenodeListResponseProto
+	(*GetEpochMSRequestProto)(nil),                           // 158: hadoop.hdfs.GetEpochMSRequestProto
+	(*GetEpochMSResponseProto)(nil),                          // 159: hadoop.hdfs.GetEpochMSResponseProto
+	(*CreateSnapshotRequestProto)(nil),                       // 160: hadoop.hdfs.CreateSnapshotRequestProto
+	(*CreateSnapshotResponseProto)(nil),                      // 161: hadoop.hdfs.CreateSnapshotResponseProto
+	(*RenameSnapshotRequestProto)(nil),                       // 162: hadoop.hdfs.RenameSnapshotRequestProto
+	(*RenameSnapshotResponseProto)(nil),                      // 163: hadoop.hdfs.RenameSnapshotResponseProto
+	(*AllowSnapshotRequestProto)(nil),                        // 164: hadoop.hdfs.AllowSnapshotRequestProto
+	(*AllowSnapshotResponseProto)(nil),                       // 165: hadoop.hdfs.AllowSnapshotResponseProto
+	(*DisallowSnapshotRequestProto)(nil),                     // 166: hadoop.hdfs.DisallowSnapshotRequestProto
+	(*DisallowSnapshotResponseProto)(nil),                    // 167: hadoop.hdfs.DisallowSnapshotResponseProto
+	(*DeleteSnapshotRequestProto)(nil),                       // 168: hadoop.hdfs.DeleteSnapshotRequestProto
+	(*DeleteSnapshotResponseProto)(nil),                      // 169: hadoop.hdfs.DeleteSnapshotResponseProto
+	(*CheckAccessRequestProto)(nil),                          // 170: hadoop.hdfs.CheckAccessRequestProto
+	(*CheckAccessResponseProto)(nil),                         // 171: hadoop.hdfs.CheckAccessResponseProto
+	(*GetCurrentEditLogTxidRequestProto)(nil),                // 172: hadoop.hdfs.GetCurrentEditLogTxidRequestProto
+	(*GetCurrentEditLogTxidResponseProto)(nil),               // 173: hadoop.hdfs.GetCurrentEditLogTxidResponseProto
+	(*GetEditsFromTxidRequestProto)(nil),                     // 174: hadoop.hdfs.GetEditsFromTxidRequestProto
+	(*GetEditsFromTxidResponseProto)(nil),                    // 175: hadoop.hdfs.GetEditsFromTxidResponseProto
+	(*ListOpenFilesRequestProto)(nil),                        // 176: hadoop.hdfs.ListOpenFilesRequestProto
+	(*OpenFilesBatchResponseProto)(nil),                      // 177: hadoop.hdfs.OpenFilesBatchResponseProto
+	(*ListOpenFilesResponseProto)(nil),                       // 178: hadoop.hdfs.ListOpenFilesResponseProto
+	(*MsyncRequestProto)(nil),                                // 179: hadoop.hdfs.MsyncRequestProto
+	(*MsyncResponseProto)(nil),                               // 180: hadoop.hdfs.MsyncResponseProto
+	(*SatisfyStoragePolicyRequestProto)(nil),                 // 181: hadoop.hdfs.SatisfyStoragePolicyRequestProto
+	(*SatisfyStoragePolicyResponseProto)(nil),                // 182: hadoop.hdfs.SatisfyStoragePolicyResponseProto
+	(*HAServiceStateRequestProto)(nil),                       // 183: hadoop.hdfs.HAServiceStateRequestProto
+	(*HAServiceStateResponseProto)(nil),                      // 184: hadoop.hdfs.HAServiceStateResponseProto
+	(*LocatedBlocksProto)(nil),                               // 185: hadoop.hdfs.LocatedBlocksProto
+	(*FsServerDefaultsProto)(nil),                            // 186: hadoop.hdfs.FsServerDefaultsProto
+	(*FsPermissionProto)(nil),                                // 187: hadoop.hdfs.FsPermissionProto
+	(CryptoProtocolVersionProto)(0),                          // 188: hadoop.hdfs.CryptoProtocolVersionProto
+	(*HdfsFileStatusProto)(nil),                              // 189: hadoop.hdfs.HdfsFileStatusProto
+	(*LocatedBlockProto)(nil),                                // 190: hadoop.hdfs.LocatedBlockProto
+	(*BlockStoragePolicyProto)(nil),                          // 191: hadoop.hdfs.BlockStoragePolicyProto
+	(*ExtendedBlockProto)(nil),                               // 192: hadoop.hdfs.ExtendedBlockProto
+	(*DatanodeInfoProto)(nil),                                // 193: hadoop.hdfs.DatanodeInfoProto
+	(*DirectoryListingProto)(nil),                            // 194: hadoop.hdfs.DirectoryListingProto
+	(*BatchedDirectoryListingProto)(nil),                     // 195: hadoop.hdfs.BatchedDirectoryListingProto
+	(*SnapshottableDirectoryListingProto)(nil),               // 196: hadoop.hdfs.SnapshottableDirectoryListingProto
+	(*SnapshotDiffReportProto)(nil),                          // 197: hadoop.hdfs.SnapshotDiffReportProto
+	(*SnapshotDiffReportCursorProto)(nil),                    // 198: hadoop.hdfs.SnapshotDiffReportCursorProto
+	(*SnapshotDiffReportListingProto)(nil),                   // 199: hadoop.hdfs.SnapshotDiffReportListingProto
+	(*StorageReportProto)(nil),                               // 200: hadoop.hdfs.StorageReportProto
+	(*RollingUpgradeStatusProto)(nil),                        // 201: hadoop.hdfs.RollingUpgradeStatusProto
+	(*CorruptFileBlocksProto)(nil),                           // 202: hadoop.hdfs.CorruptFileBlocksProto
+	(*ContentSummaryProto)(nil),                              // 203: hadoop.hdfs.ContentSummaryProto
+	(*StorageTypeQuotaInfosProto)(nil),                       // 204: hadoop.hdfs.StorageTypeQuotaInfosProto
+	(*QuotaUsageProto)(nil),                                  // 205: hadoop.hdfs.QuotaUsageProto
+	(StorageTypeProto)(0),                                    // 206: hadoop.hdfs.StorageTypeProto
+	(*DatanodeIDProto)(nil),                                  // 207: hadoop.hdfs.DatanodeIDProto
+	(*DataEncryptionKeyProto)(nil),                           // 208: hadoop.hdfs.DataEncryptionKeyProto
+	(AclEntryProto_FsActionProto)(0),                         // 209: hadoop.hdfs.AclEntryProto.FsActionProto
+	(*EventsListProto)(nil),                                  // 210: hadoop.hdfs.EventsListProto
+	(hadoop_common.HAServiceStateProto)(0),                   // 211: hadoop.common.HAServiceStateProto
+	(*hadoop_common.GetDelegationTokenRequestProto)(nil),     // 212: hadoop.common.GetDelegationTokenRequestProto
+	(*hadoop_common.RenewDelegationTokenRequestProto)(nil),   // 213: hadoop.common.RenewDelegationTokenRequestProto
+	(*hadoop_common.CancelDelegationTokenRequestProto)(nil),  // 214: hadoop.common.CancelDelegationTokenRequestProto
+	(*ModifyAclEntriesRequestProto)(nil),                     // 215: hadoop.hdfs.ModifyAclEntriesRequestProto
+	(*RemoveAclEntriesRequestProto)(nil),                     // 216: hadoop.hdfs.RemoveAclEntriesRequestProto
+	(*RemoveDefaultAclRequestProto)(nil),                     // 217: hadoop.hdfs.RemoveDefaultAclRequestProto
+	(*RemoveAclRequestProto)(nil),                            // 218: hadoop.hdfs.RemoveAclRequestProto
+	(*SetAclRequestProto)(nil),                               // 219: hadoop.hdfs.SetAclRequestProto
+	(*GetAclStatusRequestProto)(nil),                         // 220: hadoop.hdfs.GetAclStatusRequestProto
+	(*SetXAttrRequestProto)(nil),                             // 221: hadoop.hdfs.SetXAttrRequestProto
+	(*GetXAttrsRequestProto)(nil),                            // 222: hadoop.hdfs.GetXAttrsRequestProto
+	(*ListXAttrsRequestProto)(nil),                           // 223: hadoop.hdfs.ListXAttrsRequestProto
+	(*RemoveXAttrRequestProto)(nil),                          // 224: hadoop.hdfs.RemoveXAttrRequestProto
+	(*CreateEncryptionZoneRequestProto)(nil),                 // 225: hadoop.hdfs.CreateEncryptionZoneRequestProto
+	(*ListEncryptionZonesRequestProto)(nil),                  // 226: hadoop.hdfs.ListEncryptionZonesRequestProto
+	(*ReencryptEncryptionZoneRequestProto)(nil),              // 227: hadoop.hdfs.ReencryptEncryptionZoneRequestProto
+	(*ListReencryptionStatusRequestProto)(nil),               // 228: hadoop.hdfs.ListReencryptionStatusRequestProto
+	(*GetEZForPathRequestProto)(nil),                         // 229: hadoop.hdfs.GetEZForPathRequestProto
+	(*SetErasureCodingPolicyRequestProto)(nil),               // 230: hadoop.hdfs.SetErasureCodingPolicyRequestProto
+	(*UnsetErasureCodingPolicyRequestProto)(nil),             // 231: hadoop.hdfs.UnsetErasureCodingPolicyRequestProto
+	(*GetECTopologyResultForPoliciesRequestProto)(nil),       // 232: hadoop.hdfs.GetECTopologyResultForPoliciesRequestProto
+	(*GetErasureCodingPoliciesRequestProto)(nil),             // 233: hadoop.hdfs.GetErasureCodingPoliciesRequestProto
+	(*AddErasureCodingPoliciesRequestProto)(nil),             // 234: hadoop.hdfs.AddErasureCodingPoliciesRequestProto
+	(*RemoveErasureCodingPolicyRequestProto)(nil),            // 235: hadoop.hdfs.RemoveErasureCodingPolicyRequestProto
+	(*EnableErasureCodingPolicyRequestProto)(nil),            // 236: hadoop.hdfs.EnableErasureCodingPolicyRequestProto
+	(*DisableErasureCodingPolicyRequestProto)(nil),           // 237: hadoop.hdfs.DisableErasureCodingPolicyRequestProto
+	(*GetErasureCodingPolicyRequestProto)(nil),               // 238: hadoop.hdfs.GetErasureCodingPolicyRequestProto
+	(*GetErasureCodingCodecsRequestProto)(nil),               // 239: hadoop.hdfs.GetErasureCodingCodecsRequestProto
+	(*hadoop_common.GetDelegationTokenResponseProto)(nil),    // 240: hadoop.common.GetDelegationTokenResponseProto
+	(*hadoop_common.RenewDelegationTokenResponseProto)(nil),  // 241: hadoop.common.RenewDelegationTokenResponseProto
+	(*hadoop_common.CancelDelegationTokenResponseProto)(nil), // 242: hadoop.common.CancelDelegationTokenResponseProto
+	(*ModifyAclEntriesResponseProto)(nil),                    // 243: hadoop.hdfs.ModifyAclEntriesResponseProto
+	(*RemoveAclEntriesResponseProto)(nil),                    // 244: hadoop.hdfs.RemoveAclEntriesResponseProto
+	(*RemoveDefaultAclResponseProto)(nil),                    // 245: hadoop.hdfs.RemoveDefaultAclResponseProto
+	(*RemoveAclResponseProto)(nil),                           // 246: hadoop.hdfs.RemoveAclResponseProto
+	(*SetAclResponseProto)(nil),                              // 247: hadoop.hdfs.SetAclResponseProto
+	(*GetAclStatusResponseProto)(nil),                        // 248: hadoop.hdfs.GetAclStatusResponseProto
+	(*SetXAttrResponseProto)(nil),                            // 249: hadoop.hdfs.SetXAttrResponseProto
+	(*GetXAttrsResponseProto)(nil),                           // 250: hadoop.hdfs.GetXAttrsResponseProto
+	(*ListXAttrsResponseProto)(nil),                          // 251: hadoop.hdfs.ListXAttrsResponseProto
+	(*RemoveXAttrResponseProto)(nil),                         // 252: hadoop.hdfs.RemoveXAttrResponseProto
+	(*CreateEncryptionZoneResponseProto)(nil),                // 253: hadoop.hdfs.CreateEncryptionZoneResponseProto
+	(*ListEncryptionZonesResponseProto)(nil),                 // 254: hadoop.hdfs.ListEncryptionZonesResponseProto
+	(*ReencryptEncryptionZoneResponseProto)(nil),             // 255: hadoop.hdfs.ReencryptEncryptionZoneResponseProto
+	(*ListReencryptionStatusResponseProto)(nil),              // 256: hadoop.hdfs.ListReencryptionStatusResponseProto
+	(*GetEZForPathResponseProto)(nil),                        // 257: hadoop.hdfs.GetEZForPathResponseProto
+	(*SetErasureCodingPolicyResponseProto)(nil),              // 258: hadoop.hdfs.SetErasureCodingPolicyResponseProto
+	(*UnsetErasureCodingPolicyResponseProto)(nil),            // 259: hadoop.hdfs.UnsetErasureCodingPolicyResponseProto
+	(*GetECTopologyResultForPoliciesResponseProto)(nil),      // 260: hadoop.hdfs.GetECTopologyResultForPoliciesResponseProto
+	(*GetErasureCodingPoliciesResponseProto)(nil),            // 261: hadoop.hdfs.GetErasureCodingPoliciesResponseProto
+	(*AddErasureCodingPoliciesResponseProto)(nil),            // 262: hadoop.hdfs.AddErasureCodingPoliciesResponseProto
+	(*RemoveErasureCodingPolicyResponseProto)(nil),           // 263: hadoop.hdfs.RemoveErasureCodingPolicyResponseProto
+	(*EnableErasureCodingPolicyResponseProto)(nil),           // 264: hadoop.hdfs.EnableErasureCodingPolicyResponseProto
+	(*DisableErasureCodingPolicyResponseProto)(nil),          // 265: hadoop.hdfs.DisableErasureCodingPolicyResponseProto
+	(*GetErasureCodingPolicyResponseProto)(nil),              // 266: hadoop.hdfs.GetErasureCodingPolicyResponseProto
+	(*GetErasureCodingCodecsResponseProto)(nil),              // 267: hadoop.hdfs.GetErasureCodingCodecsResponseProto
 }
 var file_ClientNamenodeProtocol_proto_depIdxs = []int32{
-	182, // 0: hadoop.hdfs.GetBlockLocationsResponseProto.locations:type_name -> hadoop.hdfs.LocatedBlocksProto
-	183, // 1: hadoop.hdfs.GetServerDefaultsResponseProto.serverDefaults:type_name -> hadoop.hdfs.FsServerDefaultsProto
-	184, // 2: hadoop.hdfs.CreateRequestProto.masked:type_name -> hadoop.hdfs.FsPermissionProto
-	185, // 3: hadoop.hdfs.CreateRequestProto.cryptoProtocolVersion:type_name -> hadoop.hdfs.CryptoProtocolVersionProto
-	184, // 4: hadoop.hdfs.CreateRequestProto.unmasked:type_name -> hadoop.hdfs.FsPermissionProto
-	186, // 5: hadoop.hdfs.CreateResponseProto.fs:type_name -> hadoop.hdfs.HdfsFileStatusProto
-	187, // 6: hadoop.hdfs.AppendResponseProto.block:type_name -> hadoop.hdfs.LocatedBlockProto
-	186, // 7: hadoop.hdfs.AppendResponseProto.stat:type_name -> hadoop.hdfs.HdfsFileStatusProto
-	188, // 8: hadoop.hdfs.GetStoragePolicyResponseProto.storagePolicy:type_name -> hadoop.hdfs.BlockStoragePolicyProto
-	188, // 9: hadoop.hdfs.GetStoragePoliciesResponseProto.policies:type_name -> hadoop.hdfs.BlockStoragePolicyProto
-	184, // 10: hadoop.hdfs.SetPermissionRequestProto.permission:type_name -> hadoop.hdfs.FsPermissionProto
-	189, // 11: hadoop.hdfs.AbandonBlockRequestProto.b:type_name -> hadoop.hdfs.ExtendedBlockProto
-	189, // 12: hadoop.hdfs.AddBlockRequestProto.previous:type_name -> hadoop.hdfs.ExtendedBlockProto
-	190, // 13: hadoop.hdfs.AddBlockRequestProto.excludeNodes:type_name -> hadoop.hdfs.DatanodeInfoProto
+	185, // 0: hadoop.hdfs.GetBlockLocationsResponseProto.locations:type_name -> hadoop.hdfs.LocatedBlocksProto
+	186, // 1: hadoop.hdfs.GetServerDefaultsResponseProto.serverDefaults:type_name -> hadoop.hdfs.FsServerDefaultsProto
+	187, // 2: hadoop.hdfs.CreateRequestProto.masked:type_name -> hadoop.hdfs.FsPermissionProto
+	188, // 3: hadoop.hdfs.CreateRequestProto.cryptoProtocolVersion:type_name -> hadoop.hdfs.CryptoProtocolVersionProto
+	187, // 4: hadoop.hdfs.CreateRequestProto.unmasked:type_name -> hadoop.hdfs.FsPermissionProto
+	189, // 5: hadoop.hdfs.CreateResponseProto.fs:type_name -> hadoop.hdfs.HdfsFileStatusProto
+	190, // 6: hadoop.hdfs.AppendResponseProto.block:type_name -> hadoop.hdfs.LocatedBlockProto
+	189, // 7: hadoop.hdfs.AppendResponseProto.stat:type_name -> hadoop.hdfs.HdfsFileStatusProto
+	191, // 8: hadoop.hdfs.GetStoragePolicyResponseProto.storagePolicy:type_name -> hadoop.hdfs.BlockStoragePolicyProto
+	191, // 9: hadoop.hdfs.GetStoragePoliciesResponseProto.policies:type_name -> hadoop.hdfs.BlockStoragePolicyProto
+	187, // 10: hadoop.hdfs.SetPermissionRequestProto.permission:type_name -> hadoop.hdfs.FsPermissionProto
+	192, // 11: hadoop.hdfs.AbandonBlockRequestProto.b:type_name -> hadoop.hdfs.ExtendedBlockProto
+	192, // 12: hadoop.hdfs.AddBlockRequestProto.previous:type_name -> hadoop.hdfs.ExtendedBlockProto
+	193, // 13: hadoop.hdfs.AddBlockRequestProto.excludeNodes:type_name -> hadoop.hdfs.DatanodeInfoProto
 	1,   // 14: hadoop.hdfs.AddBlockRequestProto.flags:type_name -> hadoop.hdfs.AddBlockFlagProto
-	187, // 15: hadoop.hdfs.AddBlockResponseProto.block:type_name -> hadoop.hdfs.LocatedBlockProto
-	189, // 16: hadoop.hdfs.GetAdditionalDatanodeRequestProto.blk:type_name -> hadoop.hdfs.ExtendedBlockProto
-	190, // 17: hadoop.hdfs.GetAdditionalDatanodeRequestProto.existings:type_name -> hadoop.hdfs.DatanodeInfoProto
-	190, // 18: hadoop.hdfs.GetAdditionalDatanodeRequestProto.excludes:type_name -> hadoop.hdfs.DatanodeInfoProto
-	187, // 19: hadoop.hdfs.GetAdditionalDatanodeResponseProto.block:type_name -> hadoop.hdfs.LocatedBlockProto
-	189, // 20: hadoop.hdfs.CompleteRequestProto.last:type_name -> hadoop.hdfs.ExtendedBlockProto
-	187, // 21: hadoop.hdfs.ReportBadBlocksRequestProto.blocks:type_name -> hadoop.hdfs.LocatedBlockProto
-	184, // 22: hadoop.hdfs.MkdirsRequestProto.masked:type_name -> hadoop.hdfs.FsPermissionProto
-	184, // 23: hadoop.hdfs.MkdirsRequestProto.unmasked:type_name -> hadoop.hdfs.FsPermissionProto
-	191, // 24: hadoop.hdfs.GetListingResponseProto.dirList:type_name -> hadoop.hdfs.DirectoryListingProto
-	192, // 25: hadoop.hdfs.GetBatchedListingResponseProto.listings:type_name -> hadoop.hdfs.BatchedDirectoryListingProto
-	193, // 26: hadoop.hdfs.GetSnapshottableDirListingResponseProto.snapshottableDirList:type_name -> hadoop.hdfs.SnapshottableDirectoryListingProto
-	194, // 27: hadoop.hdfs.GetSnapshotDiffReportResponseProto.diffReport:type_name -> hadoop.hdfs.SnapshotDiffReportProto
-	195, // 28: hadoop.hdfs.GetSnapshotDiffReportListingRequestProto.cursor:type_name -> hadoop.hdfs.SnapshotDiffReportCursorProto
-	196, // 29: hadoop.hdfs.GetSnapshotDiffReportListingResponseProto.diffReport:type_name -> hadoop.hdfs.SnapshotDiffReportListingProto
+	190, // 15: hadoop.hdfs.AddBlockResponseProto.block:type_name -> hadoop.hdfs.LocatedBlockProto
+	192, // 16: hadoop.hdfs.GetAdditionalDatanodeRequestProto.blk:type_name -> hadoop.hdfs.ExtendedBlockProto
+	193, // 17: hadoop.hdfs.GetAdditionalDatanodeRequestProto.existings:type_name -> hadoop.hdfs.DatanodeInfoProto
+	193, // 18: hadoop.hdfs.GetAdditionalDatanodeRequestProto.excludes:type_name -> hadoop.hdfs.DatanodeInfoProto
+	190, // 19: hadoop.hdfs.GetAdditionalDatanodeResponseProto.block:type_name -> hadoop.hdfs.LocatedBlockProto
+	192, // 20: hadoop.hdfs.CompleteRequestProto.last:type_name -> hadoop.hdfs.ExtendedBlockProto
+	190, // 21: hadoop.hdfs.ReportBadBlocksRequestProto.blocks:type_name -> hadoop.hdfs.LocatedBlockProto
+	187, // 22: hadoop.hdfs.MkdirsRequestProto.masked:type_name -> hadoop.hdfs.FsPermissionProto
+	187, // 23: hadoop.hdfs.MkdirsRequestProto.unmasked:type_name -> hadoop.hdfs.FsPermissionProto
+	194, // 24: hadoop.hdfs.GetListingResponseProto.dirList:type_name -> hadoop.hdfs.DirectoryListingProto
+	195, // 25: hadoop.hdfs.GetBatchedListingResponseProto.listings:type_name -> hadoop.hdfs.BatchedDirectoryListingProto
+	196, // 26: hadoop.hdfs.GetSnapshottableDirListingResponseProto.snapshottableDirList:type_name -> hadoop.hdfs.SnapshottableDirectoryListingProto
+	197, // 27: hadoop.hdfs.GetSnapshotDiffReportResponseProto.diffReport:type_name -> hadoop.hdfs.SnapshotDiffReportProto
+	198, // 28: hadoop.hdfs.GetSnapshotDiffReportListingRequestProto.cursor:type_name -> hadoop.hdfs.SnapshotDiffReportCursorProto
+	199, // 29: hadoop.hdfs.GetSnapshotDiffReportListingResponseProto.diffReport:type_name -> hadoop.hdfs.SnapshotDiffReportListingProto
 	2,   // 30: hadoop.hdfs.GetDatanodeReportRequestProto.type:type_name -> hadoop.hdfs.DatanodeReportTypeProto
-	190, // 31: hadoop.hdfs.GetDatanodeReportResponseProto.di:type_name -> hadoop.hdfs.DatanodeInfoProto
+	193, // 31: hadoop.hdfs.GetDatanodeReportResponseProto.di:type_name -> hadoop.hdfs.DatanodeInfoProto
 	2,   // 32: hadoop.hdfs.GetDatanodeStorageReportRequestProto.type:type_name -> hadoop.hdfs.DatanodeReportTypeProto
-	190, // 33: hadoop.hdfs.DatanodeStorageReportProto.datanodeInfo:type_name -> hadoop.hdfs.DatanodeInfoProto
-	197, // 34: hadoop.hdfs.DatanodeStorageReportProto.storageReports:type_name -> hadoop.hdfs.StorageReportProto
+	193, // 33: hadoop.hdfs.DatanodeStorageReportProto.datanodeInfo:type_name -> hadoop.hdfs.DatanodeInfoProto
+	200, // 34: hadoop.hdfs.DatanodeStorageReportProto.storageReports:type_name -> hadoop.hdfs.StorageReportProto
 	74,  // 35: hadoop.hdfs.GetDatanodeStorageReportResponseProto.datanodeStorageReports:type_name -> hadoop.hdfs.DatanodeStorageReportProto
 	3,   // 36: hadoop.hdfs.SetSafeModeRequestProto.action:type_name -> hadoop.hdfs.SafeModeActionProto
 	4,   // 37: hadoop.hdfs.RollingUpgradeRequestProto.action:type_name -> hadoop.hdfs.RollingUpgradeActionProto
-	198, // 38: hadoop.hdfs.RollingUpgradeInfoProto.status:type_name -> hadoop.hdfs.RollingUpgradeStatusProto
+	201, // 38: hadoop.hdfs.RollingUpgradeInfoProto.status:type_name -> hadoop.hdfs.RollingUpgradeStatusProto
 	93,  // 39: hadoop.hdfs.RollingUpgradeResponseProto.rollingUpgradeInfo:type_name -> hadoop.hdfs.RollingUpgradeInfoProto
-	199, // 40: hadoop.hdfs.ListCorruptFileBlocksResponseProto.corrupt:type_name -> hadoop.hdfs.CorruptFileBlocksProto
-	186, // 41: hadoop.hdfs.GetFileInfoResponseProto.fs:type_name -> hadoop.hdfs.HdfsFileStatusProto
-	186, // 42: hadoop.hdfs.GetLocatedFileInfoResponseProto.fs:type_name -> hadoop.hdfs.HdfsFileStatusProto
+	202, // 40: hadoop.hdfs.ListCorruptFileBlocksResponseProto.corrupt:type_name -> hadoop.hdfs.CorruptFileBlocksProto
+	189, // 41: hadoop.hdfs.GetFileInfoResponseProto.fs:type_name -> hadoop.hdfs.HdfsFileStatusProto
+	189, // 42: hadoop.hdfs.GetLocatedFileInfoResponseProto.fs:type_name -> hadoop.hdfs.HdfsFileStatusProto
 	106, // 43: hadoop.hdfs.CacheDirectiveInfoProto.expiration:type_name -> hadoop.hdfs.CacheDirectiveInfoExpirationProto
 	105, // 44: hadoop.hdfs.AddCacheDirectiveRequestProto.info:type_name -> hadoop.hdfs.CacheDirectiveInfoProto
 	105, // 45: hadoop.hdfs.ModifyCacheDirectiveRequestProto.info:type_name -> hadoop.hdfs.CacheDirectiveInfoProto
@@ -10089,249 +10266,253 @@ var file_ClientNamenodeProtocol_proto_depIdxs = []int32{
 	127, // 52: hadoop.hdfs.ListCachePoolsResponseProto.entries:type_name -> hadoop.hdfs.CachePoolEntryProto
 	117, // 53: hadoop.hdfs.CachePoolEntryProto.info:type_name -> hadoop.hdfs.CachePoolInfoProto
 	118, // 54: hadoop.hdfs.CachePoolEntryProto.stats:type_name -> hadoop.hdfs.CachePoolStatsProto
-	186, // 55: hadoop.hdfs.GetFileLinkInfoResponseProto.fs:type_name -> hadoop.hdfs.HdfsFileStatusProto
-	200, // 56: hadoop.hdfs.GetContentSummaryResponseProto.summary:type_name -> hadoop.hdfs.ContentSummaryProto
-	201, // 57: hadoop.hdfs.GetQuotaUsageResponseProto.usage:type_name -> hadoop.hdfs.QuotaUsageProto
-	202, // 58: hadoop.hdfs.SetQuotaRequestProto.storageType:type_name -> hadoop.hdfs.StorageTypeProto
-	184, // 59: hadoop.hdfs.CreateSymlinkRequestProto.dirPerm:type_name -> hadoop.hdfs.FsPermissionProto
-	189, // 60: hadoop.hdfs.UpdateBlockForPipelineRequestProto.block:type_name -> hadoop.hdfs.ExtendedBlockProto
-	187, // 61: hadoop.hdfs.UpdateBlockForPipelineResponseProto.block:type_name -> hadoop.hdfs.LocatedBlockProto
-	189, // 62: hadoop.hdfs.UpdatePipelineRequestProto.oldBlock:type_name -> hadoop.hdfs.ExtendedBlockProto
-	189, // 63: hadoop.hdfs.UpdatePipelineRequestProto.newBlock:type_name -> hadoop.hdfs.ExtendedBlockProto
-	203, // 64: hadoop.hdfs.UpdatePipelineRequestProto.newNodes:type_name -> hadoop.hdfs.DatanodeIDProto
-	204, // 65: hadoop.hdfs.GetDataEncryptionKeyResponseProto.dataEncryptionKey:type_name -> hadoop.hdfs.DataEncryptionKeyProto
-	152, // 66: hadoop.hdfs.ActiveNamenodeListResponseProto.namenodes:type_name -> hadoop.hdfs.ActiveNodeProto
-	205, // 67: hadoop.hdfs.CheckAccessRequestProto.mode:type_name -> hadoop.hdfs.AclEntryProto.FsActionProto
-	206, // 68: hadoop.hdfs.GetEditsFromTxidResponseProto.eventsList:type_name -> hadoop.hdfs.EventsListProto
-	6,   // 69: hadoop.hdfs.ListOpenFilesRequestProto.types:type_name -> hadoop.hdfs.OpenFilesTypeProto
-	174, // 70: hadoop.hdfs.ListOpenFilesResponseProto.entries:type_name -> hadoop.hdfs.OpenFilesBatchResponseProto
-	6,   // 71: hadoop.hdfs.ListOpenFilesResponseProto.types:type_name -> hadoop.hdfs.OpenFilesTypeProto
-	207, // 72: hadoop.hdfs.HAServiceStateResponseProto.state:type_name -> hadoop.common.HAServiceStateProto
-	7,   // 73: hadoop.hdfs.ClientNamenodeProtocol.getBlockLocations:input_type -> hadoop.hdfs.GetBlockLocationsRequestProto
-	9,   // 74: hadoop.hdfs.ClientNamenodeProtocol.getServerDefaults:input_type -> hadoop.hdfs.GetServerDefaultsRequestProto
-	11,  // 75: hadoop.hdfs.ClientNamenodeProtocol.create:input_type -> hadoop.hdfs.CreateRequestProto
-	13,  // 76: hadoop.hdfs.ClientNamenodeProtocol.append:input_type -> hadoop.hdfs.AppendRequestProto
-	15,  // 77: hadoop.hdfs.ClientNamenodeProtocol.setReplication:input_type -> hadoop.hdfs.SetReplicationRequestProto
-	17,  // 78: hadoop.hdfs.ClientNamenodeProtocol.setStoragePolicy:input_type -> hadoop.hdfs.SetStoragePolicyRequestProto
-	19,  // 79: hadoop.hdfs.ClientNamenodeProtocol.unsetStoragePolicy:input_type -> hadoop.hdfs.UnsetStoragePolicyRequestProto
-	21,  // 80: hadoop.hdfs.ClientNamenodeProtocol.getStoragePolicy:input_type -> hadoop.hdfs.GetStoragePolicyRequestProto
-	23,  // 81: hadoop.hdfs.ClientNamenodeProtocol.getStoragePolicies:input_type -> hadoop.hdfs.GetStoragePoliciesRequestProto
-	25,  // 82: hadoop.hdfs.ClientNamenodeProtocol.setPermission:input_type -> hadoop.hdfs.SetPermissionRequestProto
-	27,  // 83: hadoop.hdfs.ClientNamenodeProtocol.setOwner:input_type -> hadoop.hdfs.SetOwnerRequestProto
-	29,  // 84: hadoop.hdfs.ClientNamenodeProtocol.abandonBlock:input_type -> hadoop.hdfs.AbandonBlockRequestProto
-	31,  // 85: hadoop.hdfs.ClientNamenodeProtocol.addBlock:input_type -> hadoop.hdfs.AddBlockRequestProto
-	33,  // 86: hadoop.hdfs.ClientNamenodeProtocol.getAdditionalDatanode:input_type -> hadoop.hdfs.GetAdditionalDatanodeRequestProto
-	35,  // 87: hadoop.hdfs.ClientNamenodeProtocol.complete:input_type -> hadoop.hdfs.CompleteRequestProto
-	37,  // 88: hadoop.hdfs.ClientNamenodeProtocol.reportBadBlocks:input_type -> hadoop.hdfs.ReportBadBlocksRequestProto
-	39,  // 89: hadoop.hdfs.ClientNamenodeProtocol.concat:input_type -> hadoop.hdfs.ConcatRequestProto
-	41,  // 90: hadoop.hdfs.ClientNamenodeProtocol.truncate:input_type -> hadoop.hdfs.TruncateRequestProto
-	43,  // 91: hadoop.hdfs.ClientNamenodeProtocol.rename:input_type -> hadoop.hdfs.RenameRequestProto
-	45,  // 92: hadoop.hdfs.ClientNamenodeProtocol.rename2:input_type -> hadoop.hdfs.Rename2RequestProto
-	47,  // 93: hadoop.hdfs.ClientNamenodeProtocol.delete:input_type -> hadoop.hdfs.DeleteRequestProto
-	49,  // 94: hadoop.hdfs.ClientNamenodeProtocol.mkdirs:input_type -> hadoop.hdfs.MkdirsRequestProto
-	51,  // 95: hadoop.hdfs.ClientNamenodeProtocol.getListing:input_type -> hadoop.hdfs.GetListingRequestProto
-	53,  // 96: hadoop.hdfs.ClientNamenodeProtocol.getBatchedListing:input_type -> hadoop.hdfs.GetBatchedListingRequestProto
-	61,  // 97: hadoop.hdfs.ClientNamenodeProtocol.renewLease:input_type -> hadoop.hdfs.RenewLeaseRequestProto
-	63,  // 98: hadoop.hdfs.ClientNamenodeProtocol.recoverLease:input_type -> hadoop.hdfs.RecoverLeaseRequestProto
-	65,  // 99: hadoop.hdfs.ClientNamenodeProtocol.getFsStats:input_type -> hadoop.hdfs.GetFsStatusRequestProto
-	67,  // 100: hadoop.hdfs.ClientNamenodeProtocol.getFsReplicatedBlockStats:input_type -> hadoop.hdfs.GetFsReplicatedBlockStatsRequestProto
-	69,  // 101: hadoop.hdfs.ClientNamenodeProtocol.getFsECBlockGroupStats:input_type -> hadoop.hdfs.GetFsECBlockGroupStatsRequestProto
-	71,  // 102: hadoop.hdfs.ClientNamenodeProtocol.getDatanodeReport:input_type -> hadoop.hdfs.GetDatanodeReportRequestProto
-	73,  // 103: hadoop.hdfs.ClientNamenodeProtocol.getDatanodeStorageReport:input_type -> hadoop.hdfs.GetDatanodeStorageReportRequestProto
-	76,  // 104: hadoop.hdfs.ClientNamenodeProtocol.getPreferredBlockSize:input_type -> hadoop.hdfs.GetPreferredBlockSizeRequestProto
-	78,  // 105: hadoop.hdfs.ClientNamenodeProtocol.setSafeMode:input_type -> hadoop.hdfs.SetSafeModeRequestProto
-	80,  // 106: hadoop.hdfs.ClientNamenodeProtocol.saveNamespace:input_type -> hadoop.hdfs.SaveNamespaceRequestProto
-	82,  // 107: hadoop.hdfs.ClientNamenodeProtocol.rollEdits:input_type -> hadoop.hdfs.RollEditsRequestProto
-	84,  // 108: hadoop.hdfs.ClientNamenodeProtocol.restoreFailedStorage:input_type -> hadoop.hdfs.RestoreFailedStorageRequestProto
-	86,  // 109: hadoop.hdfs.ClientNamenodeProtocol.refreshNodes:input_type -> hadoop.hdfs.RefreshNodesRequestProto
-	88,  // 110: hadoop.hdfs.ClientNamenodeProtocol.finalizeUpgrade:input_type -> hadoop.hdfs.FinalizeUpgradeRequestProto
-	90,  // 111: hadoop.hdfs.ClientNamenodeProtocol.upgradeStatus:input_type -> hadoop.hdfs.UpgradeStatusRequestProto
-	92,  // 112: hadoop.hdfs.ClientNamenodeProtocol.rollingUpgrade:input_type -> hadoop.hdfs.RollingUpgradeRequestProto
-	95,  // 113: hadoop.hdfs.ClientNamenodeProtocol.listCorruptFileBlocks:input_type -> hadoop.hdfs.ListCorruptFileBlocksRequestProto
-	97,  // 114: hadoop.hdfs.ClientNamenodeProtocol.metaSave:input_type -> hadoop.hdfs.MetaSaveRequestProto
-	99,  // 115: hadoop.hdfs.ClientNamenodeProtocol.getFileInfo:input_type -> hadoop.hdfs.GetFileInfoRequestProto
-	101, // 116: hadoop.hdfs.ClientNamenodeProtocol.getLocatedFileInfo:input_type -> hadoop.hdfs.GetLocatedFileInfoRequestProto
-	108, // 117: hadoop.hdfs.ClientNamenodeProtocol.addCacheDirective:input_type -> hadoop.hdfs.AddCacheDirectiveRequestProto
-	110, // 118: hadoop.hdfs.ClientNamenodeProtocol.modifyCacheDirective:input_type -> hadoop.hdfs.ModifyCacheDirectiveRequestProto
-	112, // 119: hadoop.hdfs.ClientNamenodeProtocol.removeCacheDirective:input_type -> hadoop.hdfs.RemoveCacheDirectiveRequestProto
-	114, // 120: hadoop.hdfs.ClientNamenodeProtocol.listCacheDirectives:input_type -> hadoop.hdfs.ListCacheDirectivesRequestProto
-	119, // 121: hadoop.hdfs.ClientNamenodeProtocol.addCachePool:input_type -> hadoop.hdfs.AddCachePoolRequestProto
-	121, // 122: hadoop.hdfs.ClientNamenodeProtocol.modifyCachePool:input_type -> hadoop.hdfs.ModifyCachePoolRequestProto
-	123, // 123: hadoop.hdfs.ClientNamenodeProtocol.removeCachePool:input_type -> hadoop.hdfs.RemoveCachePoolRequestProto
-	125, // 124: hadoop.hdfs.ClientNamenodeProtocol.listCachePools:input_type -> hadoop.hdfs.ListCachePoolsRequestProto
-	128, // 125: hadoop.hdfs.ClientNamenodeProtocol.getFileLinkInfo:input_type -> hadoop.hdfs.GetFileLinkInfoRequestProto
-	130, // 126: hadoop.hdfs.ClientNamenodeProtocol.getContentSummary:input_type -> hadoop.hdfs.GetContentSummaryRequestProto
-	134, // 127: hadoop.hdfs.ClientNamenodeProtocol.setQuota:input_type -> hadoop.hdfs.SetQuotaRequestProto
-	136, // 128: hadoop.hdfs.ClientNamenodeProtocol.fsync:input_type -> hadoop.hdfs.FsyncRequestProto
-	138, // 129: hadoop.hdfs.ClientNamenodeProtocol.setTimes:input_type -> hadoop.hdfs.SetTimesRequestProto
-	140, // 130: hadoop.hdfs.ClientNamenodeProtocol.createSymlink:input_type -> hadoop.hdfs.CreateSymlinkRequestProto
-	142, // 131: hadoop.hdfs.ClientNamenodeProtocol.getLinkTarget:input_type -> hadoop.hdfs.GetLinkTargetRequestProto
-	144, // 132: hadoop.hdfs.ClientNamenodeProtocol.updateBlockForPipeline:input_type -> hadoop.hdfs.UpdateBlockForPipelineRequestProto
-	146, // 133: hadoop.hdfs.ClientNamenodeProtocol.updatePipeline:input_type -> hadoop.hdfs.UpdatePipelineRequestProto
-	208, // 134: hadoop.hdfs.ClientNamenodeProtocol.getDelegationToken:input_type -> hadoop.common.GetDelegationTokenRequestProto
-	209, // 135: hadoop.hdfs.ClientNamenodeProtocol.renewDelegationToken:input_type -> hadoop.common.RenewDelegationTokenRequestProto
-	210, // 136: hadoop.hdfs.ClientNamenodeProtocol.cancelDelegationToken:input_type -> hadoop.common.CancelDelegationTokenRequestProto
-	148, // 137: hadoop.hdfs.ClientNamenodeProtocol.setBalancerBandwidth:input_type -> hadoop.hdfs.SetBalancerBandwidthRequestProto
-	150, // 138: hadoop.hdfs.ClientNamenodeProtocol.getDataEncryptionKey:input_type -> hadoop.hdfs.GetDataEncryptionKeyRequestProto
-	157, // 139: hadoop.hdfs.ClientNamenodeProtocol.createSnapshot:input_type -> hadoop.hdfs.CreateSnapshotRequestProto
-	159, // 140: hadoop.hdfs.ClientNamenodeProtocol.renameSnapshot:input_type -> hadoop.hdfs.RenameSnapshotRequestProto
-	161, // 141: hadoop.hdfs.ClientNamenodeProtocol.allowSnapshot:input_type -> hadoop.hdfs.AllowSnapshotRequestProto
-	163, // 142: hadoop.hdfs.ClientNamenodeProtocol.disallowSnapshot:input_type -> hadoop.hdfs.DisallowSnapshotRequestProto
-	55,  // 143: hadoop.hdfs.ClientNamenodeProtocol.getSnapshottableDirListing:input_type -> hadoop.hdfs.GetSnapshottableDirListingRequestProto
-	165, // 144: hadoop.hdfs.ClientNamenodeProtocol.deleteSnapshot:input_type -> hadoop.hdfs.DeleteSnapshotRequestProto
-	57,  // 145: hadoop.hdfs.ClientNamenodeProtocol.getSnapshotDiffReport:input_type -> hadoop.hdfs.GetSnapshotDiffReportRequestProto
-	59,  // 146: hadoop.hdfs.ClientNamenodeProtocol.getSnapshotDiffReportListing:input_type -> hadoop.hdfs.GetSnapshotDiffReportListingRequestProto
-	103, // 147: hadoop.hdfs.ClientNamenodeProtocol.isFileClosed:input_type -> hadoop.hdfs.IsFileClosedRequestProto
-	211, // 148: hadoop.hdfs.ClientNamenodeProtocol.modifyAclEntries:input_type -> hadoop.hdfs.ModifyAclEntriesRequestProto
-	212, // 149: hadoop.hdfs.ClientNamenodeProtocol.removeAclEntries:input_type -> hadoop.hdfs.RemoveAclEntriesRequestProto
-	213, // 150: hadoop.hdfs.ClientNamenodeProtocol.removeDefaultAcl:input_type -> hadoop.hdfs.RemoveDefaultAclRequestProto
-	214, // 151: hadoop.hdfs.ClientNamenodeProtocol.removeAcl:input_type -> hadoop.hdfs.RemoveAclRequestProto
-	215, // 152: hadoop.hdfs.ClientNamenodeProtocol.setAcl:input_type -> hadoop.hdfs.SetAclRequestProto
-	216, // 153: hadoop.hdfs.ClientNamenodeProtocol.getAclStatus:input_type -> hadoop.hdfs.GetAclStatusRequestProto
-	217, // 154: hadoop.hdfs.ClientNamenodeProtocol.setXAttr:input_type -> hadoop.hdfs.SetXAttrRequestProto
-	218, // 155: hadoop.hdfs.ClientNamenodeProtocol.getXAttrs:input_type -> hadoop.hdfs.GetXAttrsRequestProto
-	219, // 156: hadoop.hdfs.ClientNamenodeProtocol.listXAttrs:input_type -> hadoop.hdfs.ListXAttrsRequestProto
-	220, // 157: hadoop.hdfs.ClientNamenodeProtocol.removeXAttr:input_type -> hadoop.hdfs.RemoveXAttrRequestProto
-	153, // 158: hadoop.hdfs.ClientNamenodeProtocol.getActiveNamenodesForClient:input_type -> hadoop.hdfs.ActiveNamenodeListRequestProto
-	167, // 159: hadoop.hdfs.ClientNamenodeProtocol.checkAccess:input_type -> hadoop.hdfs.CheckAccessRequestProto
-	221, // 160: hadoop.hdfs.ClientNamenodeProtocol.createEncryptionZone:input_type -> hadoop.hdfs.CreateEncryptionZoneRequestProto
-	222, // 161: hadoop.hdfs.ClientNamenodeProtocol.listEncryptionZones:input_type -> hadoop.hdfs.ListEncryptionZonesRequestProto
-	223, // 162: hadoop.hdfs.ClientNamenodeProtocol.reencryptEncryptionZone:input_type -> hadoop.hdfs.ReencryptEncryptionZoneRequestProto
-	224, // 163: hadoop.hdfs.ClientNamenodeProtocol.listReencryptionStatus:input_type -> hadoop.hdfs.ListReencryptionStatusRequestProto
-	225, // 164: hadoop.hdfs.ClientNamenodeProtocol.getEZForPath:input_type -> hadoop.hdfs.GetEZForPathRequestProto
-	226, // 165: hadoop.hdfs.ClientNamenodeProtocol.setErasureCodingPolicy:input_type -> hadoop.hdfs.SetErasureCodingPolicyRequestProto
-	227, // 166: hadoop.hdfs.ClientNamenodeProtocol.unsetErasureCodingPolicy:input_type -> hadoop.hdfs.UnsetErasureCodingPolicyRequestProto
-	228, // 167: hadoop.hdfs.ClientNamenodeProtocol.getECTopologyResultForPolicies:input_type -> hadoop.hdfs.GetECTopologyResultForPoliciesRequestProto
-	169, // 168: hadoop.hdfs.ClientNamenodeProtocol.getCurrentEditLogTxid:input_type -> hadoop.hdfs.GetCurrentEditLogTxidRequestProto
-	171, // 169: hadoop.hdfs.ClientNamenodeProtocol.getEditsFromTxid:input_type -> hadoop.hdfs.GetEditsFromTxidRequestProto
-	229, // 170: hadoop.hdfs.ClientNamenodeProtocol.getErasureCodingPolicies:input_type -> hadoop.hdfs.GetErasureCodingPoliciesRequestProto
-	230, // 171: hadoop.hdfs.ClientNamenodeProtocol.addErasureCodingPolicies:input_type -> hadoop.hdfs.AddErasureCodingPoliciesRequestProto
-	231, // 172: hadoop.hdfs.ClientNamenodeProtocol.removeErasureCodingPolicy:input_type -> hadoop.hdfs.RemoveErasureCodingPolicyRequestProto
-	232, // 173: hadoop.hdfs.ClientNamenodeProtocol.enableErasureCodingPolicy:input_type -> hadoop.hdfs.EnableErasureCodingPolicyRequestProto
-	233, // 174: hadoop.hdfs.ClientNamenodeProtocol.disableErasureCodingPolicy:input_type -> hadoop.hdfs.DisableErasureCodingPolicyRequestProto
-	234, // 175: hadoop.hdfs.ClientNamenodeProtocol.getErasureCodingPolicy:input_type -> hadoop.hdfs.GetErasureCodingPolicyRequestProto
-	235, // 176: hadoop.hdfs.ClientNamenodeProtocol.getErasureCodingCodecs:input_type -> hadoop.hdfs.GetErasureCodingCodecsRequestProto
-	132, // 177: hadoop.hdfs.ClientNamenodeProtocol.getQuotaUsage:input_type -> hadoop.hdfs.GetQuotaUsageRequestProto
-	155, // 178: hadoop.hdfs.ClientNamenodeProtocol.getNNEpochMS:input_type -> hadoop.hdfs.GetEpochMSRequestProto
-	173, // 179: hadoop.hdfs.ClientNamenodeProtocol.listOpenFiles:input_type -> hadoop.hdfs.ListOpenFilesRequestProto
-	176, // 180: hadoop.hdfs.ClientNamenodeProtocol.msync:input_type -> hadoop.hdfs.MsyncRequestProto
-	178, // 181: hadoop.hdfs.ClientNamenodeProtocol.satisfyStoragePolicy:input_type -> hadoop.hdfs.SatisfyStoragePolicyRequestProto
-	180, // 182: hadoop.hdfs.ClientNamenodeProtocol.getHAServiceState:input_type -> hadoop.hdfs.HAServiceStateRequestProto
-	8,   // 183: hadoop.hdfs.ClientNamenodeProtocol.getBlockLocations:output_type -> hadoop.hdfs.GetBlockLocationsResponseProto
-	10,  // 184: hadoop.hdfs.ClientNamenodeProtocol.getServerDefaults:output_type -> hadoop.hdfs.GetServerDefaultsResponseProto
-	12,  // 185: hadoop.hdfs.ClientNamenodeProtocol.create:output_type -> hadoop.hdfs.CreateResponseProto
-	14,  // 186: hadoop.hdfs.ClientNamenodeProtocol.append:output_type -> hadoop.hdfs.AppendResponseProto
-	16,  // 187: hadoop.hdfs.ClientNamenodeProtocol.setReplication:output_type -> hadoop.hdfs.SetReplicationResponseProto
-	18,  // 188: hadoop.hdfs.ClientNamenodeProtocol.setStoragePolicy:output_type -> hadoop.hdfs.SetStoragePolicyResponseProto
-	20,  // 189: hadoop.hdfs.ClientNamenodeProtocol.unsetStoragePolicy:output_type -> hadoop.hdfs.UnsetStoragePolicyResponseProto
-	22,  // 190: hadoop.hdfs.ClientNamenodeProtocol.getStoragePolicy:output_type -> hadoop.hdfs.GetStoragePolicyResponseProto
-	24,  // 191: hadoop.hdfs.ClientNamenodeProtocol.getStoragePolicies:output_type -> hadoop.hdfs.GetStoragePoliciesResponseProto
-	26,  // 192: hadoop.hdfs.ClientNamenodeProtocol.setPermission:output_type -> hadoop.hdfs.SetPermissionResponseProto
-	28,  // 193: hadoop.hdfs.ClientNamenodeProtocol.setOwner:output_type -> hadoop.hdfs.SetOwnerResponseProto
-	30,  // 194: hadoop.hdfs.ClientNamenodeProtocol.abandonBlock:output_type -> hadoop.hdfs.AbandonBlockResponseProto
-	32,  // 195: hadoop.hdfs.ClientNamenodeProtocol.addBlock:output_type -> hadoop.hdfs.AddBlockResponseProto
-	34,  // 196: hadoop.hdfs.ClientNamenodeProtocol.getAdditionalDatanode:output_type -> hadoop.hdfs.GetAdditionalDatanodeResponseProto
-	36,  // 197: hadoop.hdfs.ClientNamenodeProtocol.complete:output_type -> hadoop.hdfs.CompleteResponseProto
-	38,  // 198: hadoop.hdfs.ClientNamenodeProtocol.reportBadBlocks:output_type -> hadoop.hdfs.ReportBadBlocksResponseProto
-	40,  // 199: hadoop.hdfs.ClientNamenodeProtocol.concat:output_type -> hadoop.hdfs.ConcatResponseProto
-	42,  // 200: hadoop.hdfs.ClientNamenodeProtocol.truncate:output_type -> hadoop.hdfs.TruncateResponseProto
-	44,  // 201: hadoop.hdfs.ClientNamenodeProtocol.rename:output_type -> hadoop.hdfs.RenameResponseProto
-	46,  // 202: hadoop.hdfs.ClientNamenodeProtocol.rename2:output_type -> hadoop.hdfs.Rename2ResponseProto
-	48,  // 203: hadoop.hdfs.ClientNamenodeProtocol.delete:output_type -> hadoop.hdfs.DeleteResponseProto
-	50,  // 204: hadoop.hdfs.ClientNamenodeProtocol.mkdirs:output_type -> hadoop.hdfs.MkdirsResponseProto
-	52,  // 205: hadoop.hdfs.ClientNamenodeProtocol.getListing:output_type -> hadoop.hdfs.GetListingResponseProto
-	54,  // 206: hadoop.hdfs.ClientNamenodeProtocol.getBatchedListing:output_type -> hadoop.hdfs.GetBatchedListingResponseProto
-	62,  // 207: hadoop.hdfs.ClientNamenodeProtocol.renewLease:output_type -> hadoop.hdfs.RenewLeaseResponseProto
-	64,  // 208: hadoop.hdfs.ClientNamenodeProtocol.recoverLease:output_type -> hadoop.hdfs.RecoverLeaseResponseProto
-	66,  // 209: hadoop.hdfs.ClientNamenodeProtocol.getFsStats:output_type -> hadoop.hdfs.GetFsStatsResponseProto
-	68,  // 210: hadoop.hdfs.ClientNamenodeProtocol.getFsReplicatedBlockStats:output_type -> hadoop.hdfs.GetFsReplicatedBlockStatsResponseProto
-	70,  // 211: hadoop.hdfs.ClientNamenodeProtocol.getFsECBlockGroupStats:output_type -> hadoop.hdfs.GetFsECBlockGroupStatsResponseProto
-	72,  // 212: hadoop.hdfs.ClientNamenodeProtocol.getDatanodeReport:output_type -> hadoop.hdfs.GetDatanodeReportResponseProto
-	75,  // 213: hadoop.hdfs.ClientNamenodeProtocol.getDatanodeStorageReport:output_type -> hadoop.hdfs.GetDatanodeStorageReportResponseProto
-	77,  // 214: hadoop.hdfs.ClientNamenodeProtocol.getPreferredBlockSize:output_type -> hadoop.hdfs.GetPreferredBlockSizeResponseProto
-	79,  // 215: hadoop.hdfs.ClientNamenodeProtocol.setSafeMode:output_type -> hadoop.hdfs.SetSafeModeResponseProto
-	81,  // 216: hadoop.hdfs.ClientNamenodeProtocol.saveNamespace:output_type -> hadoop.hdfs.SaveNamespaceResponseProto
-	83,  // 217: hadoop.hdfs.ClientNamenodeProtocol.rollEdits:output_type -> hadoop.hdfs.RollEditsResponseProto
-	85,  // 218: hadoop.hdfs.ClientNamenodeProtocol.restoreFailedStorage:output_type -> hadoop.hdfs.RestoreFailedStorageResponseProto
-	87,  // 219: hadoop.hdfs.ClientNamenodeProtocol.refreshNodes:output_type -> hadoop.hdfs.RefreshNodesResponseProto
-	89,  // 220: hadoop.hdfs.ClientNamenodeProtocol.finalizeUpgrade:output_type -> hadoop.hdfs.FinalizeUpgradeResponseProto
-	91,  // 221: hadoop.hdfs.ClientNamenodeProtocol.upgradeStatus:output_type -> hadoop.hdfs.UpgradeStatusResponseProto
-	94,  // 222: hadoop.hdfs.ClientNamenodeProtocol.rollingUpgrade:output_type -> hadoop.hdfs.RollingUpgradeResponseProto
-	96,  // 223: hadoop.hdfs.ClientNamenodeProtocol.listCorruptFileBlocks:output_type -> hadoop.hdfs.ListCorruptFileBlocksResponseProto
-	98,  // 224: hadoop.hdfs.ClientNamenodeProtocol.metaSave:output_type -> hadoop.hdfs.MetaSaveResponseProto
-	100, // 225: hadoop.hdfs.ClientNamenodeProtocol.getFileInfo:output_type -> hadoop.hdfs.GetFileInfoResponseProto
-	102, // 226: hadoop.hdfs.ClientNamenodeProtocol.getLocatedFileInfo:output_type -> hadoop.hdfs.GetLocatedFileInfoResponseProto
-	109, // 227: hadoop.hdfs.ClientNamenodeProtocol.addCacheDirective:output_type -> hadoop.hdfs.AddCacheDirectiveResponseProto
-	111, // 228: hadoop.hdfs.ClientNamenodeProtocol.modifyCacheDirective:output_type -> hadoop.hdfs.ModifyCacheDirectiveResponseProto
-	113, // 229: hadoop.hdfs.ClientNamenodeProtocol.removeCacheDirective:output_type -> hadoop.hdfs.RemoveCacheDirectiveResponseProto
-	116, // 230: hadoop.hdfs.ClientNamenodeProtocol.listCacheDirectives:output_type -> hadoop.hdfs.ListCacheDirectivesResponseProto
-	120, // 231: hadoop.hdfs.ClientNamenodeProtocol.addCachePool:output_type -> hadoop.hdfs.AddCachePoolResponseProto
-	122, // 232: hadoop.hdfs.ClientNamenodeProtocol.modifyCachePool:output_type -> hadoop.hdfs.ModifyCachePoolResponseProto
-	124, // 233: hadoop.hdfs.ClientNamenodeProtocol.removeCachePool:output_type -> hadoop.hdfs.RemoveCachePoolResponseProto
-	126, // 234: hadoop.hdfs.ClientNamenodeProtocol.listCachePools:output_type -> hadoop.hdfs.ListCachePoolsResponseProto
-	129, // 235: hadoop.hdfs.ClientNamenodeProtocol.getFileLinkInfo:output_type -> hadoop.hdfs.GetFileLinkInfoResponseProto
-	131, // 236: hadoop.hdfs.ClientNamenodeProtocol.getContentSummary:output_type -> hadoop.hdfs.GetContentSummaryResponseProto
-	135, // 237: hadoop.hdfs.ClientNamenodeProtocol.setQuota:output_type -> hadoop.hdfs.SetQuotaResponseProto
-	137, // 238: hadoop.hdfs.ClientNamenodeProtocol.fsync:output_type -> hadoop.hdfs.FsyncResponseProto
-	139, // 239: hadoop.hdfs.ClientNamenodeProtocol.setTimes:output_type -> hadoop.hdfs.SetTimesResponseProto
-	141, // 240: hadoop.hdfs.ClientNamenodeProtocol.createSymlink:output_type -> hadoop.hdfs.CreateSymlinkResponseProto
-	143, // 241: hadoop.hdfs.ClientNamenodeProtocol.getLinkTarget:output_type -> hadoop.hdfs.GetLinkTargetResponseProto
-	145, // 242: hadoop.hdfs.ClientNamenodeProtocol.updateBlockForPipeline:output_type -> hadoop.hdfs.UpdateBlockForPipelineResponseProto
-	147, // 243: hadoop.hdfs.ClientNamenodeProtocol.updatePipeline:output_type -> hadoop.hdfs.UpdatePipelineResponseProto
-	236, // 244: hadoop.hdfs.ClientNamenodeProtocol.getDelegationToken:output_type -> hadoop.common.GetDelegationTokenResponseProto
-	237, // 245: hadoop.hdfs.ClientNamenodeProtocol.renewDelegationToken:output_type -> hadoop.common.RenewDelegationTokenResponseProto
-	238, // 246: hadoop.hdfs.ClientNamenodeProtocol.cancelDelegationToken:output_type -> hadoop.common.CancelDelegationTokenResponseProto
-	149, // 247: hadoop.hdfs.ClientNamenodeProtocol.setBalancerBandwidth:output_type -> hadoop.hdfs.SetBalancerBandwidthResponseProto
-	151, // 248: hadoop.hdfs.ClientNamenodeProtocol.getDataEncryptionKey:output_type -> hadoop.hdfs.GetDataEncryptionKeyResponseProto
-	158, // 249: hadoop.hdfs.ClientNamenodeProtocol.createSnapshot:output_type -> hadoop.hdfs.CreateSnapshotResponseProto
-	160, // 250: hadoop.hdfs.ClientNamenodeProtocol.renameSnapshot:output_type -> hadoop.hdfs.RenameSnapshotResponseProto
-	162, // 251: hadoop.hdfs.ClientNamenodeProtocol.allowSnapshot:output_type -> hadoop.hdfs.AllowSnapshotResponseProto
-	164, // 252: hadoop.hdfs.ClientNamenodeProtocol.disallowSnapshot:output_type -> hadoop.hdfs.DisallowSnapshotResponseProto
-	56,  // 253: hadoop.hdfs.ClientNamenodeProtocol.getSnapshottableDirListing:output_type -> hadoop.hdfs.GetSnapshottableDirListingResponseProto
-	166, // 254: hadoop.hdfs.ClientNamenodeProtocol.deleteSnapshot:output_type -> hadoop.hdfs.DeleteSnapshotResponseProto
-	58,  // 255: hadoop.hdfs.ClientNamenodeProtocol.getSnapshotDiffReport:output_type -> hadoop.hdfs.GetSnapshotDiffReportResponseProto
-	60,  // 256: hadoop.hdfs.ClientNamenodeProtocol.getSnapshotDiffReportListing:output_type -> hadoop.hdfs.GetSnapshotDiffReportListingResponseProto
-	104, // 257: hadoop.hdfs.ClientNamenodeProtocol.isFileClosed:output_type -> hadoop.hdfs.IsFileClosedResponseProto
-	239, // 258: hadoop.hdfs.ClientNamenodeProtocol.modifyAclEntries:output_type -> hadoop.hdfs.ModifyAclEntriesResponseProto
-	240, // 259: hadoop.hdfs.ClientNamenodeProtocol.removeAclEntries:output_type -> hadoop.hdfs.RemoveAclEntriesResponseProto
-	241, // 260: hadoop.hdfs.ClientNamenodeProtocol.removeDefaultAcl:output_type -> hadoop.hdfs.RemoveDefaultAclResponseProto
-	242, // 261: hadoop.hdfs.ClientNamenodeProtocol.removeAcl:output_type -> hadoop.hdfs.RemoveAclResponseProto
-	243, // 262: hadoop.hdfs.ClientNamenodeProtocol.setAcl:output_type -> hadoop.hdfs.SetAclResponseProto
-	244, // 263: hadoop.hdfs.ClientNamenodeProtocol.getAclStatus:output_type -> hadoop.hdfs.GetAclStatusResponseProto
-	245, // 264: hadoop.hdfs.ClientNamenodeProtocol.setXAttr:output_type -> hadoop.hdfs.SetXAttrResponseProto
-	246, // 265: hadoop.hdfs.ClientNamenodeProtocol.getXAttrs:output_type -> hadoop.hdfs.GetXAttrsResponseProto
-	247, // 266: hadoop.hdfs.ClientNamenodeProtocol.listXAttrs:output_type -> hadoop.hdfs.ListXAttrsResponseProto
-	248, // 267: hadoop.hdfs.ClientNamenodeProtocol.removeXAttr:output_type -> hadoop.hdfs.RemoveXAttrResponseProto
-	154, // 268: hadoop.hdfs.ClientNamenodeProtocol.getActiveNamenodesForClient:output_type -> hadoop.hdfs.ActiveNamenodeListResponseProto
-	168, // 269: hadoop.hdfs.ClientNamenodeProtocol.checkAccess:output_type -> hadoop.hdfs.CheckAccessResponseProto
-	249, // 270: hadoop.hdfs.ClientNamenodeProtocol.createEncryptionZone:output_type -> hadoop.hdfs.CreateEncryptionZoneResponseProto
-	250, // 271: hadoop.hdfs.ClientNamenodeProtocol.listEncryptionZones:output_type -> hadoop.hdfs.ListEncryptionZonesResponseProto
-	251, // 272: hadoop.hdfs.ClientNamenodeProtocol.reencryptEncryptionZone:output_type -> hadoop.hdfs.ReencryptEncryptionZoneResponseProto
-	252, // 273: hadoop.hdfs.ClientNamenodeProtocol.listReencryptionStatus:output_type -> hadoop.hdfs.ListReencryptionStatusResponseProto
-	253, // 274: hadoop.hdfs.ClientNamenodeProtocol.getEZForPath:output_type -> hadoop.hdfs.GetEZForPathResponseProto
-	254, // 275: hadoop.hdfs.ClientNamenodeProtocol.setErasureCodingPolicy:output_type -> hadoop.hdfs.SetErasureCodingPolicyResponseProto
-	255, // 276: hadoop.hdfs.ClientNamenodeProtocol.unsetErasureCodingPolicy:output_type -> hadoop.hdfs.UnsetErasureCodingPolicyResponseProto
-	256, // 277: hadoop.hdfs.ClientNamenodeProtocol.getECTopologyResultForPolicies:output_type -> hadoop.hdfs.GetECTopologyResultForPoliciesResponseProto
-	170, // 278: hadoop.hdfs.ClientNamenodeProtocol.getCurrentEditLogTxid:output_type -> hadoop.hdfs.GetCurrentEditLogTxidResponseProto
-	172, // 279: hadoop.hdfs.ClientNamenodeProtocol.getEditsFromTxid:output_type -> hadoop.hdfs.GetEditsFromTxidResponseProto
-	257, // 280: hadoop.hdfs.ClientNamenodeProtocol.getErasureCodingPolicies:output_type -> hadoop.hdfs.GetErasureCodingPoliciesResponseProto
-	258, // 281: hadoop.hdfs.ClientNamenodeProtocol.addErasureCodingPolicies:output_type -> hadoop.hdfs.AddErasureCodingPoliciesResponseProto
-	259, // 282: hadoop.hdfs.ClientNamenodeProtocol.removeErasureCodingPolicy:output_type -> hadoop.hdfs.RemoveErasureCodingPolicyResponseProto
-	260, // 283: hadoop.hdfs.ClientNamenodeProtocol.enableErasureCodingPolicy:output_type -> hadoop.hdfs.EnableErasureCodingPolicyResponseProto
-	261, // 284: hadoop.hdfs.ClientNamenodeProtocol.disableErasureCodingPolicy:output_type -> hadoop.hdfs.DisableErasureCodingPolicyResponseProto
-	262, // 285: hadoop.hdfs.ClientNamenodeProtocol.getErasureCodingPolicy:output_type -> hadoop.hdfs.GetErasureCodingPolicyResponseProto
-	263, // 286: hadoop.hdfs.ClientNamenodeProtocol.getErasureCodingCodecs:output_type -> hadoop.hdfs.GetErasureCodingCodecsResponseProto
-	133, // 287: hadoop.hdfs.ClientNamenodeProtocol.getQuotaUsage:output_type -> hadoop.hdfs.GetQuotaUsageResponseProto
-	156, // 288: hadoop.hdfs.ClientNamenodeProtocol.getNNEpochMS:output_type -> hadoop.hdfs.GetEpochMSResponseProto
-	175, // 289: hadoop.hdfs.ClientNamenodeProtocol.listOpenFiles:output_type -> hadoop.hdfs.ListOpenFilesResponseProto
-	177, // 290: hadoop.hdfs.ClientNamenodeProtocol.msync:output_type -> hadoop.hdfs.MsyncResponseProto
-	179, // 291: hadoop.hdfs.ClientNamenodeProtocol.satisfyStoragePolicy:output_type -> hadoop.hdfs.SatisfyStoragePolicyResponseProto
-	181, // 292: hadoop.hdfs.ClientNamenodeProtocol.getHAServiceState:output_type -> hadoop.hdfs.HAServiceStateResponseProto
-	183, // [183:293] is the sub-list for method output_type
-	73,  // [73:183] is the sub-list for method input_type
-	73,  // [73:73] is the sub-list for extension type_name
-	73,  // [73:73] is the sub-list for extension extendee
-	0,   // [0:73] is the sub-list for field type_name
+	189, // 55: hadoop.hdfs.GetFileLinkInfoResponseProto.fs:type_name -> hadoop.hdfs.HdfsFileStatusProto
+	203, // 56: hadoop.hdfs.GetContentSummaryResponseProto.summary:type_name -> hadoop.hdfs.ContentSummaryProto
+	134, // 57: hadoop.hdfs.GetLastUpdatedContentSummaryResponseProto.summary:type_name -> hadoop.hdfs.LastUpdatedContentSummaryProto
+	204, // 58: hadoop.hdfs.LastUpdatedContentSummaryProto.typeQuotaInfos:type_name -> hadoop.hdfs.StorageTypeQuotaInfosProto
+	205, // 59: hadoop.hdfs.GetQuotaUsageResponseProto.usage:type_name -> hadoop.hdfs.QuotaUsageProto
+	206, // 60: hadoop.hdfs.SetQuotaRequestProto.storageType:type_name -> hadoop.hdfs.StorageTypeProto
+	187, // 61: hadoop.hdfs.CreateSymlinkRequestProto.dirPerm:type_name -> hadoop.hdfs.FsPermissionProto
+	192, // 62: hadoop.hdfs.UpdateBlockForPipelineRequestProto.block:type_name -> hadoop.hdfs.ExtendedBlockProto
+	190, // 63: hadoop.hdfs.UpdateBlockForPipelineResponseProto.block:type_name -> hadoop.hdfs.LocatedBlockProto
+	192, // 64: hadoop.hdfs.UpdatePipelineRequestProto.oldBlock:type_name -> hadoop.hdfs.ExtendedBlockProto
+	192, // 65: hadoop.hdfs.UpdatePipelineRequestProto.newBlock:type_name -> hadoop.hdfs.ExtendedBlockProto
+	207, // 66: hadoop.hdfs.UpdatePipelineRequestProto.newNodes:type_name -> hadoop.hdfs.DatanodeIDProto
+	208, // 67: hadoop.hdfs.GetDataEncryptionKeyResponseProto.dataEncryptionKey:type_name -> hadoop.hdfs.DataEncryptionKeyProto
+	155, // 68: hadoop.hdfs.ActiveNamenodeListResponseProto.namenodes:type_name -> hadoop.hdfs.ActiveNodeProto
+	209, // 69: hadoop.hdfs.CheckAccessRequestProto.mode:type_name -> hadoop.hdfs.AclEntryProto.FsActionProto
+	210, // 70: hadoop.hdfs.GetEditsFromTxidResponseProto.eventsList:type_name -> hadoop.hdfs.EventsListProto
+	6,   // 71: hadoop.hdfs.ListOpenFilesRequestProto.types:type_name -> hadoop.hdfs.OpenFilesTypeProto
+	177, // 72: hadoop.hdfs.ListOpenFilesResponseProto.entries:type_name -> hadoop.hdfs.OpenFilesBatchResponseProto
+	6,   // 73: hadoop.hdfs.ListOpenFilesResponseProto.types:type_name -> hadoop.hdfs.OpenFilesTypeProto
+	211, // 74: hadoop.hdfs.HAServiceStateResponseProto.state:type_name -> hadoop.common.HAServiceStateProto
+	7,   // 75: hadoop.hdfs.ClientNamenodeProtocol.getBlockLocations:input_type -> hadoop.hdfs.GetBlockLocationsRequestProto
+	9,   // 76: hadoop.hdfs.ClientNamenodeProtocol.getServerDefaults:input_type -> hadoop.hdfs.GetServerDefaultsRequestProto
+	11,  // 77: hadoop.hdfs.ClientNamenodeProtocol.create:input_type -> hadoop.hdfs.CreateRequestProto
+	13,  // 78: hadoop.hdfs.ClientNamenodeProtocol.append:input_type -> hadoop.hdfs.AppendRequestProto
+	15,  // 79: hadoop.hdfs.ClientNamenodeProtocol.setReplication:input_type -> hadoop.hdfs.SetReplicationRequestProto
+	17,  // 80: hadoop.hdfs.ClientNamenodeProtocol.setStoragePolicy:input_type -> hadoop.hdfs.SetStoragePolicyRequestProto
+	19,  // 81: hadoop.hdfs.ClientNamenodeProtocol.unsetStoragePolicy:input_type -> hadoop.hdfs.UnsetStoragePolicyRequestProto
+	21,  // 82: hadoop.hdfs.ClientNamenodeProtocol.getStoragePolicy:input_type -> hadoop.hdfs.GetStoragePolicyRequestProto
+	23,  // 83: hadoop.hdfs.ClientNamenodeProtocol.getStoragePolicies:input_type -> hadoop.hdfs.GetStoragePoliciesRequestProto
+	25,  // 84: hadoop.hdfs.ClientNamenodeProtocol.setPermission:input_type -> hadoop.hdfs.SetPermissionRequestProto
+	27,  // 85: hadoop.hdfs.ClientNamenodeProtocol.setOwner:input_type -> hadoop.hdfs.SetOwnerRequestProto
+	29,  // 86: hadoop.hdfs.ClientNamenodeProtocol.abandonBlock:input_type -> hadoop.hdfs.AbandonBlockRequestProto
+	31,  // 87: hadoop.hdfs.ClientNamenodeProtocol.addBlock:input_type -> hadoop.hdfs.AddBlockRequestProto
+	33,  // 88: hadoop.hdfs.ClientNamenodeProtocol.getAdditionalDatanode:input_type -> hadoop.hdfs.GetAdditionalDatanodeRequestProto
+	35,  // 89: hadoop.hdfs.ClientNamenodeProtocol.complete:input_type -> hadoop.hdfs.CompleteRequestProto
+	37,  // 90: hadoop.hdfs.ClientNamenodeProtocol.reportBadBlocks:input_type -> hadoop.hdfs.ReportBadBlocksRequestProto
+	39,  // 91: hadoop.hdfs.ClientNamenodeProtocol.concat:input_type -> hadoop.hdfs.ConcatRequestProto
+	41,  // 92: hadoop.hdfs.ClientNamenodeProtocol.truncate:input_type -> hadoop.hdfs.TruncateRequestProto
+	43,  // 93: hadoop.hdfs.ClientNamenodeProtocol.rename:input_type -> hadoop.hdfs.RenameRequestProto
+	45,  // 94: hadoop.hdfs.ClientNamenodeProtocol.rename2:input_type -> hadoop.hdfs.Rename2RequestProto
+	47,  // 95: hadoop.hdfs.ClientNamenodeProtocol.delete:input_type -> hadoop.hdfs.DeleteRequestProto
+	49,  // 96: hadoop.hdfs.ClientNamenodeProtocol.mkdirs:input_type -> hadoop.hdfs.MkdirsRequestProto
+	51,  // 97: hadoop.hdfs.ClientNamenodeProtocol.getListing:input_type -> hadoop.hdfs.GetListingRequestProto
+	53,  // 98: hadoop.hdfs.ClientNamenodeProtocol.getBatchedListing:input_type -> hadoop.hdfs.GetBatchedListingRequestProto
+	61,  // 99: hadoop.hdfs.ClientNamenodeProtocol.renewLease:input_type -> hadoop.hdfs.RenewLeaseRequestProto
+	63,  // 100: hadoop.hdfs.ClientNamenodeProtocol.recoverLease:input_type -> hadoop.hdfs.RecoverLeaseRequestProto
+	65,  // 101: hadoop.hdfs.ClientNamenodeProtocol.getFsStats:input_type -> hadoop.hdfs.GetFsStatusRequestProto
+	67,  // 102: hadoop.hdfs.ClientNamenodeProtocol.getFsReplicatedBlockStats:input_type -> hadoop.hdfs.GetFsReplicatedBlockStatsRequestProto
+	69,  // 103: hadoop.hdfs.ClientNamenodeProtocol.getFsECBlockGroupStats:input_type -> hadoop.hdfs.GetFsECBlockGroupStatsRequestProto
+	71,  // 104: hadoop.hdfs.ClientNamenodeProtocol.getDatanodeReport:input_type -> hadoop.hdfs.GetDatanodeReportRequestProto
+	73,  // 105: hadoop.hdfs.ClientNamenodeProtocol.getDatanodeStorageReport:input_type -> hadoop.hdfs.GetDatanodeStorageReportRequestProto
+	76,  // 106: hadoop.hdfs.ClientNamenodeProtocol.getPreferredBlockSize:input_type -> hadoop.hdfs.GetPreferredBlockSizeRequestProto
+	78,  // 107: hadoop.hdfs.ClientNamenodeProtocol.setSafeMode:input_type -> hadoop.hdfs.SetSafeModeRequestProto
+	80,  // 108: hadoop.hdfs.ClientNamenodeProtocol.saveNamespace:input_type -> hadoop.hdfs.SaveNamespaceRequestProto
+	82,  // 109: hadoop.hdfs.ClientNamenodeProtocol.rollEdits:input_type -> hadoop.hdfs.RollEditsRequestProto
+	84,  // 110: hadoop.hdfs.ClientNamenodeProtocol.restoreFailedStorage:input_type -> hadoop.hdfs.RestoreFailedStorageRequestProto
+	86,  // 111: hadoop.hdfs.ClientNamenodeProtocol.refreshNodes:input_type -> hadoop.hdfs.RefreshNodesRequestProto
+	88,  // 112: hadoop.hdfs.ClientNamenodeProtocol.finalizeUpgrade:input_type -> hadoop.hdfs.FinalizeUpgradeRequestProto
+	90,  // 113: hadoop.hdfs.ClientNamenodeProtocol.upgradeStatus:input_type -> hadoop.hdfs.UpgradeStatusRequestProto
+	92,  // 114: hadoop.hdfs.ClientNamenodeProtocol.rollingUpgrade:input_type -> hadoop.hdfs.RollingUpgradeRequestProto
+	95,  // 115: hadoop.hdfs.ClientNamenodeProtocol.listCorruptFileBlocks:input_type -> hadoop.hdfs.ListCorruptFileBlocksRequestProto
+	97,  // 116: hadoop.hdfs.ClientNamenodeProtocol.metaSave:input_type -> hadoop.hdfs.MetaSaveRequestProto
+	99,  // 117: hadoop.hdfs.ClientNamenodeProtocol.getFileInfo:input_type -> hadoop.hdfs.GetFileInfoRequestProto
+	101, // 118: hadoop.hdfs.ClientNamenodeProtocol.getLocatedFileInfo:input_type -> hadoop.hdfs.GetLocatedFileInfoRequestProto
+	108, // 119: hadoop.hdfs.ClientNamenodeProtocol.addCacheDirective:input_type -> hadoop.hdfs.AddCacheDirectiveRequestProto
+	110, // 120: hadoop.hdfs.ClientNamenodeProtocol.modifyCacheDirective:input_type -> hadoop.hdfs.ModifyCacheDirectiveRequestProto
+	112, // 121: hadoop.hdfs.ClientNamenodeProtocol.removeCacheDirective:input_type -> hadoop.hdfs.RemoveCacheDirectiveRequestProto
+	114, // 122: hadoop.hdfs.ClientNamenodeProtocol.listCacheDirectives:input_type -> hadoop.hdfs.ListCacheDirectivesRequestProto
+	119, // 123: hadoop.hdfs.ClientNamenodeProtocol.addCachePool:input_type -> hadoop.hdfs.AddCachePoolRequestProto
+	121, // 124: hadoop.hdfs.ClientNamenodeProtocol.modifyCachePool:input_type -> hadoop.hdfs.ModifyCachePoolRequestProto
+	123, // 125: hadoop.hdfs.ClientNamenodeProtocol.removeCachePool:input_type -> hadoop.hdfs.RemoveCachePoolRequestProto
+	125, // 126: hadoop.hdfs.ClientNamenodeProtocol.listCachePools:input_type -> hadoop.hdfs.ListCachePoolsRequestProto
+	128, // 127: hadoop.hdfs.ClientNamenodeProtocol.getFileLinkInfo:input_type -> hadoop.hdfs.GetFileLinkInfoRequestProto
+	130, // 128: hadoop.hdfs.ClientNamenodeProtocol.getContentSummary:input_type -> hadoop.hdfs.GetContentSummaryRequestProto
+	132, // 129: hadoop.hdfs.ClientNamenodeProtocol.getLastUpdatedContentSummary:input_type -> hadoop.hdfs.GetLastUpdatedContentSummaryRequestProto
+	137, // 130: hadoop.hdfs.ClientNamenodeProtocol.setQuota:input_type -> hadoop.hdfs.SetQuotaRequestProto
+	139, // 131: hadoop.hdfs.ClientNamenodeProtocol.fsync:input_type -> hadoop.hdfs.FsyncRequestProto
+	141, // 132: hadoop.hdfs.ClientNamenodeProtocol.setTimes:input_type -> hadoop.hdfs.SetTimesRequestProto
+	143, // 133: hadoop.hdfs.ClientNamenodeProtocol.createSymlink:input_type -> hadoop.hdfs.CreateSymlinkRequestProto
+	145, // 134: hadoop.hdfs.ClientNamenodeProtocol.getLinkTarget:input_type -> hadoop.hdfs.GetLinkTargetRequestProto
+	147, // 135: hadoop.hdfs.ClientNamenodeProtocol.updateBlockForPipeline:input_type -> hadoop.hdfs.UpdateBlockForPipelineRequestProto
+	149, // 136: hadoop.hdfs.ClientNamenodeProtocol.updatePipeline:input_type -> hadoop.hdfs.UpdatePipelineRequestProto
+	212, // 137: hadoop.hdfs.ClientNamenodeProtocol.getDelegationToken:input_type -> hadoop.common.GetDelegationTokenRequestProto
+	213, // 138: hadoop.hdfs.ClientNamenodeProtocol.renewDelegationToken:input_type -> hadoop.common.RenewDelegationTokenRequestProto
+	214, // 139: hadoop.hdfs.ClientNamenodeProtocol.cancelDelegationToken:input_type -> hadoop.common.CancelDelegationTokenRequestProto
+	151, // 140: hadoop.hdfs.ClientNamenodeProtocol.setBalancerBandwidth:input_type -> hadoop.hdfs.SetBalancerBandwidthRequestProto
+	153, // 141: hadoop.hdfs.ClientNamenodeProtocol.getDataEncryptionKey:input_type -> hadoop.hdfs.GetDataEncryptionKeyRequestProto
+	160, // 142: hadoop.hdfs.ClientNamenodeProtocol.createSnapshot:input_type -> hadoop.hdfs.CreateSnapshotRequestProto
+	162, // 143: hadoop.hdfs.ClientNamenodeProtocol.renameSnapshot:input_type -> hadoop.hdfs.RenameSnapshotRequestProto
+	164, // 144: hadoop.hdfs.ClientNamenodeProtocol.allowSnapshot:input_type -> hadoop.hdfs.AllowSnapshotRequestProto
+	166, // 145: hadoop.hdfs.ClientNamenodeProtocol.disallowSnapshot:input_type -> hadoop.hdfs.DisallowSnapshotRequestProto
+	55,  // 146: hadoop.hdfs.ClientNamenodeProtocol.getSnapshottableDirListing:input_type -> hadoop.hdfs.GetSnapshottableDirListingRequestProto
+	168, // 147: hadoop.hdfs.ClientNamenodeProtocol.deleteSnapshot:input_type -> hadoop.hdfs.DeleteSnapshotRequestProto
+	57,  // 148: hadoop.hdfs.ClientNamenodeProtocol.getSnapshotDiffReport:input_type -> hadoop.hdfs.GetSnapshotDiffReportRequestProto
+	59,  // 149: hadoop.hdfs.ClientNamenodeProtocol.getSnapshotDiffReportListing:input_type -> hadoop.hdfs.GetSnapshotDiffReportListingRequestProto
+	103, // 150: hadoop.hdfs.ClientNamenodeProtocol.isFileClosed:input_type -> hadoop.hdfs.IsFileClosedRequestProto
+	215, // 151: hadoop.hdfs.ClientNamenodeProtocol.modifyAclEntries:input_type -> hadoop.hdfs.ModifyAclEntriesRequestProto
+	216, // 152: hadoop.hdfs.ClientNamenodeProtocol.removeAclEntries:input_type -> hadoop.hdfs.RemoveAclEntriesRequestProto
+	217, // 153: hadoop.hdfs.ClientNamenodeProtocol.removeDefaultAcl:input_type -> hadoop.hdfs.RemoveDefaultAclRequestProto
+	218, // 154: hadoop.hdfs.ClientNamenodeProtocol.removeAcl:input_type -> hadoop.hdfs.RemoveAclRequestProto
+	219, // 155: hadoop.hdfs.ClientNamenodeProtocol.setAcl:input_type -> hadoop.hdfs.SetAclRequestProto
+	220, // 156: hadoop.hdfs.ClientNamenodeProtocol.getAclStatus:input_type -> hadoop.hdfs.GetAclStatusRequestProto
+	221, // 157: hadoop.hdfs.ClientNamenodeProtocol.setXAttr:input_type -> hadoop.hdfs.SetXAttrRequestProto
+	222, // 158: hadoop.hdfs.ClientNamenodeProtocol.getXAttrs:input_type -> hadoop.hdfs.GetXAttrsRequestProto
+	223, // 159: hadoop.hdfs.ClientNamenodeProtocol.listXAttrs:input_type -> hadoop.hdfs.ListXAttrsRequestProto
+	224, // 160: hadoop.hdfs.ClientNamenodeProtocol.removeXAttr:input_type -> hadoop.hdfs.RemoveXAttrRequestProto
+	156, // 161: hadoop.hdfs.ClientNamenodeProtocol.getActiveNamenodesForClient:input_type -> hadoop.hdfs.ActiveNamenodeListRequestProto
+	170, // 162: hadoop.hdfs.ClientNamenodeProtocol.checkAccess:input_type -> hadoop.hdfs.CheckAccessRequestProto
+	225, // 163: hadoop.hdfs.ClientNamenodeProtocol.createEncryptionZone:input_type -> hadoop.hdfs.CreateEncryptionZoneRequestProto
+	226, // 164: hadoop.hdfs.ClientNamenodeProtocol.listEncryptionZones:input_type -> hadoop.hdfs.ListEncryptionZonesRequestProto
+	227, // 165: hadoop.hdfs.ClientNamenodeProtocol.reencryptEncryptionZone:input_type -> hadoop.hdfs.ReencryptEncryptionZoneRequestProto
+	228, // 166: hadoop.hdfs.ClientNamenodeProtocol.listReencryptionStatus:input_type -> hadoop.hdfs.ListReencryptionStatusRequestProto
+	229, // 167: hadoop.hdfs.ClientNamenodeProtocol.getEZForPath:input_type -> hadoop.hdfs.GetEZForPathRequestProto
+	230, // 168: hadoop.hdfs.ClientNamenodeProtocol.setErasureCodingPolicy:input_type -> hadoop.hdfs.SetErasureCodingPolicyRequestProto
+	231, // 169: hadoop.hdfs.ClientNamenodeProtocol.unsetErasureCodingPolicy:input_type -> hadoop.hdfs.UnsetErasureCodingPolicyRequestProto
+	232, // 170: hadoop.hdfs.ClientNamenodeProtocol.getECTopologyResultForPolicies:input_type -> hadoop.hdfs.GetECTopologyResultForPoliciesRequestProto
+	172, // 171: hadoop.hdfs.ClientNamenodeProtocol.getCurrentEditLogTxid:input_type -> hadoop.hdfs.GetCurrentEditLogTxidRequestProto
+	174, // 172: hadoop.hdfs.ClientNamenodeProtocol.getEditsFromTxid:input_type -> hadoop.hdfs.GetEditsFromTxidRequestProto
+	233, // 173: hadoop.hdfs.ClientNamenodeProtocol.getErasureCodingPolicies:input_type -> hadoop.hdfs.GetErasureCodingPoliciesRequestProto
+	234, // 174: hadoop.hdfs.ClientNamenodeProtocol.addErasureCodingPolicies:input_type -> hadoop.hdfs.AddErasureCodingPoliciesRequestProto
+	235, // 175: hadoop.hdfs.ClientNamenodeProtocol.removeErasureCodingPolicy:input_type -> hadoop.hdfs.RemoveErasureCodingPolicyRequestProto
+	236, // 176: hadoop.hdfs.ClientNamenodeProtocol.enableErasureCodingPolicy:input_type -> hadoop.hdfs.EnableErasureCodingPolicyRequestProto
+	237, // 177: hadoop.hdfs.ClientNamenodeProtocol.disableErasureCodingPolicy:input_type -> hadoop.hdfs.DisableErasureCodingPolicyRequestProto
+	238, // 178: hadoop.hdfs.ClientNamenodeProtocol.getErasureCodingPolicy:input_type -> hadoop.hdfs.GetErasureCodingPolicyRequestProto
+	239, // 179: hadoop.hdfs.ClientNamenodeProtocol.getErasureCodingCodecs:input_type -> hadoop.hdfs.GetErasureCodingCodecsRequestProto
+	135, // 180: hadoop.hdfs.ClientNamenodeProtocol.getQuotaUsage:input_type -> hadoop.hdfs.GetQuotaUsageRequestProto
+	158, // 181: hadoop.hdfs.ClientNamenodeProtocol.getNNEpochMS:input_type -> hadoop.hdfs.GetEpochMSRequestProto
+	176, // 182: hadoop.hdfs.ClientNamenodeProtocol.listOpenFiles:input_type -> hadoop.hdfs.ListOpenFilesRequestProto
+	179, // 183: hadoop.hdfs.ClientNamenodeProtocol.msync:input_type -> hadoop.hdfs.MsyncRequestProto
+	181, // 184: hadoop.hdfs.ClientNamenodeProtocol.satisfyStoragePolicy:input_type -> hadoop.hdfs.SatisfyStoragePolicyRequestProto
+	183, // 185: hadoop.hdfs.ClientNamenodeProtocol.getHAServiceState:input_type -> hadoop.hdfs.HAServiceStateRequestProto
+	8,   // 186: hadoop.hdfs.ClientNamenodeProtocol.getBlockLocations:output_type -> hadoop.hdfs.GetBlockLocationsResponseProto
+	10,  // 187: hadoop.hdfs.ClientNamenodeProtocol.getServerDefaults:output_type -> hadoop.hdfs.GetServerDefaultsResponseProto
+	12,  // 188: hadoop.hdfs.ClientNamenodeProtocol.create:output_type -> hadoop.hdfs.CreateResponseProto
+	14,  // 189: hadoop.hdfs.ClientNamenodeProtocol.append:output_type -> hadoop.hdfs.AppendResponseProto
+	16,  // 190: hadoop.hdfs.ClientNamenodeProtocol.setReplication:output_type -> hadoop.hdfs.SetReplicationResponseProto
+	18,  // 191: hadoop.hdfs.ClientNamenodeProtocol.setStoragePolicy:output_type -> hadoop.hdfs.SetStoragePolicyResponseProto
+	20,  // 192: hadoop.hdfs.ClientNamenodeProtocol.unsetStoragePolicy:output_type -> hadoop.hdfs.UnsetStoragePolicyResponseProto
+	22,  // 193: hadoop.hdfs.ClientNamenodeProtocol.getStoragePolicy:output_type -> hadoop.hdfs.GetStoragePolicyResponseProto
+	24,  // 194: hadoop.hdfs.ClientNamenodeProtocol.getStoragePolicies:output_type -> hadoop.hdfs.GetStoragePoliciesResponseProto
+	26,  // 195: hadoop.hdfs.ClientNamenodeProtocol.setPermission:output_type -> hadoop.hdfs.SetPermissionResponseProto
+	28,  // 196: hadoop.hdfs.ClientNamenodeProtocol.setOwner:output_type -> hadoop.hdfs.SetOwnerResponseProto
+	30,  // 197: hadoop.hdfs.ClientNamenodeProtocol.abandonBlock:output_type -> hadoop.hdfs.AbandonBlockResponseProto
+	32,  // 198: hadoop.hdfs.ClientNamenodeProtocol.addBlock:output_type -> hadoop.hdfs.AddBlockResponseProto
+	34,  // 199: hadoop.hdfs.ClientNamenodeProtocol.getAdditionalDatanode:output_type -> hadoop.hdfs.GetAdditionalDatanodeResponseProto
+	36,  // 200: hadoop.hdfs.ClientNamenodeProtocol.complete:output_type -> hadoop.hdfs.CompleteResponseProto
+	38,  // 201: hadoop.hdfs.ClientNamenodeProtocol.reportBadBlocks:output_type -> hadoop.hdfs.ReportBadBlocksResponseProto
+	40,  // 202: hadoop.hdfs.ClientNamenodeProtocol.concat:output_type -> hadoop.hdfs.ConcatResponseProto
+	42,  // 203: hadoop.hdfs.ClientNamenodeProtocol.truncate:output_type -> hadoop.hdfs.TruncateResponseProto
+	44,  // 204: hadoop.hdfs.ClientNamenodeProtocol.rename:output_type -> hadoop.hdfs.RenameResponseProto
+	46,  // 205: hadoop.hdfs.ClientNamenodeProtocol.rename2:output_type -> hadoop.hdfs.Rename2ResponseProto
+	48,  // 206: hadoop.hdfs.ClientNamenodeProtocol.delete:output_type -> hadoop.hdfs.DeleteResponseProto
+	50,  // 207: hadoop.hdfs.ClientNamenodeProtocol.mkdirs:output_type -> hadoop.hdfs.MkdirsResponseProto
+	52,  // 208: hadoop.hdfs.ClientNamenodeProtocol.getListing:output_type -> hadoop.hdfs.GetListingResponseProto
+	54,  // 209: hadoop.hdfs.ClientNamenodeProtocol.getBatchedListing:output_type -> hadoop.hdfs.GetBatchedListingResponseProto
+	62,  // 210: hadoop.hdfs.ClientNamenodeProtocol.renewLease:output_type -> hadoop.hdfs.RenewLeaseResponseProto
+	64,  // 211: hadoop.hdfs.ClientNamenodeProtocol.recoverLease:output_type -> hadoop.hdfs.RecoverLeaseResponseProto
+	66,  // 212: hadoop.hdfs.ClientNamenodeProtocol.getFsStats:output_type -> hadoop.hdfs.GetFsStatsResponseProto
+	68,  // 213: hadoop.hdfs.ClientNamenodeProtocol.getFsReplicatedBlockStats:output_type -> hadoop.hdfs.GetFsReplicatedBlockStatsResponseProto
+	70,  // 214: hadoop.hdfs.ClientNamenodeProtocol.getFsECBlockGroupStats:output_type -> hadoop.hdfs.GetFsECBlockGroupStatsResponseProto
+	72,  // 215: hadoop.hdfs.ClientNamenodeProtocol.getDatanodeReport:output_type -> hadoop.hdfs.GetDatanodeReportResponseProto
+	75,  // 216: hadoop.hdfs.ClientNamenodeProtocol.getDatanodeStorageReport:output_type -> hadoop.hdfs.GetDatanodeStorageReportResponseProto
+	77,  // 217: hadoop.hdfs.ClientNamenodeProtocol.getPreferredBlockSize:output_type -> hadoop.hdfs.GetPreferredBlockSizeResponseProto
+	79,  // 218: hadoop.hdfs.ClientNamenodeProtocol.setSafeMode:output_type -> hadoop.hdfs.SetSafeModeResponseProto
+	81,  // 219: hadoop.hdfs.ClientNamenodeProtocol.saveNamespace:output_type -> hadoop.hdfs.SaveNamespaceResponseProto
+	83,  // 220: hadoop.hdfs.ClientNamenodeProtocol.rollEdits:output_type -> hadoop.hdfs.RollEditsResponseProto
+	85,  // 221: hadoop.hdfs.ClientNamenodeProtocol.restoreFailedStorage:output_type -> hadoop.hdfs.RestoreFailedStorageResponseProto
+	87,  // 222: hadoop.hdfs.ClientNamenodeProtocol.refreshNodes:output_type -> hadoop.hdfs.RefreshNodesResponseProto
+	89,  // 223: hadoop.hdfs.ClientNamenodeProtocol.finalizeUpgrade:output_type -> hadoop.hdfs.FinalizeUpgradeResponseProto
+	91,  // 224: hadoop.hdfs.ClientNamenodeProtocol.upgradeStatus:output_type -> hadoop.hdfs.UpgradeStatusResponseProto
+	94,  // 225: hadoop.hdfs.ClientNamenodeProtocol.rollingUpgrade:output_type -> hadoop.hdfs.RollingUpgradeResponseProto
+	96,  // 226: hadoop.hdfs.ClientNamenodeProtocol.listCorruptFileBlocks:output_type -> hadoop.hdfs.ListCorruptFileBlocksResponseProto
+	98,  // 227: hadoop.hdfs.ClientNamenodeProtocol.metaSave:output_type -> hadoop.hdfs.MetaSaveResponseProto
+	100, // 228: hadoop.hdfs.ClientNamenodeProtocol.getFileInfo:output_type -> hadoop.hdfs.GetFileInfoResponseProto
+	102, // 229: hadoop.hdfs.ClientNamenodeProtocol.getLocatedFileInfo:output_type -> hadoop.hdfs.GetLocatedFileInfoResponseProto
+	109, // 230: hadoop.hdfs.ClientNamenodeProtocol.addCacheDirective:output_type -> hadoop.hdfs.AddCacheDirectiveResponseProto
+	111, // 231: hadoop.hdfs.ClientNamenodeProtocol.modifyCacheDirective:output_type -> hadoop.hdfs.ModifyCacheDirectiveResponseProto
+	113, // 232: hadoop.hdfs.ClientNamenodeProtocol.removeCacheDirective:output_type -> hadoop.hdfs.RemoveCacheDirectiveResponseProto
+	116, // 233: hadoop.hdfs.ClientNamenodeProtocol.listCacheDirectives:output_type -> hadoop.hdfs.ListCacheDirectivesResponseProto
+	120, // 234: hadoop.hdfs.ClientNamenodeProtocol.addCachePool:output_type -> hadoop.hdfs.AddCachePoolResponseProto
+	122, // 235: hadoop.hdfs.ClientNamenodeProtocol.modifyCachePool:output_type -> hadoop.hdfs.ModifyCachePoolResponseProto
+	124, // 236: hadoop.hdfs.ClientNamenodeProtocol.removeCachePool:output_type -> hadoop.hdfs.RemoveCachePoolResponseProto
+	126, // 237: hadoop.hdfs.ClientNamenodeProtocol.listCachePools:output_type -> hadoop.hdfs.ListCachePoolsResponseProto
+	129, // 238: hadoop.hdfs.ClientNamenodeProtocol.getFileLinkInfo:output_type -> hadoop.hdfs.GetFileLinkInfoResponseProto
+	131, // 239: hadoop.hdfs.ClientNamenodeProtocol.getContentSummary:output_type -> hadoop.hdfs.GetContentSummaryResponseProto
+	133, // 240: hadoop.hdfs.ClientNamenodeProtocol.getLastUpdatedContentSummary:output_type -> hadoop.hdfs.GetLastUpdatedContentSummaryResponseProto
+	138, // 241: hadoop.hdfs.ClientNamenodeProtocol.setQuota:output_type -> hadoop.hdfs.SetQuotaResponseProto
+	140, // 242: hadoop.hdfs.ClientNamenodeProtocol.fsync:output_type -> hadoop.hdfs.FsyncResponseProto
+	142, // 243: hadoop.hdfs.ClientNamenodeProtocol.setTimes:output_type -> hadoop.hdfs.SetTimesResponseProto
+	144, // 244: hadoop.hdfs.ClientNamenodeProtocol.createSymlink:output_type -> hadoop.hdfs.CreateSymlinkResponseProto
+	146, // 245: hadoop.hdfs.ClientNamenodeProtocol.getLinkTarget:output_type -> hadoop.hdfs.GetLinkTargetResponseProto
+	148, // 246: hadoop.hdfs.ClientNamenodeProtocol.updateBlockForPipeline:output_type -> hadoop.hdfs.UpdateBlockForPipelineResponseProto
+	150, // 247: hadoop.hdfs.ClientNamenodeProtocol.updatePipeline:output_type -> hadoop.hdfs.UpdatePipelineResponseProto
+	240, // 248: hadoop.hdfs.ClientNamenodeProtocol.getDelegationToken:output_type -> hadoop.common.GetDelegationTokenResponseProto
+	241, // 249: hadoop.hdfs.ClientNamenodeProtocol.renewDelegationToken:output_type -> hadoop.common.RenewDelegationTokenResponseProto
+	242, // 250: hadoop.hdfs.ClientNamenodeProtocol.cancelDelegationToken:output_type -> hadoop.common.CancelDelegationTokenResponseProto
+	152, // 251: hadoop.hdfs.ClientNamenodeProtocol.setBalancerBandwidth:output_type -> hadoop.hdfs.SetBalancerBandwidthResponseProto
+	154, // 252: hadoop.hdfs.ClientNamenodeProtocol.getDataEncryptionKey:output_type -> hadoop.hdfs.GetDataEncryptionKeyResponseProto
+	161, // 253: hadoop.hdfs.ClientNamenodeProtocol.createSnapshot:output_type -> hadoop.hdfs.CreateSnapshotResponseProto
+	163, // 254: hadoop.hdfs.ClientNamenodeProtocol.renameSnapshot:output_type -> hadoop.hdfs.RenameSnapshotResponseProto
+	165, // 255: hadoop.hdfs.ClientNamenodeProtocol.allowSnapshot:output_type -> hadoop.hdfs.AllowSnapshotResponseProto
+	167, // 256: hadoop.hdfs.ClientNamenodeProtocol.disallowSnapshot:output_type -> hadoop.hdfs.DisallowSnapshotResponseProto
+	56,  // 257: hadoop.hdfs.ClientNamenodeProtocol.getSnapshottableDirListing:output_type -> hadoop.hdfs.GetSnapshottableDirListingResponseProto
+	169, // 258: hadoop.hdfs.ClientNamenodeProtocol.deleteSnapshot:output_type -> hadoop.hdfs.DeleteSnapshotResponseProto
+	58,  // 259: hadoop.hdfs.ClientNamenodeProtocol.getSnapshotDiffReport:output_type -> hadoop.hdfs.GetSnapshotDiffReportResponseProto
+	60,  // 260: hadoop.hdfs.ClientNamenodeProtocol.getSnapshotDiffReportListing:output_type -> hadoop.hdfs.GetSnapshotDiffReportListingResponseProto
+	104, // 261: hadoop.hdfs.ClientNamenodeProtocol.isFileClosed:output_type -> hadoop.hdfs.IsFileClosedResponseProto
+	243, // 262: hadoop.hdfs.ClientNamenodeProtocol.modifyAclEntries:output_type -> hadoop.hdfs.ModifyAclEntriesResponseProto
+	244, // 263: hadoop.hdfs.ClientNamenodeProtocol.removeAclEntries:output_type -> hadoop.hdfs.RemoveAclEntriesResponseProto
+	245, // 264: hadoop.hdfs.ClientNamenodeProtocol.removeDefaultAcl:output_type -> hadoop.hdfs.RemoveDefaultAclResponseProto
+	246, // 265: hadoop.hdfs.ClientNamenodeProtocol.removeAcl:output_type -> hadoop.hdfs.RemoveAclResponseProto
+	247, // 266: hadoop.hdfs.ClientNamenodeProtocol.setAcl:output_type -> hadoop.hdfs.SetAclResponseProto
+	248, // 267: hadoop.hdfs.ClientNamenodeProtocol.getAclStatus:output_type -> hadoop.hdfs.GetAclStatusResponseProto
+	249, // 268: hadoop.hdfs.ClientNamenodeProtocol.setXAttr:output_type -> hadoop.hdfs.SetXAttrResponseProto
+	250, // 269: hadoop.hdfs.ClientNamenodeProtocol.getXAttrs:output_type -> hadoop.hdfs.GetXAttrsResponseProto
+	251, // 270: hadoop.hdfs.ClientNamenodeProtocol.listXAttrs:output_type -> hadoop.hdfs.ListXAttrsResponseProto
+	252, // 271: hadoop.hdfs.ClientNamenodeProtocol.removeXAttr:output_type -> hadoop.hdfs.RemoveXAttrResponseProto
+	157, // 272: hadoop.hdfs.ClientNamenodeProtocol.getActiveNamenodesForClient:output_type -> hadoop.hdfs.ActiveNamenodeListResponseProto
+	171, // 273: hadoop.hdfs.ClientNamenodeProtocol.checkAccess:output_type -> hadoop.hdfs.CheckAccessResponseProto
+	253, // 274: hadoop.hdfs.ClientNamenodeProtocol.createEncryptionZone:output_type -> hadoop.hdfs.CreateEncryptionZoneResponseProto
+	254, // 275: hadoop.hdfs.ClientNamenodeProtocol.listEncryptionZones:output_type -> hadoop.hdfs.ListEncryptionZonesResponseProto
+	255, // 276: hadoop.hdfs.ClientNamenodeProtocol.reencryptEncryptionZone:output_type -> hadoop.hdfs.ReencryptEncryptionZoneResponseProto
+	256, // 277: hadoop.hdfs.ClientNamenodeProtocol.listReencryptionStatus:output_type -> hadoop.hdfs.ListReencryptionStatusResponseProto
+	257, // 278: hadoop.hdfs.ClientNamenodeProtocol.getEZForPath:output_type -> hadoop.hdfs.GetEZForPathResponseProto
+	258, // 279: hadoop.hdfs.ClientNamenodeProtocol.setErasureCodingPolicy:output_type -> hadoop.hdfs.SetErasureCodingPolicyResponseProto
+	259, // 280: hadoop.hdfs.ClientNamenodeProtocol.unsetErasureCodingPolicy:output_type -> hadoop.hdfs.UnsetErasureCodingPolicyResponseProto
+	260, // 281: hadoop.hdfs.ClientNamenodeProtocol.getECTopologyResultForPolicies:output_type -> hadoop.hdfs.GetECTopologyResultForPoliciesResponseProto
+	173, // 282: hadoop.hdfs.ClientNamenodeProtocol.getCurrentEditLogTxid:output_type -> hadoop.hdfs.GetCurrentEditLogTxidResponseProto
+	175, // 283: hadoop.hdfs.ClientNamenodeProtocol.getEditsFromTxid:output_type -> hadoop.hdfs.GetEditsFromTxidResponseProto
+	261, // 284: hadoop.hdfs.ClientNamenodeProtocol.getErasureCodingPolicies:output_type -> hadoop.hdfs.GetErasureCodingPoliciesResponseProto
+	262, // 285: hadoop.hdfs.ClientNamenodeProtocol.addErasureCodingPolicies:output_type -> hadoop.hdfs.AddErasureCodingPoliciesResponseProto
+	263, // 286: hadoop.hdfs.ClientNamenodeProtocol.removeErasureCodingPolicy:output_type -> hadoop.hdfs.RemoveErasureCodingPolicyResponseProto
+	264, // 287: hadoop.hdfs.ClientNamenodeProtocol.enableErasureCodingPolicy:output_type -> hadoop.hdfs.EnableErasureCodingPolicyResponseProto
+	265, // 288: hadoop.hdfs.ClientNamenodeProtocol.disableErasureCodingPolicy:output_type -> hadoop.hdfs.DisableErasureCodingPolicyResponseProto
+	266, // 289: hadoop.hdfs.ClientNamenodeProtocol.getErasureCodingPolicy:output_type -> hadoop.hdfs.GetErasureCodingPolicyResponseProto
+	267, // 290: hadoop.hdfs.ClientNamenodeProtocol.getErasureCodingCodecs:output_type -> hadoop.hdfs.GetErasureCodingCodecsResponseProto
+	136, // 291: hadoop.hdfs.ClientNamenodeProtocol.getQuotaUsage:output_type -> hadoop.hdfs.GetQuotaUsageResponseProto
+	159, // 292: hadoop.hdfs.ClientNamenodeProtocol.getNNEpochMS:output_type -> hadoop.hdfs.GetEpochMSResponseProto
+	178, // 293: hadoop.hdfs.ClientNamenodeProtocol.listOpenFiles:output_type -> hadoop.hdfs.ListOpenFilesResponseProto
+	180, // 294: hadoop.hdfs.ClientNamenodeProtocol.msync:output_type -> hadoop.hdfs.MsyncResponseProto
+	182, // 295: hadoop.hdfs.ClientNamenodeProtocol.satisfyStoragePolicy:output_type -> hadoop.hdfs.SatisfyStoragePolicyResponseProto
+	184, // 296: hadoop.hdfs.ClientNamenodeProtocol.getHAServiceState:output_type -> hadoop.hdfs.HAServiceStateResponseProto
+	186, // [186:297] is the sub-list for method output_type
+	75,  // [75:186] is the sub-list for method input_type
+	75,  // [75:75] is the sub-list for extension type_name
+	75,  // [75:75] is the sub-list for extension extendee
+	0,   // [0:75] is the sub-list for field type_name
 }
 
 func init() { file_ClientNamenodeProtocol_proto_init() }
@@ -10351,7 +10532,7 @@ func file_ClientNamenodeProtocol_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_ClientNamenodeProtocol_proto_rawDesc), len(file_ClientNamenodeProtocol_proto_rawDesc)),
 			NumEnums:      7,
-			NumMessages:   175,
+			NumMessages:   178,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

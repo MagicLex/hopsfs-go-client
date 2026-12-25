@@ -53,3 +53,27 @@ func TestContentSummaryDirWithoutPermission(t *testing.T) {
 	_, err := client2.GetContentSummary("/_test/accessdenied/foo")
 	assertPathError(t, err, "content summary", "/_test/accessdenied/foo", os.ErrPermission)
 }
+
+func TestLastUpdatedContentSummary(t *testing.T) {
+	client := getClient(t)
+
+	baleet(t, "/_test/dirforlucs")
+	mkdirp(t, "/_test/dirforlucs/1")
+	touch(t, "/_test/dirforlucs/1/bar")
+
+	// Without a quota the namenode walks the tree, and both quotas read as none.
+	resp, err := client.GetLastUpdatedContentSummary("/_test/dirforlucs")
+	require.NoError(t, err)
+
+	assert.EqualValues(t, 3, resp.FileAndDirectoryCount())
+	assert.Negative(t, resp.SpaceQuota())
+	assert.Negative(t, resp.NameQuota())
+}
+
+func TestLastUpdatedContentSummaryNonExistent(t *testing.T) {
+	client := getClient(t)
+
+	resp, err := client.GetLastUpdatedContentSummary("/_test/nonexistent")
+	assertPathError(t, err, "last updated content summary", "/_test/nonexistent", os.ErrNotExist)
+	assert.Nil(t, resp)
+}
