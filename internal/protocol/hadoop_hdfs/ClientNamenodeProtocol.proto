@@ -676,6 +676,22 @@ message GetContentSummaryResponseProto {
   required ContentSummaryProto summary = 1;
 }
 
+message GetLastUpdatedContentSummaryRequestProto {
+  required string path = 1;
+}
+
+message GetLastUpdatedContentSummaryResponseProto {
+  required LastUpdatedContentSummaryProto summary = 1;
+}
+
+message LastUpdatedContentSummaryProto {
+  required uint64 fileandDirCount = 1;
+  required uint64 nsQuota = 2;
+  required uint64 spaceConsumed = 3;
+  required uint64 dsQuota = 4;
+  optional StorageTypeQuotaInfosProto typeQuotaInfos = 5;
+}
+
 message GetQuotaUsageRequestProto {
   required string path = 1;
 }
@@ -988,6 +1004,8 @@ service ClientNamenodeProtocol {
       returns(GetFileLinkInfoResponseProto);
   rpc getContentSummary(GetContentSummaryRequestProto)
       returns(GetContentSummaryResponseProto);
+  rpc getLastUpdatedContentSummary(GetLastUpdatedContentSummaryRequestProto)
+      returns(GetLastUpdatedContentSummaryResponseProto);
   rpc setQuota(SetQuotaRequestProto) returns(SetQuotaResponseProto);
   rpc fsync(FsyncRequestProto) returns(FsyncResponseProto);
   rpc setTimes(SetTimesRequestProto) returns(SetTimesResponseProto);
