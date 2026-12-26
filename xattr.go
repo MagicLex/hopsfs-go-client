@@ -12,7 +12,10 @@ import (
 
 var errXAttrKeysNotFound = errors.New("one or more keys not found")
 
-const createAndReplace = 3
+const (
+	createOnly       = 1
+	createAndReplace = 3
+)
 
 // ListXAttrs returns a list of all extended attributes for the given path.
 // The returned keys will be in the form
@@ -64,11 +67,22 @@ func (c *Client) GetXAttrs(name string, keys ...string) (map[string]string, erro
 // SetXAttr sets an extended attribute for the given path and key. If the
 // attribute doesn't exist, it will be created.
 func (c *Client) SetXAttr(name, key, value string) error {
+	return c.setXAttr("set xattr", name, key, value, createAndReplace)
+}
+
+// CreateXAttr sets an extended attribute that the path does not have yet, and
+// is os.ErrExist when it does. The namenode decides it in one transaction: of
+// several callers at the same time, one succeeds.
+func (c *Client) CreateXAttr(name, key, value string) error {
+	return c.setXAttr("create xattr", name, key, value, createOnly)
+}
+
+func (c *Client) setXAttr(op, name, key, value string, flag uint32) error {
 	resp := &hdfs.SetXAttrResponseProto{}
 
 	ns, rest, err := splitKey(key)
 	if err != nil {
-		return &os.PathError{"set xattr", name, err}
+		return &os.PathError{op, name, err}
 	}
 
 	req := &hdfs.SetXAttrRequestProto{
@@ -78,12 +92,16 @@ func (c *Client) SetXAttr(name, key, value string) error {
 			Name:      proto.String(rest),
 			Value:     []byte(value),
 		},
-		Flag: proto.Uint32(createAndReplace),
+		Flag: proto.Uint32(flag),
 	}
 
 	err = c.namenode.Execute("setXAttr", req, resp)
 	if err != nil {
-		return &os.PathError{"set xattr", name, interpretException(err)}
+		if flag == createOnly && isXAttrThere(err) {
+			return &os.PathError{op, name, os.ErrExist}
+		}
+
+		return &os.PathError{op, name, interpretException(err)}
 	}
 
 	return nil
@@ -168,4 +186,16 @@ func isKeyNotFound(err error) bool {
 	}
 
 	return false
+}
+
+// isXAttrThere: the namenode refuses to create an attribute that is there with
+// a plain IOException, so its text tells.
+func isXAttrThere(err error) bool {
+	remoteErr, ok := err.(Error)
+	return ok && strings.Contains(remoteErr.Message(), "already exists. The REPLACE flag must be specified")
+}
+
+// IsXAttrNotFound tells whether err says that the path has no such attribute.
+func IsXAttrNotFound(err error) bool {
+	return errors.Is(err, errXAttrKeysNotFound)
 }
