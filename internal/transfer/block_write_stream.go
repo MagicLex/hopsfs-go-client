@@ -71,6 +71,7 @@ type outboundPacket struct {
 	seqno     int
 	offset    int64
 	last      bool
+	sync      bool
 	checksums []byte
 	data      []byte
 }
@@ -139,7 +140,7 @@ func (s *blockWriteStream) Write(b []byte) (int, error) {
 
 // finish flushes the rest of the buffered bytes, and then sends a final empty
 // packet signifying the end of the block.
-func (s *blockWriteStream) finish() error {
+func (s *blockWriteStream) finish(sync bool) error {
 	if s.closed {
 		return nil
 	}
@@ -161,6 +162,7 @@ func (s *blockWriteStream) finish() error {
 		seqno:     s.seqno,
 		offset:    s.offset,
 		last:      true,
+		sync:      sync,
 		checksums: []byte{},
 		data:      []byte{},
 	}
@@ -330,6 +332,9 @@ func (s *blockWriteStream) writePacket(p outboundPacket) error {
 		Seqno:             proto.Int64(int64(p.seqno)),
 		LastPacketInBlock: proto.Bool(p.last),
 		DataLen:           proto.Int32(int32(len(p.data))),
+	}
+	if p.sync {
+		headerInfo.SyncBlock = proto.Bool(true)
 	}
 
 	// Don't ask me why this doesn't include the header proto...

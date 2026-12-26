@@ -39,6 +39,8 @@ type BlockWriter struct {
 	// Block.B.GetGenerationStamp()) the DN sees newGS == oldGS and
 	// self-deletes the just-PUT cloud object (HOPSFS-345).
 	NewGS uint64
+	// SyncOnClose asks the datanode to sync the block before it acknowledges its end.
+	SyncOnClose bool
 	// UseDatanodeHostname indicates whether the datanodes will be connected to
 	// via hostname (if true) or IP address (if false).
 	UseDatanodeHostname bool
@@ -119,7 +121,7 @@ func (bw *BlockWriter) Close() error {
 
 	if bw.stream != nil {
 		// TODO: handle failures, set up recovery pipeline
-		err := bw.stream.finish()
+		err := bw.stream.finish(bw.SyncOnClose)
 		if err != nil {
 			return err
 		}

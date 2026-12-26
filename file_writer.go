@@ -45,6 +45,7 @@ type FileWriter struct {
 	smallFileBuffer []byte
 	pos             uint64
 	lastError       error
+	syncBlocks      bool
 	// newGS is the bumped generation stamp returned by
 	// updateBlockForPipeline during Append(). It is the GS the DN
 	// finalized at, so the `complete` RPC must report this value as the
@@ -462,6 +463,13 @@ func (f *FileWriter) writeInternal(b []byte) (int, error) {
 	return off, nil
 }
 
+// SyncBlocks has each block that is begun from now on saved for good before its end is acknowledged: the
+// datanode writes it to its disk and, with cloud storage, uploads it to the bucket. Without it a datanode with
+// asynchronous uploads acknowledges the end of a block that lies in its own memory alone.
+func (f *FileWriter) SyncBlocks() {
+	f.syncBlocks = true
+}
+
 // Flush flushes any buffered data out to the datanodes. Even immediately after
 // a call to Flush, it is still necessary to call Close once all data has been
 // written.
@@ -641,6 +649,7 @@ func (f *FileWriter) startNewBlock() error {
 		ClientName:          f.client.namenode.ClientName,
 		Block:               block,
 		BlockSize:           f.blockSize,
+		SyncOnClose:         f.syncBlocks,
 		UseDatanodeHostname: f.client.options.UseDatanodeHostname,
 		DialFunc:            dialFunc,
 	}
