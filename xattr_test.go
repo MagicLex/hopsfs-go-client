@@ -273,3 +273,23 @@ func TestRemoveXAttrsTrusted(t *testing.T) {
 	err := client.RemoveXAttr("/_test/xattributes", "trusted.foo")
 	assertPathError(t, err, "remove xattr", "/_test/xattributes", os.ErrPermission)
 }
+
+func TestCreateXAttr(t *testing.T) {
+	client := getClient(t)
+
+	baleet(t, "/_test/xattributes")
+	touch(t, "/_test/xattributes")
+
+	err := client.CreateXAttr("/_test/xattributes", "user.foo", "first")
+	require.NoError(t, err)
+
+	err = client.CreateXAttr("/_test/xattributes", "user.foo", "second")
+	assertPathError(t, err, "create xattr", "/_test/xattributes", os.ErrExist)
+
+	xattrs, err := client.GetXAttrs("/_test/xattributes", "user.foo")
+	require.NoError(t, err)
+	assert.Equal(t, "first", xattrs["user.foo"])
+
+	_, err = client.GetXAttrs("/_test/xattributes", "user.bar")
+	assert.True(t, IsXAttrNotFound(err))
+}
